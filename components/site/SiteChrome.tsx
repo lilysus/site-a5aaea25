@@ -2,15 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
-const NAV = [
-  { label: "Fullscreen", href: "/fullscreen/" },
-  { label: "5-Minute Timer", href: "/5-minute-timer/" },
-  { label: "Exam Timer", href: "/exam-timer/" },
-  { label: "Sensory Timer", href: "/sensory-timer/" },
-  { label: "Pricing", href: "/pricing/" },
-];
+type SiteHeaderProps = { config?: SiteConfig; currentPath?: string };
 
 function normalize(href: string, pathname: string) {
   const a = href.replace(/\/+$/, "") || "/";
@@ -18,18 +12,23 @@ function normalize(href: string, pathname: string) {
   return a === b;
 }
 
-export function SiteHeader() {
-  const pathname = usePathname() ?? "/";
-  const nav = NAV.length ? NAV : siteConfig.nav;
+export function SiteHeader({ config = siteConfig, currentPath }: SiteHeaderProps) {
+  const routed = usePathname() ?? "/";
+  const pathname = currentPath ?? routed;
+  const nav = config.nav?.length ? config.nav : [];
   return (
     <header className="site">
       <a className="skip-link" href="#main">Skip to the timer</a>
       <div className="wrap bar">
         <Link className="brand" href="/">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M32 11 A21 21 0 1 0 53 32" fill="none" stroke="#FFB347" strokeWidth="8" strokeLinecap="round" />
-            <circle cx="32" cy="32" r="5" fill="#F4F8FC" />
-          </svg>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+          ) : (
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 11 A21 21 0 1 0 53 32" fill="none" stroke="#FFB347" strokeWidth="8" strokeLinecap="round" />
+              <circle cx="32" cy="32" r="5" fill="#F4F8FC" />
+            </svg>
+          )}
           Classroom Timer
         </Link>
         <nav className="primary" aria-label="Primary">
@@ -44,8 +43,10 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
-  const groups = siteConfig.footerGroups ?? [];
+type SiteFooterProps = { config?: SiteConfig };
+
+export function SiteFooter({ config = siteConfig }: SiteFooterProps) {
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site">
       <div className="wrap">
@@ -63,7 +64,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <p>{siteConfig.footerNote}</p>
+        <p>{config.footerNote}</p>
       </div>
     </footer>
   );

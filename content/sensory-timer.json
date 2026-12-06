@@ -94,20 +94,20 @@
   ],
   "faq": [
     {
-      "question": "What is a sensory timer?",
-      "answer": "A countdown that shows time passing through calm visuals instead of a ticking clock face. It is built for students who find loud, fast or flickering timers stressful: special education settings, young classes and any room where a sudden alarm would derail the lesson."
+      "answer": "The signal is visual first: a depleting ring and a colour shift in the last minute, on calm themes with no flashing or loops. The chime can be turned down or muted, so the end of the count never startles.",
+      "question": "What makes this timer sensory-friendly?"
     },
     {
-      "question": "Does it still make a sound when time is up?",
-      "answer": "Yes. A single short chime plays once and the scene changes at zero. The end of the activity is unmistakable, but it is one quiet signal rather than a repeated alarm."
+      "answer": "Five are free: Plain, Space, Ocean, Seasons and Holidays. All 24 themed timers come with the Teacher plan (3 dollars a month, or 30 a year).",
+      "question": "Which themes are free?"
     },
     {
-      "question": "Can I use it without numbers on screen?",
-      "answer": "The large steady digits are part of the display, so the time is always readable. If your students follow the scene better than the clock, project it from a distance where the scene dominates and the digits are a quiet reference."
+      "answer": "Not by accident. Controls fade during the run, and stopping needs a held press. The kid-safe setting in the tool adds another guard against curious fingers.",
+      "question": "Can my child stop the timer by tapping it?"
     },
     {
-      "question": "How is this different from the exam timer?",
-      "answer": "The exam timer is tuned for silent tests: a discreet display and no audible alert. This sensory timer is tuned for young and special education classes: calm scenes and a single clear chime. Both are free classroom timers for kids, so pick the one that fits the moment — the [exam timer](/exam-timer/) page has the test setup."
+      "answer": "Yes. It is a web page, so it runs in the tablet's browser with nothing to install. On iPhone or iPad, Fullscreen uses the WebKit fullscreen mode or a full-screen overlay.",
+      "question": "Does it run on a tablet?"
     }
   ],
   "schema": {

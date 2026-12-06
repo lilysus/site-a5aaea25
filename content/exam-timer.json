@@ -17,69 +17,69 @@
   ],
   "sections": [
     {
+      "body": "Exam mode is the countdown stripped to what a test room needs: one large clock the whole room shares, and nothing that interrupts it.",
       "id": "exam-mode",
-      "title": "Exam mode for a calm room",
-      "body": "Exam mode is Classroom Timer's quiet variant, part of the paid plan. The countdown still runs fullscreen, but the display stays visually calm, and the alert at zero is softer than the standard chime. It suits test halls where a loud buzzer would startle students mid-sentence or disturb the room next door.",
       "items": [
         {
-          "title": "One clock for everyone",
-          "body": "The projected display is the single source of time. No student's own device, no wall clock with a dead battery, no argument about when the papers went down."
+          "body": "The chime is off and the volume at zero. Nothing plays at the end; the colour shift at the last minute and the empty ring tell the room it is time to put pens down.",
+          "title": "Silent by default"
         },
         {
-          "title": "Quiet end alert",
-          "body": "A gentle chime and a visual signal end the test. The invigilator hears it; the room is not disrupted by it."
+          "body": "While it runs, the controls fade and stopping takes a held press. A curious finger near the machine cannot end the exam clock by accident.",
+          "title": "Locked against stray taps"
         },
         {
-          "title": "Calm visuals",
-          "body": "Exam mode trims the display to the countdown itself, with no animation competing for attention during a timed paper."
+          "body": "One clock for everyone, visible from every seat, means no student is timing on their own phone - and no argument about whose time is right.",
+          "title": "One clock, fair to all"
         }
-      ]
+      ],
+      "title": "Exam mode for a calm room"
     },
     {
+      "body": "Set it before the papers are handed out and leave it alone for the hour.",
       "id": "how-to",
-      "title": "How to run it",
-      "body": "Four steps, start to finish, in the room where the test happens.",
       "steps": [
         {
-          "title": "Set the test length",
-          "body": "Type the duration the paper allows, or use a preset such as 60 minutes for a full period."
+          "body": "Exam mode opens ready at 60 minutes for a standard paper; the steppers take any other length.",
+          "title": "Choose the length"
         },
         {
-          "title": "Project it fullscreen",
-          "body": "Open the fullscreen timer view on the projector before students arrive, so the display is already in place."
+          "body": "Volume is already at zero in exam mode. Check the mute state in settings if you changed it on the home page.",
+          "title": "Confirm it is silent"
         },
         {
-          "title": "Start when papers turn over",
-          "body": "Press start as the exam begins. The countdown is the same for every student in the room."
+          "body": "The countdown fills the screen and the controls fade. The browser tab title mirrors the minutes left if you switch windows.",
+          "title": "Press Fullscreen, then Start"
         },
         {
-          "title": "End on the alert",
-          "body": "Collect the papers when the timer reaches zero. The chime and flash mark the moment, and the display stays settled."
+          "body": "The digits shift colour in the last minute; at zero the ring is empty. Hold Stop to release the lock and bring the page back.",
+          "title": "Let it run to zero"
         }
-      ]
+      ],
+      "title": "How to run it"
     },
     {
+      "body": "A visible shared clock does the reminding for you, the same way a wall clock does - only bigger and unambiguous. Students pace themselves against the ring instead of asking how long is left, and the room stays quiet because the answer is on the screen. It also removes the fairness problem of personal devices: nobody needs their phone under the desk to watch the time.",
       "id": "why-one-clock",
-      "title": "Why a visible clock helps",
-      "body": "Students plan their time badly when they cannot see it. A countdown on the wall shows how much of the paper remains, which is exactly the skill timed exams assess. Invigilators stop answering how long is left, and the last five minutes announce themselves on screen instead of in a shouted warning."
+      "title": "Why a visible clock helps"
     }
   ],
   "faq": [
     {
-      "question": "Does the exam timer need an account?",
-      "answer": "No. Set the duration and run the countdown straight from the browser. Exam mode, with its quieter alert and calmer display, is part of the paid plan."
+      "answer": "Exam mode is part of the Teacher plan (3 dollars a month, or 30 a year). The standard countdown on the home page stays free - exam mode is the silent, locked variant for tests.",
+      "question": "Is exam mode free?"
     },
     {
-      "question": "What happens when the exam timer reaches zero?",
-      "answer": "It chimes and the screen flashes to mark the end of the test. In exam mode the alert is deliberately softer than the standard one, so a silent hall stays calm."
+      "answer": "No. Exam mode starts with the chime off and the volume at zero. Nothing plays at zero; the last-minute colour shift and the empty ring are the whole signal.",
+      "question": "Will the timer make a sound during the exam?"
     },
     {
-      "question": "Can I use it for a two-hour exam?",
-      "answer": "Yes. Any duration can be typed in, and presets cover common test lengths. The countdown keeps running fullscreen for as long as the paper needs."
+      "answer": "During a run the controls fade out and stopping takes a held press, so a single stray tap does nothing. A deliberate hold-to-stop is the only way to cancel.",
+      "question": "What if someone touches the computer?"
     },
     {
-      "question": "Does the timer record anything about students?",
-      "answer": "No. The timer counts down and alerts. It has no camera, no student list and nothing to log, which is why it fits exam conditions."
+      "answer": "Yes. Dial any length with the steppers before you start, or load a pre-set page with ?m=45 or ?duration=2700 in the address.",
+      "question": "Can I set a section time instead of 60 minutes?"
     }
   ],
   "schema": {

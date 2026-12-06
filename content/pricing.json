@@ -12,18 +12,12 @@
     {
       "label": "Get the Teacher plan",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "teacher",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Get Teacher yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "teacher-yearly",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

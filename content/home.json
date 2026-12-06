@@ -19,53 +19,53 @@
     {
       "id": "how-to",
       "title": "Run your first countdown",
-      "body": "Three steps, under a minute. The timer starts where you are: no account, no download, nothing to configure first.",
       "steps": [
         {
-          "title": "Set the duration",
-          "body": "Type the minutes you need, or pick a preset. For quick routines the [5 minute timer](/5-minute-timer/) comes ready to run."
+          "title": "Set the time",
+          "body": "Tap a preset (1, 2, 3, 5, 10, 15, 20 or 30 minutes) or dial minutes and seconds with the steppers - hours too, if a test block needs them."
         },
         {
-          "title": "Press start",
-          "body": "The countdown timer fills the screen with the time remaining, so every student can read it from the back row."
+          "title": "Pick a scene",
+          "body": "Plain digits suit any lesson. Space, Ocean, Seasons and Holidays recolour the depleting ring for younger classes - all free, no account."
         },
         {
-          "title": "Let it run",
-          "body": "The display updates every second. Anyone who looks up knows exactly how much time is left, without you saying a word."
+          "title": "Press Start",
+          "body": "The digits fill the ring and the browser tab mirrors the time left. Start swaps to a clear Stop; hold it a moment to cancel without a stray tap."
         },
         {
-          "title": "Hear the alarm",
-          "body": "When the clock reaches zero the alarm sound plays and the screen flashes, so the room notices even during group work."
+          "title": "Teach, then listen for zero",
+          "body": "In the last minute the digits shift colour so the room reads it from the back. At zero a short chime plays - mute it or set its volume in settings."
         }
-      ]
+      ],
+      "body": "Set the length, pick a scene if you like one, and press Start."
     },
     {
       "id": "features",
       "title": "What this classroom timer gives you",
-      "body": "Everything a lesson needs and nothing a lesson doesn't. The core countdown is free on every page of this site.",
+      "body": "Built for a projector and a room of students, not a desk widget.",
       "items": [
         {
-          "title": "Fullscreen display",
-          "body": "One click fills the projector or whiteboard with the remaining time. [Classroom Timer fullscreen](/fullscreen/) is built for projectors."
+          "title": "Digits the back row reads",
+          "body": "One giant clock, a depleting ring, and a last-minute colour shift - no squinting at a small widget in a corner."
         },
         {
-          "title": "Audible alert",
-          "body": "A clear alarm sound at zero, followed by a visual alert. The class hears the end of work time without you raising your voice."
+          "title": "The tab keeps count",
+          "body": "The browser tab title mirrors the time left, so the timer survives a switched-away tab and you glance at it from any window."
         },
         {
-          "title": "Built for specific lessons",
-          "body": "The [exam timer](/exam-timer/) runs quietly so it never disturbs a test, and the [sensory timer](/sensory-timer/) shows time as a calm visual instead of numbers."
+          "title": "Fullscreen on F",
+          "body": "Press F or the Fullscreen button and the countdown takes the whole projector screen; Esc brings the page back."
         },
         {
-          "title": "No sign up",
-          "body": "Open the page and start. Your settings stay on your own device; nothing is uploaded anywhere."
+          "title": "Focus lock while it runs",
+          "body": "Controls fade during the run, stopping needs a held press, and a kid-safe setting ignores curious fingers - nothing else sits on the running screen."
         }
       ]
     },
     {
       "id": "common-countdowns",
       "title": "Common countdowns",
-      "body": "Teachers reach for the same durations again and again. Set any length; these are the routines they map to.",
+      "body": "Teachers reach for the same durations again and again. Set any length with the presets or steppers; these are the routines they map to.",
       "table": {
         "caption": "Typical classroom routines and the countdown that paces them",
         "columns": [
@@ -125,25 +125,25 @@
     {
       "id": "paid-themes",
       "title": "Themed timers for routines",
-      "body": "The free countdown covers every lesson. The Teacher plan adds a library of 24 animated themes and saved presets for the routines you run daily — see [pricing](/pricing/)."
+      "body": "Five free scenes - Plain, Space, Ocean, Seasons and Holidays - cover the school week. The Teacher plan (3 dollars a month, or 30 a year) unlocks all 24 themed timers, a quiet exam mode and saved presets. The core countdown above stays free for the whole class, no ads, no sign-up."
     }
   ],
   "faq": [
     {
-      "question": "Is the classroom timer really free?",
-      "answer": "Yes. Every countdown on the site runs free, with no sign up and no limit on uses. The paid Teacher plan only adds themed timer designs and saved presets; the countdown itself never asks for payment or an account."
+      "question": "Is Classroom Timer really free?",
+      "answer": "Yes. The full countdown - presets from 1 to 30 minutes, custom hours, minutes and seconds, the chime, fullscreen and five visual scenes - runs in your browser with no account and no ads. Nothing is uploaded; the timer only runs on your device."
     },
     {
-      "question": "Will the alarm sound work on a classroom projector?",
-      "answer": "It plays from the device connected to the projector or interactive whiteboard, through whatever speakers that setup uses. If the device is muted you still get the visual alert: the whole screen flashes when time runs out."
+      "question": "Will it work on my classroom projector?",
+      "answer": "It is a web page, so it runs in whatever browser your projector computer already has. Open the site, set the time and press Fullscreen - the digits scale to the screen. No install, no plugins."
     },
     {
-      "question": "Does it track students or collect data?",
-      "answer": "No. The timer runs entirely in your browser. Nothing you type or run is sent anywhere, so it is safe to show in front of your class."
+      "question": "What happens when the timer reaches zero?",
+      "answer": "The digits turn alarm colour, the ring is empty, and a short chime plays once. You can mute the chime or set its volume in settings before you start; the visual signal is enough on its own."
     },
     {
-      "question": "Can I use it on a school Chromebook?",
-      "answer": "Yes. Any modern browser works, including Chromebooks, laptops and interactive whiteboards. There is nothing to install and no app to request from your school's IT team."
+      "question": "Do I need an account to use a timer?",
+      "answer": "No. Nothing needs signing in. The optional Teacher plan, for extras like all 24 themes and exam mode, is the only paid part - the timer you just used is not behind it."
     }
   ],
   "schema": {

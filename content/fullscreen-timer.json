@@ -19,72 +19,72 @@
     {
       "id": "how-to",
       "title": "Get it on the big screen",
-      "body": "From this page to a running projector countdown in under a minute. The exact order depends on your room, but the principle is the same: the browser window becomes the display.",
       "steps": [
         {
-          "title": "Connect your screen",
-          "body": "Plug the laptop into the projector or interactive whiteboard, or cast the browser tab to the classroom display. The timer works the same either way."
+          "title": "Set the countdown",
+          "body": "Tap a preset or dial the minutes and seconds — the timer starts ready, with no sign-up and no consent wall in the way."
         },
         {
-          "title": "Set the duration",
-          "body": "Enter the minutes, or start from a preset. For tests, the [exam timer](/exam-timer/) shows the same large display without a sound until zero."
+          "title": "Press Fullscreen or F",
+          "body": "The button sits under the dial; the F key does the same. The digits, ring and status scale to fill the whole display."
         },
         {
-          "title": "Go fullscreen",
-          "body": "One click hides the browser and the rest of the page. Only the countdown remains, with the numbers as large as the screen allows."
+          "title": "Start when the class is ready",
+          "body": "The run controls stay inside the fullscreen view, sized for a projector touchscreen."
         },
         {
-          "title": "Teach while it runs",
-          "body": "Move around the room with your own device or leave the display running. The time stays visible from anywhere in the class."
+          "title": "Hold Stop to cancel",
+          "body": "A quick tap won't end a running timer — hold the Stop button so a stray touch can't clear the countdown mid-lesson."
         },
         {
-          "title": "End on the alert",
-          "body": "At zero the alarm sound plays and the display flashes. Collect work, switch activities, or stop the timer — your choice."
+          "title": "Esc brings the browser back",
+          "body": "Leave fullscreen with Esc (or the same button) and the normal page is exactly where you left it."
         }
-      ]
+      ],
+      "body": ""
     },
     {
       "id": "why-big",
       "title": "Why the whole screen matters",
-      "body": "A small timer in a browser tab gets ignored. A fullscreen visual timer changes how a class behaves: students stop asking how long is left, because the answer is on the wall. Time pressure becomes something the room shares instead of something the teacher repeats.",
       "items": [
         {
-          "title": "Fewer interruptions",
-          "body": "\"How much time do we have?\" disappears. Students check the screen themselves and keep working."
+          "title": "Readable from the back row",
+          "body": "On a projector, small digits die at the back of a room. Fullscreen scales the numerals and the depleting ring to the display, so the last seat reads the same time as the first."
         },
         {
-          "title": "Paced transitions",
-          "body": "A visible countdown timer gives stragglers a target. Tidying up fits inside the two minutes the screen shows."
+          "title": "One thing on the wall",
+          "body": "Browser tabs, address bars and ads all compete with the countdown. Fullscreen leaves the timer as the only thing the class can look at."
         },
         {
-          "title": "Fair timing",
-          "body": "Everyone sees the same clock. For quizzes and timed sections that visibility keeps the timing honest and undisputed."
+          "title": "No install, any computer",
+          "body": "This is a web page, not an app: the classroom computer's existing browser does the fullscreen. Nothing to install, nothing for IT to approve."
         }
-      ]
+      ],
+      "body": ""
     },
     {
       "id": "screen-details",
       "title": "What fills the screen",
-      "body": "The display is designed for distance, not for desks.",
       "items": [
         {
-          "title": "Time first",
-          "body": "Minutes and seconds at maximum size, high contrast, readable across a typical classroom at a glance."
+          "title": "The depleting ring",
+          "body": "An amber ring drains clockwise as time runs, turning coral in the last minute so the ending is visible, not just audible."
         },
         {
-          "title": "Progress at a glance",
-          "body": "A simple visual bar shrinks as time passes, so younger students who cannot yet read a digital clock still see time draining."
+          "title": "The digits and status",
+          "body": "Tabular numerals hold their width as the seconds tick, with a plain-word status line — ready, running, paused, time's up."
         },
         {
-          "title": "Nothing else",
-          "body": "No ads, no sidebar, no pop-up while the countdown runs. The fullscreen view shows the timer and nothing competing with it."
+          "title": "The chime, if you want it",
+          "body": "A soft chime at zero with a volume slider and a visible mute; muted stays muted across the lesson."
         }
-      ]
+      ],
+      "body": ""
     },
     {
       "id": "variants",
-      "title": "Pick the right countdown for the lesson",
-      "body": "Fullscreen is the display; the mode is yours to choose. For a noisy station activity any countdown works. For a test the quiet [exam timer](/exam-timer/) keeps the room silent. For students who find a ticking clock stressful, the [sensory timer](/sensory-timer/) replaces numbers with a calm visual that shrinks. All of them run on the same free, no-sign-up countdown timer."
+      "body": "The fullscreen page carries the plain amber ring, and the same fullscreen works on every variant of the timer. Open the [sensory timer](/sensory-timer/) for calm scenes with one quiet signal, the [exam timer](/exam-timer/) for a silent test clock, or the [5 minute timer](/5-minute-timer/) for the transition most classrooms repeat. Any duration loads through the URL — ?m=2&s=30 on any of these pages pre-fills the countdown.",
+      "title": "Pick the right countdown for the lesson"
     }
   ],
   "schema": {

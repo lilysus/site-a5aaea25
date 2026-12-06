@@ -19,13 +19,7 @@
     {
       "id": "duration-presets",
       "title": "Presets for the whole school day",
-      "body": "The countdown is not locked to its opening length. Classroom Timer keeps the common classroom durations one tap away, so you switch without typing while the class watches.",
-      "items": [
-        {
-          "title": "Type your own",
-          "body": "Change the number before you start when the schedule calls for an odd length, such as seven minutes for a longer warm-up."
-        }
-      ],
+      "body": "Five minutes is the length classrooms ask for most, so this page opens with it already set. The presets below cover the rest of a school day: tap one and the countdown above is ready before the lesson starts.",
       "table": {
         "caption": "Preset durations on Classroom Timer",
         "columns": [
@@ -95,31 +89,37 @@
           }
         ],
         "lastCheckedAt": "2026-12-05"
-      }
+      },
+      "items": [
+        {
+          "title": "Type your own",
+          "body": "Change the number before you start when the schedule calls for an odd length, such as seven minutes for a longer warm-up."
+        }
+      ]
     },
     {
       "id": "transition-time",
       "title": "Transition time you can hold",
-      "body": "The minutes lost between activities add up. A visible countdown on the projector turns cleanup, hand-in and settling into a race the class can see instead of a nag. Students pace themselves against the display, and the alert ends the debate about whether there was still time. Teachers who track it see transition time shrink week by week, because the class learns how long the task really takes."
+      "body": "Transitions slip when no one can see how long is left. Put the countdown on the projector and five minutes becomes a shared fact: students pace their own clean-up against the depleting ring instead of asking how much time remains. The digits scale so the back row reads them, and the last minute shifts colour so the class feels the deadline arriving without anyone calling it out."
     },
     {
       "id": "projector-use",
       "title": "Built for the projector",
-      "body": "The digits stay legible from the back row, and the fullscreen timer view removes every distraction from the display. It works on the classroom projector, an interactive whiteboard or a shared laptop screen, straight from the browser tab you already have open."
+      "body": "Open the page on the classroom computer, press Fullscreen (or tap F) and the digits grow to fill the screen - no install, no account, nothing but the countdown. On iPhone and iPad Safari the Fullscreen button uses the WebKit fullscreen mode, and falls back to a full-screen overlay where the browser refuses. The chime plays once at zero; mute it or set its volume in settings before the run if your room needs quiet."
     }
   ],
   "faq": [
     {
-      "question": "Is this timer free to use?",
-      "answer": "Yes. The countdown itself is free and needs no account. The paid plan adds themed scenes, saved presets and a quiet exam mode, but for a plain countdown you just open the page and press start."
+      "answer": "No. The countdown, the presets, fullscreen, the chime and five visual scenes are free, with no ads and no sign-up. The optional Teacher plan adds all 24 themes, exam mode and saved presets.",
+      "question": "Does the 5 minute timer cost anything?"
     },
     {
-      "question": "Will the alert be loud enough for a classroom?",
-      "answer": "At zero the timer chimes and the whole screen flashes, so the class notices even over normal noise. Turn the device volume up before you start, and the sound carries through the projector's speakers if you use them."
+      "answer": "Yes. Tap a preset for 1, 2, 3, 10, 15, 20 or 30 minutes, or dial any length with the steppers. The address bar also accepts ?m=10&s=30 or ?duration=630 to load a set timer.",
+      "question": "Can I use it for other lengths?"
     },
     {
-      "question": "Can students see it from the back of the room?",
-      "answer": "Yes, when you run it fullscreen on the projector. The digits are sized for a large display, which is why teachers keep it on the main screen rather than a phone."
+      "answer": "The digits turn alarm colour, the ring empties and a short chime plays once. Mute the chime or set its volume in settings before you start.",
+      "question": "What happens at zero?"
     }
   ],
   "schema": {

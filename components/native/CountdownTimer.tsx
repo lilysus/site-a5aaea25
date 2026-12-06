@@ -284,7 +284,7 @@ export default function CountdownTimer({
   return (
     <div
       ref={toolRef}
-      className="tool"
+      className={"tool" + (fakeFs ? " fake-fs" : "")}
       data-timer
       data-tool={toolId}
       data-state={status}

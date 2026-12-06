@@ -53,14 +53,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     {plan.tierId === "free" ? (
                       <a className="btn btn--ghost" href="/">Start the free timer</a>
                     ) : (
-                      <a
-                        className="btn btn--primary"
-                        href={`/api/pay/checkout?plan=${plan.tierId}`}
-                        data-shipsite-checkout
-                        data-product={plan.tierId}
-                      >
-                        {plan.featured ? "Get Teacher yearly" : "Get Teacher monthly"}
-                      </a>
+                      <span className="btn btn--ghost plan-soon" aria-disabled="true">
+                        {plan.featured ? "Teacher yearly — coming soon" : "Teacher plan — coming soon"}
+                      </span>
                     )}
                   </article>
                 );
