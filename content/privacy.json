@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy – Classroom Timer",
+  "description": "What Classroom Timer collects, what it never collects, and how children's privacy is protected. Plain language, short.",
+  "h1": "Privacy Policy",
+  "heroText": "Classroom Timer is built to need as little of your data as a timer can. This page states exactly what is collected, what is not, and who to write to about it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Using the free timers collects nothing: the countdown runs in your browser and no usage profile is built. If you buy a paid plan, billing is handled by a payment provider and we receive only your email address and subscription status, never card details. Messages sent through the contact form are kept so we can reply to them."
+    },
+    {
+      "id": "children",
+      "title": "Children's privacy",
+      "body": "The tools here ask students for nothing: no account, no name, nothing to type. The site is not directed at children under 13 and does not knowingly collect personal information from them, consistent with the [Children's Online Privacy Protection Act](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy) as explained by the Federal Trade Commission. If you believe a child's information reached us, write through the contact form and it will be deleted."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and analytics",
+      "body": "The site keeps a plain count of timer starts to know which tools teachers use; the count holds no identifiers. No advertising or tracking cookies are set."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "If this policy changes materially, the changed page takes effect when it is published here. Questions and deletion requests go through the message form on the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy – Classroom Timer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Classroom Timer",
+      "url": "https://classroomtimertool.com/"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Fullscreen Classroom Timer – Big Projector Countdown",
+  "description": "Project a fullscreen classroom timer your whole class can read: a huge countdown for the projector or whiteboard, with an alarm at zero. Free, no sign up.",
+  "h1": "Fullscreen classroom timer for your projector",
+  "heroText": "This is the big-screen countdown: the full display belongs to the time remaining, sized so the back row reads it as easily as the front. Start a countdown timer here, keep it on the projector for the whole activity, and the alarm sound plus a flashing screen tell everyone when time is up. Free, no sign up.",
+  "ctas": [
+    {
+      "label": "Show me the timer",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Set a 5 minute timer",
+      "href": "/5-minute-timer/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "Get it on the big screen",
+      "body": "From this page to a running projector countdown in under a minute. The exact order depends on your room, but the principle is the same: the browser window becomes the display.",
+      "steps": [
+        {
+          "title": "Connect your screen",
+          "body": "Plug the laptop into the projector or interactive whiteboard, or cast the browser tab to the classroom display. The timer works the same either way."
+        },
+        {
+          "title": "Set the duration",
+          "body": "Enter the minutes, or start from a preset. For tests, the [exam timer](/exam-timer/) shows the same large display without a sound until zero."
+        },
+        {
+          "title": "Go fullscreen",
+          "body": "One click hides the browser and the rest of the page. Only the countdown remains, with the numbers as large as the screen allows."
+        },
+        {
+          "title": "Teach while it runs",
+          "body": "Move around the room with your own device or leave the display running. The time stays visible from anywhere in the class."
+        },
+        {
+          "title": "End on the alert",
+          "body": "At zero the alarm sound plays and the display flashes. Collect work, switch activities, or stop the timer — your choice."
+        }
+      ]
+    },
+    {
+      "id": "why-big",
+      "title": "Why the whole screen matters",
+      "body": "A small timer in a browser tab gets ignored. A fullscreen visual timer changes how a class behaves: students stop asking how long is left, because the answer is on the wall. Time pressure becomes something the room shares instead of something the teacher repeats.",
+      "items": [
+        {
+          "title": "Fewer interruptions",
+          "body": "\"How much time do we have?\" disappears. Students check the screen themselves and keep working."
+        },
+        {
+          "title": "Paced transitions",
+          "body": "A visible countdown timer gives stragglers a target. Tidying up fits inside the two minutes the screen shows."
+        },
+        {
+          "title": "Fair timing",
+          "body": "Everyone sees the same clock. For quizzes and timed sections that visibility keeps the timing honest and undisputed."
+        }
+      ]
+    },
+    {
+      "id": "screen-details",
+      "title": "What fills the screen",
+      "body": "The display is designed for distance, not for desks.",
+      "items": [
+        {
+          "title": "Time first",
+          "body": "Minutes and seconds at maximum size, high contrast, readable across a typical classroom at a glance."
+        },
+        {
+          "title": "Progress at a glance",
+          "body": "A simple visual bar shrinks as time passes, so younger students who cannot yet read a digital clock still see time draining."
+        },
+        {
+          "title": "Nothing else",
+          "body": "No ads, no sidebar, no pop-up while the countdown runs. The fullscreen view shows the timer and nothing competing with it."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Pick the right countdown for the lesson",
+      "body": "Fullscreen is the display; the mode is yours to choose. For a noisy station activity any countdown works. For a test the quiet [exam timer](/exam-timer/) keeps the room silent. For students who find a ticking clock stressful, the [sensory timer](/sensory-timer/) replaces numbers with a calm visual that shrinks. All of them run on the same free, no-sign-up countdown timer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Classroom Timer — Fullscreen",
+    "url": "https://classroomtimertool.com/fullscreen/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "Fullscreen classroom timer: a large countdown for the projector or whiteboard with an alarm at zero.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

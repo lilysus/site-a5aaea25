@@ -1,0 +1,140 @@
+{
+  "title": "Classroom Timer: Exam Timer for Quiet, Fair Tests — Online",
+  "description": "An exam timer online with a quiet fullscreen countdown for tests. Same clock for every student, no numbers drawing attention, clear end alert. Free to run.",
+  "h1": "Exam Timer for Tests",
+  "heroText": "Classroom Timer doubles as an exam timer online: set the test length, project the countdown fullscreen, and every student works against the same clock. The end alert is a clear chime and flash rather than a raucous buzzer, so a quiet room stays quiet. Nothing to install and no account to create.",
+  "ctas": [
+    {
+      "label": "Set up the exam timer",
+      "href": "/exam-timer/",
+      "primary": true
+    },
+    {
+      "label": "Run it fullscreen",
+      "href": "/fullscreen/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "exam-mode",
+      "title": "Exam mode for a calm room",
+      "body": "Exam mode is Classroom Timer's quiet variant, part of the paid plan. The countdown still runs fullscreen, but the display stays visually calm, and the alert at zero is softer than the standard chime. It suits test halls where a loud buzzer would startle students mid-sentence or disturb the room next door.",
+      "items": [
+        {
+          "title": "One clock for everyone",
+          "body": "The projected display is the single source of time. No student's own device, no wall clock with a dead battery, no argument about when the papers went down."
+        },
+        {
+          "title": "Quiet end alert",
+          "body": "A gentle chime and a visual signal end the test. The invigilator hears it; the room is not disrupted by it."
+        },
+        {
+          "title": "Calm visuals",
+          "body": "Exam mode trims the display to the countdown itself, with no animation competing for attention during a timed paper."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "How to run it",
+      "body": "Four steps, start to finish, in the room where the test happens.",
+      "steps": [
+        {
+          "title": "Set the test length",
+          "body": "Type the duration the paper allows, or use a preset such as 60 minutes for a full period."
+        },
+        {
+          "title": "Project it fullscreen",
+          "body": "Open the fullscreen timer view on the projector before students arrive, so the display is already in place."
+        },
+        {
+          "title": "Start when papers turn over",
+          "body": "Press start as the exam begins. The countdown is the same for every student in the room."
+        },
+        {
+          "title": "End on the alert",
+          "body": "Collect the papers when the timer reaches zero. The chime and flash mark the moment, and the display stays settled."
+        }
+      ]
+    },
+    {
+      "id": "why-one-clock",
+      "title": "Why a visible clock helps",
+      "body": "Students plan their time badly when they cannot see it. A countdown on the wall shows how much of the paper remains, which is exactly the skill timed exams assess. Invigilators stop answering how long is left, and the last five minutes announce themselves on screen instead of in a shouted warning."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the exam timer need an account?",
+      "answer": "No. Set the duration and run the countdown straight from the browser. Exam mode, with its quieter alert and calmer display, is part of the paid plan."
+    },
+    {
+      "question": "What happens when the exam timer reaches zero?",
+      "answer": "It chimes and the screen flashes to mark the end of the test. In exam mode the alert is deliberately softer than the standard one, so a silent hall stays calm."
+    },
+    {
+      "question": "Can I use it for a two-hour exam?",
+      "answer": "Yes. Any duration can be typed in, and presets cover common test lengths. The countdown keeps running fullscreen for as long as the paper needs."
+    },
+    {
+      "question": "Does the timer record anything about students?",
+      "answer": "No. The timer counts down and alerts. It has no camera, no student list and nothing to log, which is why it fits exam conditions."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Classroom Timer",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://classroomtimertool.com/exam-timer/",
+        "description": "An online exam timer with a quiet fullscreen countdown for tests.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the exam timer need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Set the duration and run the countdown straight from the browser. Exam mode, with its quieter alert and calmer display, is part of the paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when the exam timer reaches zero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It chimes and the screen flashes to mark the end of the test. In exam mode the alert is deliberately softer than the standard one, so a silent hall stays calm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for a two-hour exam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Any duration can be typed in, and presets cover common test lengths. The countdown keeps running fullscreen for as long as the paper needs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the timer record anything about students?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The timer counts down and alerts. It has no camera, no student list and nothing to log, which is why it fits exam conditions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

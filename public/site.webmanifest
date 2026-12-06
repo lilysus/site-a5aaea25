@@ -1,0 +1,16 @@
+{
+  "name": "Classroom Timer",
+  "short_name": "Classroom Timer",
+  "description": "Project a fullscreen countdown in seconds. Free classroom timer with an audible alert, no sign-up and no ads in the way — plus themed timers your class will love.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f1d33",
+  "theme_color": "#0f1d33",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

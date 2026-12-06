@@ -1,0 +1,44 @@
+{
+  "title": "Terms of Use – Classroom Timer",
+  "description": "The terms that govern use of Classroom Timer: free use, paid plans, acceptable use and liability, in plain language.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Classroom Timer. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Classroom Timer is an independent site, not affiliated with any other timer product or school platform, that provides browser-based countdown timers free of charge, plus an optional paid plan with themed scenes, saved presets and exam mode as described on the pricing page."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for genuine classroom and personal timing. Do not attempt to disrupt the service, scrape it at scale, or resell access to paid features. We may suspend accounts that abuse the paid plan."
+    },
+    {
+      "id": "billing-terms",
+      "title": "Paid plans and billing",
+      "body": "Paid subscriptions renew automatically at the price shown at checkout until cancelled. Cancelling stops the next charge; the plan stays active until the end of the period already paid for. Refunds follow the refund policy."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty and liability",
+      "body": "The service is provided as is. We aim for a reliable alert at zero, but do not leave an unattended activity unsupervised on the strength of any software timer, and we are not liable for losses arising from a missed or mistimed alert."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the service changes. The current version is always the page you are reading."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use – Classroom Timer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Classroom Timer",
+      "url": "https://classroomtimertool.com/"
+    }
+  }
+}

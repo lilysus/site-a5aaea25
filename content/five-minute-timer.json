@@ -1,0 +1,139 @@
+{
+  "title": "Classroom Timer: 5 Minute Timer – Free Online Countdown — 5 minutes",
+  "description": "A free 5 minute classroom timer for the projector. It opens at five minutes, counts down fullscreen with a clear alert at zero. No sign-up, no ads.",
+  "h1": "5 Minute Classroom Timer",
+  "heroText": "Classroom Timer opens with five minutes already set. Press start and the countdown fills the screen, so every student in the back row can read it. When it reaches zero it chimes and flashes, and you move on. It is free, it runs in the browser, and nothing asks you to sign up.",
+  "ctas": [
+    {
+      "label": "Start the countdown",
+      "href": "/5-minute-timer/",
+      "primary": true
+    },
+    {
+      "label": "Make it fullscreen",
+      "href": "/fullscreen/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "duration-presets",
+      "title": "Presets for the whole school day",
+      "body": "The countdown is not locked to its opening length. Classroom Timer keeps the common classroom durations one tap away, so you switch without typing while the class watches.",
+      "items": [
+        {
+          "title": "Type your own",
+          "body": "Change the number before you start when the schedule calls for an odd length, such as seven minutes for a longer warm-up."
+        }
+      ],
+      "table": {
+        "caption": "Preset durations on Classroom Timer",
+        "columns": [
+          "Duration",
+          "Typical classroom use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "5 minutes",
+              "Warm-ups, cleanup, turn-taking, line-up"
+            ],
+            "status": "working",
+            "recordKey": "preset-5-min",
+            "observedAt": "2026-12-05T14:23:13.268Z",
+            "sourceUrl": "https://classroomtimertool.com/5-minute-timer/"
+          },
+          {
+            "cells": [
+              "10 minutes",
+              "Independent practice, worksheet sprint"
+            ],
+            "status": "working",
+            "recordKey": "preset-10-min",
+            "observedAt": "2026-12-05T14:23:13.268Z",
+            "sourceUrl": "https://classroomtimertool.com/5-minute-timer/"
+          },
+          {
+            "cells": [
+              "15 minutes",
+              "Station rotations, group work rounds"
+            ],
+            "status": "working",
+            "recordKey": "preset-15-min",
+            "observedAt": "2026-12-05T14:23:13.268Z",
+            "sourceUrl": "https://classroomtimertool.com/5-minute-timer/"
+          },
+          {
+            "cells": [
+              "20 minutes",
+              "Reading blocks, quiz practice"
+            ],
+            "status": "working",
+            "recordKey": "preset-20-min",
+            "observedAt": "2026-12-05T14:23:13.268Z",
+            "sourceUrl": "https://classroomtimertool.com/5-minute-timer/"
+          },
+          {
+            "cells": [
+              "30 minutes",
+              "Lab activities, writing tasks"
+            ],
+            "status": "working",
+            "recordKey": "preset-30-min",
+            "observedAt": "2026-12-05T14:23:13.268Z",
+            "sourceUrl": "https://classroomtimertool.com/5-minute-timer/"
+          },
+          {
+            "cells": [
+              "60 minutes",
+              "Full work periods, study hall"
+            ],
+            "status": "working",
+            "recordKey": "preset-60-min",
+            "observedAt": "2026-12-05T14:23:13.268Z",
+            "sourceUrl": "https://classroomtimertool.com/5-minute-timer/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "transition-time",
+      "title": "Transition time you can hold",
+      "body": "The minutes lost between activities add up. A visible countdown on the projector turns cleanup, hand-in and settling into a race the class can see instead of a nag. Students pace themselves against the display, and the alert ends the debate about whether there was still time. Teachers who track it see transition time shrink week by week, because the class learns how long the task really takes."
+    },
+    {
+      "id": "projector-use",
+      "title": "Built for the projector",
+      "body": "The digits stay legible from the back row, and the fullscreen timer view removes every distraction from the display. It works on the classroom projector, an interactive whiteboard or a shared laptop screen, straight from the browser tab you already have open."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this timer free to use?",
+      "answer": "Yes. The countdown itself is free and needs no account. The paid plan adds themed scenes, saved presets and a quiet exam mode, but for a plain countdown you just open the page and press start."
+    },
+    {
+      "question": "Will the alert be loud enough for a classroom?",
+      "answer": "At zero the timer chimes and the whole screen flashes, so the class notices even over normal noise. Turn the device volume up before you start, and the sound carries through the projector's speakers if you use them."
+    },
+    {
+      "question": "Can students see it from the back of the room?",
+      "answer": "Yes, when you run it fullscreen on the projector. The digits are sized for a large display, which is why teachers keep it on the main screen rather than a phone."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Classroom Timer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://classroomtimertool.com/5-minute-timer/",
+    "description": "A free online 5 minute classroom timer with a fullscreen countdown display and an alert at zero.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "title": "Sensory Timer – Calm Visual Countdown for the Classroom",
+  "description": "A sensory timer for the classroom: a calm, low-stimulation visual countdown for special education and young classes. Free, fullscreen, no sign-up.",
+  "h1": "Sensory Timer",
+  "heroText": "This sensory timer counts down inside a calm, slowly moving scene instead of a loud clock face. Set any length, project it full screen, and the whole class can see how much time is left at a glance. It runs in your browser, it is free, and there is no sign-up. The alert at zero is a single clear chime and a gentle visual change, so the end of an activity stays predictable rather than startling.",
+  "ctas": [
+    {
+      "label": "Start the calm countdown",
+      "href": "/sensory-timer/",
+      "primary": true
+    },
+    {
+      "label": "Try the fullscreen timer",
+      "href": "/fullscreen/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sensory-modes",
+      "title": "Calm scenes, one clear signal",
+      "body": "A sensory timer works by removing what stresses students: sudden movement, loud sounds and numbers that tick down too fast to follow. This one keeps the countdown inside a slow, predictable visual timer scene, so students read the time left from the scene itself.",
+      "items": [
+        {
+          "title": "Slow-moving scenes",
+          "body": "Seasons, ocean and space themes drift gently across the screen. Nothing flashes, nothing races, and the remaining time shrinks smoothly instead of jumping."
+        },
+        {
+          "title": "Numbers stay big and still",
+          "body": "The time is shown as large, steady digits inside the scene. Students who rely on numbers get them; students who follow the picture get that too."
+        },
+        {
+          "title": "One quiet alert",
+          "body": "When the countdown reaches zero the scene changes and a single chime sounds once. There is no siren, no repetition and no surprise."
+        },
+        {
+          "title": "Same timer, calm wrapper",
+          "body": "Underneath it is the same countdown timer as every other page here: any duration, full screen on the projector, reliable alert at zero."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "Set it up in under a minute",
+      "body": "No account and no install. The steps below take a teacher from a blank screen to a running calm countdown before the lesson starts.",
+      "steps": [
+        {
+          "title": "Open this page on the classroom computer",
+          "body": "Any modern browser works, including the one already connected to your projector or interactive whiteboard."
+        },
+        {
+          "title": "Pick a calm scene",
+          "body": "Choose one of the gentle themed scenes on the page. Spring, ocean and night sky are the quietest choices."
+        },
+        {
+          "title": "Set the duration",
+          "body": "Enter the length of the activity, such as 10 minutes for a work station or 2 minutes for a clean-up transition."
+        },
+        {
+          "title": "Start and project",
+          "body": "Start the countdown and switch to full screen so the scene fills the board. Students check it themselves instead of asking how long is left."
+        }
+      ],
+      "image": {
+        "src": "/images/classroom-line-up.png",
+        "alt": "Young students lining up during a timed classroom transition",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/kids-gorming-a-line-in-scholl-8363732/"
+      }
+    },
+    {
+      "id": "when-to-use",
+      "title": "Where a calm countdown earns its place",
+      "body": "Timed moments that usually spike anxiety in a special education or young classroom are exactly where this sensory timer helps.",
+      "items": [
+        {
+          "title": "Station rotation",
+          "body": "Give every station the same visible countdown. Groups see when to move without the teacher calling time over chatter. For common station lengths, the [5-minute timer](/5-minute-timer/) page starts the same countdown with the preset already set."
+        },
+        {
+          "title": "Transitions",
+          "body": "Clean-up, lining up and packing away go faster when the remaining time is on the wall in a form every student can read."
+        },
+        {
+          "title": "Work stamina",
+          "body": "For independent work, a low-stimulation countdown shows effort has a clear end point, which helps students who stall without one."
+        },
+        {
+          "title": "Waiting turns",
+          "body": "Speech sessions, sensory breaks and one-to-one time each get a visible boundary, so the return to the group is expected."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a sensory timer?",
+      "answer": "A countdown that shows time passing through calm visuals instead of a ticking clock face. It is built for students who find loud, fast or flickering timers stressful: special education settings, young classes and any room where a sudden alarm would derail the lesson."
+    },
+    {
+      "question": "Does it still make a sound when time is up?",
+      "answer": "Yes. A single short chime plays once and the scene changes at zero. The end of the activity is unmistakable, but it is one quiet signal rather than a repeated alarm."
+    },
+    {
+      "question": "Can I use it without numbers on screen?",
+      "answer": "The large steady digits are part of the display, so the time is always readable. If your students follow the scene better than the clock, project it from a distance where the scene dominates and the digits are a quiet reference."
+    },
+    {
+      "question": "How is this different from the exam timer?",
+      "answer": "The exam timer is tuned for silent tests: a discreet display and no audible alert. This sensory timer is tuned for young and special education classes: calm scenes and a single clear chime. Both are free classroom timers for kids, so pick the one that fits the moment — the [exam timer](/exam-timer/) page has the test setup."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Classroom Timer – Sensory Timer",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "A calm visual countdown timer for special education and young classrooms, projected full screen with one quiet alert at zero.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Classroom Timer",
+          "url": "https://classroomtimertool.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a sensory timer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A countdown that shows time passing through calm visuals instead of a ticking clock face, built for students who find loud, fast or flickering timers stressful."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it still make a sound when time is up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A single short chime plays once and the scene changes at zero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it without numbers on screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The digits are part of the display; project it so the scene dominates and the digits stay a quiet reference."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from the exam timer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The exam timer is tuned for silent tests; the sensory timer is tuned for young and special education classes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

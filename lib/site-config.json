@@ -1,0 +1,1654 @@
+{
+  "title": "Classroom Timer — Free Online Countdown Timer for Teachers",
+  "description": "Project a fullscreen countdown in seconds. Free classroom timer with an audible alert, no sign-up and no ads in the way — plus themed timers your class will love.",
+  "brandName": "Classroom Timer",
+  "domain": "classroomtimertool.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Classroom Timer – Free Online Countdown Timer for Teachers",
+    "description": "Free classroom timer for teachers: set a countdown, project it fullscreen on your board, and get an alarm the moment time runs out. No sign up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Classroom Timer",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "57370b1c9fb9746e72232bba092f461f956f7aa39b77c734046aff07b9ac6f8a",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:6327c1d7056dd232e190fa5f4f303801c2d81e0d6bac4958f5657709b762ed86",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/fullscreen/",
+    "contentKey": "fullscreen-timer",
+    "title": "Fullscreen Classroom Timer – Big Projector Countdown",
+    "description": "Project a fullscreen classroom timer your whole class can read: a huge countdown for the projector or whiteboard, with an alarm at zero. Free, no sign up.",
+    "index": true,
+    "canonical": "/fullscreen/",
+    "navLabel": "Fullscreen",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/fullscreen/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f4900c6f29702f2fa90ee093c5e5fb75c05dca167cec243f29556a8151b850b5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1c602fc62e07c178682d169a50048a6eb85dc58efe72edf3da9cd99aab468bec",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/5-minute-timer/",
+    "contentKey": "five-minute-timer",
+    "title": "Classroom Timer: 5 Minute Timer – Free Online Countdown — 5 minutes",
+    "description": "A free 5 minute classroom timer for the projector. It opens at five minutes, counts down fullscreen with a clear alert at zero. No sign-up, no ads.",
+    "index": true,
+    "canonical": "/5-minute-timer/",
+    "navLabel": "5-Minute Timer",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/5-minute-timer/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1c73bb4cd24c140b17a625e60da52ea00d354baa4f720274f816af8ba8989ad6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:90a04746323fdf4b77e37eac2fea401829616be819c45749a3a512ed71d21a17",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/exam-timer/",
+    "contentKey": "exam-timer",
+    "title": "Classroom Timer: Exam Timer for Quiet, Fair Tests — Online",
+    "description": "An exam timer online with a quiet fullscreen countdown for tests. Same clock for every student, no numbers drawing attention, clear end alert. Free to run.",
+    "index": true,
+    "canonical": "/exam-timer/",
+    "navLabel": "Exam Timer",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/exam-timer/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4be4051d75345f834e1751d4536a1fca4d1e799673a2c8291d551f1d35f84e66",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5830ea937e6b448833f4c5a4d232913e847662f430ebaf370a644d6885efca15",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/sensory-timer/",
+    "contentKey": "sensory-timer",
+    "title": "Sensory Timer – Calm Visual Countdown for the Classroom",
+    "description": "A sensory timer for the classroom: a calm, low-stimulation visual countdown for special education and young classes. Free, fullscreen, no sign-up.",
+    "index": true,
+    "canonical": "/sensory-timer/",
+    "navLabel": "Sensory Timer",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/sensory-timer/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "20f68797a7b29f73234a497871c6f9215b3f0f3dc1ee69e50cc585e318c8e8d1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7de2cac82911491e8e81449ecb9b476bc33c0baad09817e83840f333826895ea",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Classroom Timer Pricing – Free Timer, Teacher Plan",
+    "description": "Classroom Timer pricing: the countdown timer is free. The Teacher plan adds 24 themed scenes, 100 saved presets and exam mode at $3 a month.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e355622ae99ec541e877bf63777d423b4c4d7d086fbd2ff0ea1eb445667eecf8",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:87bc85929bdf7ef5bb17998c5a2426d55772dfee9c9e2785e7753bd7ab900602",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Classroom Timer",
+    "description": "Write to the Classroom Timer team through the message form. Tell us what you were timing and what went wrong, and we will reply.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5d1dd1d7a174f629cb28c66452d6d112829e2ff9477c51a4a14c1b6adfa47895",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:933070dc7586aeebe43fb0674865e98b3f7056c4df4c6f8ea09996c4dda7c830",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Classroom Timer",
+    "description": "What Classroom Timer collects, what it never collects, and how children's privacy is protected. Plain language, short.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e7934c57aef9db2910e989f3d8d4bc70e794a0c6b3266929fd793a941c2ba970",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Classroom Timer",
+    "description": "The terms that govern use of Classroom Timer: free use, paid plans, acceptable use and liability, in plain language.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b90983b210a2f1cb016556d388bed74d8d2287143f10e18dc84cd31a074b22ff",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund Policy – Classroom Timer",
+    "description": "How cancelling works on Classroom Timer's Teacher plan, when a refund applies, and how to ask for one through the contact form. Plain terms, no fine print.",
+    "index": true,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6d85246cbea2cc2a48edfafd28d6c7996edced26c95978f0eedb8c039bf4594a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Fullscreen",
+        "href": "/fullscreen/"
+      },
+      {
+        "label": "5-Minute Timer",
+        "href": "/5-minute-timer/"
+      },
+      {
+        "label": "Exam Timer",
+        "href": "/exam-timer/"
+      },
+      {
+        "label": "Sensory Timer",
+        "href": "/sensory-timer/"
+      }
+    ]
+  }
+],
+  "navMore": [],
+  "design": {
+  "background": "#0f1d33",
+  "surface": "#182a47",
+  "text": "#f4f8fc",
+  "accent": "#ffb347",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One dark stage per page: a lit primary object (the tool card",
+  "navigationModel": "Header carries the five timer destinations and Pricing; the",
+  "heroComposition": "Left column: two-line headline, one sentence, one small clas",
+  "radiusFamily": "Cards 14px, controls and inputs 10px; an inner corner is the",
+  "buttonGeometry": "48px tall, 10px radius; primary is flat amber with dark ink,",
+  "surfaceTreatment": "Panels are one tone step above the ground (#182A47), no bord",
+  "backgroundTexture": "None: the deep blue field itself is the atmosphere, as a pro",
+  "dataDisplay": "Tables on the surface tone with generous row padding; durati",
+  "iconLanguage": "None as a system: this site marks things with the ring and t",
+  "sectionSequence": [
+    "tool-first",
+    "how-to-steps",
+    "features",
+    "common-countdowns-table",
+    "paid-themes-note-back-to-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the ring drains smoothly and the last-minute amber shift fad",
+    "button press deepens fill and moves 2px like a physical key",
+    "prefers-reduced-motion: static ring and instant alerts"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#0f1d33",
+    "surface": "#182a47",
+    "text": "#f4f8fc",
+    "accent": "#ffb347",
+    "secondary": "#8fd8d2",
+    "gradient": {
+      "angle": 165,
+      "from": "#2c2f35",
+      "to": "#574a39"
+    },
+    "font": "'Figtree',system-ui,sans-serif",
+    "headingFont": "'Outfit',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "One countdown card on the raised surface tone: ring display"
+  },
+  "aestheticDirection": "projector dusk — deep blue classroom dark, one amber-lit cou",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.15,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The last two minutes, on the wall.",
+    "lede": "Set a countdown, project it fullscreen, and let the alarm tell the class when time is up — free, no sign-up."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "variant": "headline block, left-aligned on the dark field",
+            "span": 4,
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "media",
+                "variant": "small classroom scene under the headline, quiet not competin"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "the lit countdown card — the first screen's one bright objec",
+            "span": 8,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "ring display with giant digits, minute/second steppers above",
+                "capability": "countdown-timer"
+              },
+              {
+                "type": "tool",
+                "variant": "the theme row of the same countdown card — one select inside",
+                "capability": "theme-timer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "variant": "steps in reading order, one classroom photo aside",
+        "children": [
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "media",
+            "variant": "rows-of-desks photo beside the steps",
+            "source": "how-to"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "variant": "features with the young-class photo",
+        "children": [
+          {
+            "type": "cards",
+            "variant": "two-by-two feature cards on the surface tone, no icons",
+            "source": "features"
+          },
+          {
+            "type": "media",
+            "variant": "teacher and lined-up class beside the features",
+            "source": "features"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "table",
+            "source": "common-countdowns",
+            "span": 7,
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "group",
+            "variant": "themes note and the way back to the tool",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "teacher at a desk beside the paid-themes note",
+                "source": "paid-themes"
+              },
+              {
+                "type": "prose",
+                "source": "paid-themes"
+              },
+              {
+                "type": "actions",
+                "variant": "one quiet action returning to the tool on this page",
+                "label": "Start the countdown"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "variant": "headline block, left-aligned on the dark field",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "media",
+                  "variant": "small classroom scene under the headline, quiet not competin"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "variant": "the lit countdown card — the first screen's one bright objec",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "ring display with giant digits, minute/second steppers above",
+                  "capability": "countdown-timer"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the theme row of the same countdown card — one select inside",
+                  "capability": "theme-timer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "steps in reading order, one classroom photo aside",
+          "children": [
+            {
+              "type": "steps",
+              "source": "how-to"
+            },
+            {
+              "type": "media",
+              "variant": "rows-of-desks photo beside the steps",
+              "source": "how-to"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "features with the young-class photo",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "two-by-two feature cards on the surface tone, no icons",
+              "source": "features"
+            },
+            {
+              "type": "media",
+              "variant": "teacher and lined-up class beside the features",
+              "source": "features"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "table",
+              "source": "common-countdowns",
+              "span": 7,
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "group",
+              "variant": "themes note and the way back to the tool",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "teacher at a desk beside the paid-themes note",
+                  "source": "paid-themes"
+                },
+                {
+                  "type": "prose",
+                  "source": "paid-themes"
+                },
+                {
+                  "type": "actions",
+                  "variant": "one quiet action returning to the tool on this page",
+                  "label": "Start the countdown"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/fullscreen/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "countdown preset for projector use, Fullscreen button emphas",
+                  "capability": "countdown-timer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "five steps, numbered plainly",
+          "source": "how-to"
+        },
+        {
+          "type": "cards",
+          "source": "why-big"
+        },
+        {
+          "type": "cards",
+          "source": "screen-details"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "variants"
+            },
+            {
+              "type": "actions",
+              "variant": "one action back to this page's tool",
+              "label": "Show me the timer"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/5-minute-timer/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "opens preset at 05:00",
+                  "capability": "countdown-timer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "source": "duration-presets",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "transition-time"
+            },
+            {
+              "type": "prose",
+              "source": "projector-use"
+            },
+            {
+              "type": "actions",
+              "variant": "one action back to this page's tool",
+              "label": "Start the countdown"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/exam-timer/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "quiet exam preset: silent until zero",
+                  "capability": "countdown-timer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "source": "exam-mode"
+        },
+        {
+          "type": "steps",
+          "source": "how-to"
+        },
+        {
+          "type": "prose",
+          "source": "why-one-clock"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/sensory-timer/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "calm sensory preset: ring-only visual mode",
+                  "capability": "countdown-timer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "source": "sensory-modes"
+        },
+        {
+          "type": "steps",
+          "source": "how-to"
+        },
+        {
+          "type": "prose",
+          "source": "when-to-use"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "three tier cards side by side, Teacher yearly highlighted, m",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "billing-faq"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "trust"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "teacher at a laptop beside the trust note",
+                  "source": "trust"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "toast",
+                  "variant": "inline status line under the form",
+                  "label": "Message sent — we reply within two school days."
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                },
+                {
+                  "type": "prose",
+                  "source": "links"
+                },
+                {
+                  "type": "media",
+                  "variant": "school corridor photo at the aside's foot",
+                  "source": "what-to-write"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "countdown-timer",
+    "title": "Classroom countdown",
+    "jtbd": "Countdown timer: counts down from a duration the teacher sets, shows it as a large animated fullscreen display, and fires an audible and visual alert the moment it reaches zero.",
+    "inputs": [
+      {
+        "id": "minutes",
+        "kind": "number",
+        "label": "Minutes",
+        "required": true
+      },
+      {
+        "id": "seconds",
+        "kind": "number",
+        "label": "Seconds",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Countdown display",
+      "description": "A giant digits display with a depleting ring showing MM:SS before and during the run; Start swaps to Pause and Stop; the browser tab title mirrors the remaining time; at zero an alarm sound plays and"
+    },
+    "acceptance": [
+      {
+        "id": "preset-display",
+        "given": {
+          "minutes": "5",
+          "seconds": "0"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "05:00"
+          }
+        ]
+      },
+      {
+        "id": "run-to-alert",
+        "given": {
+          "minutes": "0",
+          "seconds": "3"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 4200
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-timer]",
+            "attr": "data-state",
+            "equals": "ended"
+          },
+          {
+            "do": "expect-audio"
+          }
+        ]
+      },
+      {
+        "id": "pause-resume",
+        "given": {
+          "minutes": "0",
+          "seconds": "30"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 1200
+          },
+          {
+            "do": "click",
+            "target": "Pause"
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-timer]",
+            "attr": "data-state",
+            "equals": "paused"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-timer-output]",
+            "contains": "0:2"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The countdown runs entirely in the visitor's browser; nothing is uploaded anywhere."
+  },
+  {
+    "id": "theme-timer",
+    "title": "Themed countdown",
+    "jtbd": "Theme timer: renders the same countdown inside an animated themed scene (space, ocean, seasons, holidays) chosen on a themed timer page, with the same end alert.",
+    "inputs": [
+      {
+        "id": "theme",
+        "kind": "select",
+        "label": "Theme",
+        "required": true,
+        "options": [
+          {
+            "value": "plain",
+            "label": "Plain"
+          },
+          {
+            "value": "space",
+            "label": "Space"
+          },
+          {
+            "value": "ocean",
+            "label": "Ocean"
+          },
+          {
+            "value": "seasons",
+            "label": "Seasons"
+          },
+          {
+            "value": "holidays",
+            "label": "Holidays"
+          }
+        ]
+      },
+      {
+        "id": "minutes",
+        "kind": "number",
+        "label": "Minutes",
+        "required": true
+      },
+      {
+        "id": "seconds",
+        "kind": "number",
+        "label": "Seconds",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Themed countdown display",
+      "description": "The same MM:SS digits and ring drawn inside the chosen animated scene; the end alert is identical."
+    },
+    "acceptance": [
+      {
+        "id": "theme-scene",
+        "given": {
+          "theme": "space",
+          "minutes": "2",
+          "seconds": "30"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "02:30"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-attr",
+            "target": "[data-timer]",
+            "attr": "data-theme",
+            "equals": "space"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-timer-output]",
+            "contains": "02:30"
+          }
+        ]
+      },
+      {
+        "id": "themed-alert",
+        "given": {
+          "theme": "ocean",
+          "minutes": "0",
+          "seconds": "2"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 3200
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-timer]",
+            "attr": "data-state",
+            "equals": "ended"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Theme scenes are CSS/SVG animation in the visitor's browser; the 24-scene Teacher library is the paid extra, the five built-in themes here are free."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Countdown timer: counts down from a duration the teacher sets, shows it as a large animated fullscreen display, and fires an audible and visual alert the moment it reaches zero.","Theme timer: renders the same countdown inside an animated themed scene (space, ocean, seasons, holidays) chosen on a themed timer page, with the same end alert."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "d1e604bb5f70655d281d68d2f1a048d6fd4c0462de98a1782bae5b0ef96cad83",
+  "assetPlan": [
+  {
+    "path": "/images/classroom-projector-countdown.png",
+    "subject": "A teacher beside the classroom whiteboard mid-lesson, students at the board",
+    "purpose": "",
+    "alt": "A teacher leads a lesson beside the classroom whiteboard while students take part",
+    "source": "https://images.pexels.com/photos/5905554/pexels-photo-5905554.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/black-woman-and-students-during-lesson-5905554/",
+    "license": "pexels-license",
+    "attribution": "Katerina Holmes via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set small and quiet under the home headline on the dark field, corners rounded 14px, no frame — a glimpse of the room the tool is for, never competing with the"
+  },
+  {
+    "path": "/images/classroom-front-row.png",
+    "subject": "Rows of desks in a daylight classroom",
+    "purpose": "",
+    "alt": "Empty classroom with rows of desks and tall windows",
+    "source": "https://images.pexels.com/photos/8500630/pexels-photo-8500630.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/desks-and-chairs-in-classroom-8500630/",
+    "license": "pexels-license",
+    "attribution": "RDNE Stock project via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-to",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the how-to steps at a 3:2 crop, rounded 14px, one tone into the dark system."
+  },
+  {
+    "path": "/images/classroom-line-up.png",
+    "subject": "A teacher faces a line of young children in a classroom",
+    "purpose": "",
+    "alt": "A teacher faces a line of young children lined up in a classroom",
+    "source": "https://images.pexels.com/photos/8363732/pexels-photo-8363732.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/kids-gorming-a-line-in-scholl-8363732/",
+    "license": "pexels-license",
+    "attribution": "RDNE Stock project via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "features",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the feature cards, softened one tone, rounded 14px."
+  },
+  {
+    "path": "/images/teacher-desk-planning.png",
+    "subject": "A teacher at a desk with a notebook and laptop",
+    "purpose": "",
+    "alt": "A teacher sits at a desk reading a notebook beside an open laptop",
+    "source": "https://images.pexels.com/photos/7012270/pexels-photo-7012270.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-with-black-framed-eyeglasses-holding-white-notebook-7012270/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "paid-themes",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Above the paid-themes note in the aside column, cropped 4:3, quiet in the dark palette."
+  },
+  {
+    "path": "/images/pricing-teacher-laptop.png",
+    "subject": "A teacher working at a laptop in a classroom",
+    "purpose": "",
+    "alt": "A teacher works on a laptop at a desk in a classroom",
+    "source": "https://images.pexels.com/photos/39190907/pexels-photo-39190907.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/educator-working-on-laptop-in-classroom-environment-39190907/",
+    "license": "pexels-license",
+    "attribution": "Vitaly Gariev via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "trust",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the trust note under the FAQ, 3:2 crop, never above the plan cards."
+  },
+  {
+    "path": "/images/contact-classroom-door.png",
+    "subject": "A bright school corridor with open classroom doors",
+    "purpose": "",
+    "alt": "A bright school corridor with tall windows and open classroom doors",
+    "source": "https://images.pexels.com/photos/373488/pexels-photo-373488.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/white-wall-paint-hallway-373488/",
+    "license": "pexels-license",
+    "attribution": "Pixabay via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "what-to-write",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "At the aside's foot, tall crop, tinted toward the blue system."
+  },
+  {
+    "path": "/images/entities/transition-2-3min.svg",
+    "subject": "Transition between activities",
+    "purpose": "",
+    "alt": "Transition between activities",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "transition-2-3min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/starter-5min.svg",
+    "subject": "Starter task or do-now question",
+    "purpose": "",
+    "alt": "Starter task or do-now question",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "starter-5min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/station-8-10min.svg",
+    "subject": "Station rotation round",
+    "purpose": "",
+    "alt": "Station rotation round",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "station-8-10min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/exit-4min.svg",
+    "subject": "Exit ticket or reflection",
+    "purpose": "",
+    "alt": "Exit ticket or reflection",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "exit-4min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/test-20-30min.svg",
+    "subject": "Timed test section",
+    "purpose": "",
+    "alt": "Timed test section",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "test-20-30min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-5-min.svg",
+    "subject": "5 minutes",
+    "purpose": "",
+    "alt": "5 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-5-min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-10-min.svg",
+    "subject": "10 minutes",
+    "purpose": "",
+    "alt": "10 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-10-min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-15-min.svg",
+    "subject": "15 minutes",
+    "purpose": "",
+    "alt": "15 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-15-min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-20-min.svg",
+    "subject": "20 minutes",
+    "purpose": "",
+    "alt": "20 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-20-min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-30-min.svg",
+    "subject": "30 minutes",
+    "purpose": "",
+    "alt": "30 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-30-min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/preset-60-min.svg",
+    "subject": "60 minutes",
+    "purpose": "",
+    "alt": "60 minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "preset-60-min",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-themes.svg",
+    "subject": "Themed scenes",
+    "purpose": "",
+    "alt": "Themed scenes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-themes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-presets.svg",
+    "subject": "Saved presets",
+    "purpose": "",
+    "alt": "Saved presets",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-presets",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-exam.svg",
+    "subject": "Exam mode",
+    "purpose": "",
+    "alt": "Exam mode",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-exam",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0F1D33;--surface:#182A47;--surface-raised:#22355A;--text:#F4F8FC;--text-dim:#B9C6DA;--accent:#FFB347;--accent-ink:#16233B;--secondary:#8FD8D2;--edge:#7A93BC;--radius:14px;--radius-inner:10px;--font-display:'Outfit',system-ui,sans-serif;--font-body:'Figtree',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;font-size:17px}h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:var(--radius-inner);font-family:var(--font-display);font-weight:600;font-size:17px;border:2px solid transparent;cursor:pointer}.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#FFC06A}.btn-primary:active{background:#E89B2E;transform:translateY(2px)}.btn-primary:disabled,[aria-disabled=true].btn-primary{background:#5A4A34;color:#B9AE9C;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--text);border-color:var(--edge)}.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}.btn-secondary:active{background:#2C4269;transform:translateY(2px)}.stepper button:active{background:#2C4269;color:var(--accent)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}input,select,textarea{background:var(--surface-raised);color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-inner);padding:12px 14px;min-height:48px;font:inherit}.invalid{border-color:var(--accent)}table{border-collapse:collapse;width:100%}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #2C4269}@media (max-width:900px){header nav{display:none}header .menu-btn{display:inline-flex}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "countdown-timer",
+    "theme-timer"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
+  "ogImage": "/images/classroom-projector-countdown.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Timers",
+    "links": [
+      {
+        "label": "Classroom Timer",
+        "href": "/"
+      },
+      {
+        "label": "Fullscreen",
+        "href": "/fullscreen/"
+      },
+      {
+        "label": "5-Minute Timer",
+        "href": "/5-minute-timer/"
+      },
+      {
+        "label": "Exam Timer",
+        "href": "/exam-timer/"
+      },
+      {
+        "label": "Sensory Timer",
+        "href": "/sensory-timer/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      }
+    ]
+  }
+],
+  "footerNote": "Classroom Timer is an independent tool for teachers and is not affiliated with any school platform or timer brand. A software timer is a classroom aid — don't leave an activity unsupervised on it alone."
+}

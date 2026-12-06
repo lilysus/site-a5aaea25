@@ -1,0 +1,58 @@
+{
+  "title": "Contact Classroom Timer",
+  "description": "Write to the Classroom Timer team through the message form. Tell us what you were timing and what went wrong, and we will reply.",
+  "h1": "Contact Classroom Timer",
+  "heroText": "This site is run independently by its owner. The fastest way to reach a real person is the message form below; messages are read and answered in order.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "A few details let us act on your message without a second round of questions.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the duration you set and what the timer showed. A screenshot helps and is worth a thousand guesses."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and what you expected. Requests from teachers shape what gets built next."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the email address on the subscription and roughly when you paid, so the right account can be found."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the email address it is tied to."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot troubleshoot your school's projector, whiteboard drivers or network filtering, and we cannot give lesson-planning advice. If the timer itself misbehaves in your browser, write to us and we will fix the timer."
+    },
+    {
+      "id": "links",
+      "title": "Answers you may need first",
+      "body": "Many questions are already answered on the site: how the timers work lives on the [home page](/), the quiet test setup on the [exam timer](/exam-timer/) page, and what the plans cost on [pricing](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Classroom Timer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Classroom Timer",
+      "url": "https://classroomtimertool.com/"
+    }
+  }
+}
