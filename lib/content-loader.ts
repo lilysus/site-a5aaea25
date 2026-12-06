@@ -19,13 +19,17 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
   for (const candidate of candidates) {
     if (!candidate) continue;
+    let raw: string;
     try {
-      const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
-      const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
     } catch {
-      continue;
+      continue; // no file under this name — try the next candidate
     }
+    // A corrupt content file must fail the build loudly, never silently fall
+    // back to the route stub (that once left /pricing/ rendering 29 of 411
+    // frozen words with no section anchors or FAQ schema).
+    const parsed = JSON.parse(raw) as PageContent;
+    if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
   }
   return contentFromRoute(route);
 }
