@@ -19,13 +19,18 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
   for (const candidate of candidates) {
     if (!candidate) continue;
+    let raw: string;
     try {
-      const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
-      const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
     } catch {
-      continue;
+      continue; // no content file for this candidate: the route stub is the right fallback
     }
+    // The frozen copy document exists, so it is the contract: a file that does
+    // not parse (or has no h1) must fail the build loudly — a silent fallback
+    // here shrank whole pages to their title + description (run 15f61d9b-bbc-infra-qa).
+    const parsed = JSON.parse(raw) as PageContent;
+    if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+    throw new Error(`content/${candidate}.json has no string h1 — fix the frozen copy`);
   }
   return contentFromRoute(route);
 }
