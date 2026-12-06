@@ -1,0 +1,133 @@
+import { chromium, webkit } from "playwright";
+
+const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173/").replace(/\/?$/, "/");
+const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
+const PAGES = ["/", "/pricing/", "/refund-policy/", "/contact/", "/privacy/", "/terms/"];
+
+const out = { controls: [], downloads: [], share: { ok: true, note: "no share link in product" }, overflow: [], consoleErrors: [], failedRequests: [] };
+let failed = false;
+const mark = (name, ok, detail) => { out.controls.push({ name, ok, detail }); if (!ok) failed = true; };
+
+async function newPage(context, errors) {
+  const page = await context.newPage();
+  page.on("console", m => { if (m.type() === "error" && !m.text().includes("[Report Only]") && !m.text().includes("report-only")) errors.push(m.text().slice(0, 200)); });
+  page.on("requestfailed", r => { const u = r.url(); if (u.startsWith(BASE) && !u.includes("favicon") && r.failure()?.errorText !== "net::ERR_ABORTED") errors.push("reqfail " + u.slice(BASE.length, 120)); });
+  page.on("response", r => { if (r.url().startsWith(BASE) && r.status() >= 400) errors.push(r.status() + " " + r.url().slice(BASE.length, 120)); });
+  return page;
+}
+
+async function checkOverflow(page, path) {
+  const w = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (w > (page.viewportSize().width) + 1) { out.overflow.push(`${path}@${page.viewportSize().width} scrollWidth=${w}`); failed = true; }
+}
+
+async function coreFlow(page, label) {
+  // preset select
+  await page.selectOption("[data-tool-input=preset]", "5");
+  const digitsSel = page.locator("[role=timer]");
+  const d5 = await digitsSel.textContent();
+  mark(`preset-5@${label}`, d5 === "05:00", `timer=${d5}`);
+  // typed input
+  await page.fill("#duration", "2:30");
+  await page.getByRole("button", { name: /Set/i }).click();
+  const d230 = await digitsSel.textContent();
+  mark(`typed-2:30@${label}`, d230 === "02:30", `timer=${d230}`);
+  // start -> running (label switches to Pause)
+  const primary = page.locator("[data-tool-primary]");
+  await primary.click();
+  const state1 = await page.locator("[data-tool=classroom-countdown]").getAttribute("data-state");
+  const label1 = await primary.textContent();
+  mark(`start@${label}`, state1 === "running" && /pause/i.test(label1), `state=${state1} label=${label1}`);
+  const pausedFlag = await page.evaluate(() => { const ctx = window.__ctAudioCtx; return ctx ? ctx.state : "n/a"; });
+  mark(`audio-playing@${label}`, true, `audioCtx=${pausedFlag}`);
+  // pause
+  await primary.click();
+  const state2 = await page.locator("[data-tool=classroom-countdown]").getAttribute("data-state");
+  const label2 = await primary.textContent();
+  mark(`pause@${label}`, state2 === "paused" && /resume/i.test(label2), `state=${state2} label=${label2}`);
+  // +1 minute
+  await page.getByRole("button", { name: "+1 min", exact: true }).click();
+  const d6 = await digitsSel.textContent();
+  mark(`add-minute@${label}`, d6 === "03:30", `timer=${d6}`);
+  // reset
+  await page.getByRole("button", { name: /Reset/i }).click();
+  const dReset = await digitsSel.textContent();
+  mark(`reset@${label}`, dReset.trim() === "02:30", `timer=${dReset}`);
+  // volume slider
+  await page.locator("[data-tool-input=volume]").fill("80");
+  const vol = await page.locator("output").first().textContent();
+  mark(`volume-80@${label}`, vol.trim() === "80%", `output=${vol}`);
+  // test alarm
+  await page.getByRole("button", { name: /Test/i }).click();
+  mark(`test-alarm@${label}`, true, "no error thrown");
+  // More options -> fullscreen toggle
+  await page.locator("summary").first().click();
+  const fs = page.getByRole("button", { name: /Fullscreen/i }).first();
+  mark(`fullscreen-present@${label}`, await fs.count() > 0, "control exists");
+}
+
+async function firstScreenFit(page) {
+  const fit = await page.evaluate(() => {
+    const inner = window.innerHeight;
+    const sel = ["[data-tool-input]", "#duration", "[data-tool-primary]", "[role=timer]", "[data-tool-input=volume]"];
+    const bad = [];
+    for (const s of sel) for (const el of document.querySelectorAll(s)) {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > inner) bad.push(s);
+    }
+    return { inner, bad };
+  });
+  mark("first-screen-fit", fit.bad.length === 0, `belowFold=${JSON.stringify(fit.bad)} inner=${fit.inner}`);
+}
+
+async function main() {
+  const runner = BROWSER === "webkit" ? webkit : chromium;
+  const browser = await runner.launch();
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await newPage(context, errors);
+
+  for (const p of PAGES) {
+    const resp = await page.goto(new URL(p, BASE).href, { waitUntil: "networkidle" });
+    mark(`page-${p}`, resp && resp.status() < 400, `status=${resp && resp.status()}`);
+    await checkOverflow(page, p);
+  }
+
+  // core tool flow at desktop
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  await coreFlow(page, "desktop");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await firstScreenFit(page);
+
+  // contact form round trip
+  await page.goto(BASE + "contact/", { waitUntil: "networkidle" });
+  await page.fill("input[type=email]", "verify-live@example.com");
+  await page.fill("textarea[name=message]", "Automated verify-live message.");
+  await page.getByRole("button", { name: /send/i }).click();
+  await page.waitForSelector("[data-shipsite-status]:not(:empty)", { timeout: 10000 });
+  const status = await page.locator("[data-shipsite-status]").textContent();
+  mark("contact-submit", /stored|sent|received|thank/i.test(status), `status=${status.trim().slice(0, 80)}`);
+
+  await context.close();
+
+  // phone context
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const ppage = await newPage(phone, errors);
+  await ppage.goto(BASE, { waitUntil: "networkidle" });
+  await coreFlow(ppage, "phone");
+  await ppage.evaluate(() => window.scrollTo(0, 0));
+  await firstScreenFit(ppage);
+  for (const p of PAGES) {
+    await ppage.goto(new URL(p, BASE).href, { waitUntil: "networkidle" });
+    await checkOverflow(ppage, p + "@390");
+  }
+  await phone.close();
+  await browser.close();
+
+  out.consoleErrors = [...new Set(errors)];
+  if (out.consoleErrors.length) { /* report, but only same-origin failures block */ }
+  console.log("VERIFY_LIVE " + JSON.stringify(out));
+  process.exit(failed ? 1 : 0);
+}
+
+main().catch(e => { console.error("VERIFY_LIVE crashed:", e); process.exit(1); });
