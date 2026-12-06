@@ -194,6 +194,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
     }
   ],
   "navGroups": [],
@@ -1281,15 +1285,11 @@
       ]
     },
     {
-      "title": "Support",
+      "title": "Contact",
       "links": [
         {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund-policy/"
+          "label": "hello@classroomtimertool.com",
+          "href": "mailto:hello@classroomtimertool.com"
         }
       ]
     },
@@ -1303,12 +1303,15 @@
         {
           "label": "Terms of Service",
           "href": "/terms/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy/"
         }
       ]
     }
   ],
   "footerNote": "Classroom Timer is an independent site, not affiliated with Online-Stopwatch or Classroomscreen. Teacher plan payments run through Stripe; cancel anytime, full refund within 14 days.",
-  "analyticsTags": {},
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
