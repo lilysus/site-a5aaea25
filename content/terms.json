@@ -1,0 +1,46 @@
+{
+  "title": "Terms of Service — Classroom Timer",
+  "description": "The terms of service for Classroom Timer: acceptable use, the timer provided as-is, liability limits, and the terms that govern Teacher plan subscriptions.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Classroom Timer, the free countdown tool and, if you subscribe, the Teacher plan. By using the site you agree to them.",
+  "ctas": [
+    {
+      "label": "Back to the timer",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site as it is meant to be used: a timer for classrooms and other real schedules. Do not attempt to disrupt the service, access it through automated means that degrade it for others, or resell access to the paid plan. You remain responsible for how you use the timer in your own setting, including supervising students around it."
+    },
+    {
+      "id": "as-is",
+      "title": "The service is provided as-is",
+      "body": "Classroom Timer is provided as-is, without warranties of any kind. The countdown is driven by your device's clock and can drift slightly from other clocks, especially on a device whose sleep settings interrupt the browser. Set the timer, glance at it, and treat it as a pacing aid, not a certified timekeeper."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the fullest extent the law allows, Classroom Timer and its owner are not liable for any damages arising from timer error, a missed alarm, a lost countdown, or any other use of the site, including in an exam or timed assessment, where you must keep your own backup timing. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "The Teacher plan is a subscription that renews at the interval you chose: $3 monthly or $30 yearly, until cancelled. You can cancel anytime, and your plan stays active until the end of the period you paid for. The 14-day refund promise in the refund policy applies to subscriptions. Prices may change with notice before a renewal; you will never be charged a new price without the chance to cancel first."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "These terms may change as the product does; the current version on this page is the one that applies. If a change matters to a subscription you hold, we notify you by the email on your receipt before it takes effect. Questions about these terms go through the [contact form](/contact/). The privacy policy explains what data the site handles, and the refund policy states the refund terms in full."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service — Classroom Timer",
+    "url": "https://site.example/terms/"
+  }
+}

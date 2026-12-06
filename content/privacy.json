@@ -1,0 +1,52 @@
+{
+  "title": "Privacy Policy — Classroom Timer",
+  "description": "The Classroom Timer privacy policy: the free timer collects no personal data: no accounts, no cookies, no ad trackers. Aggregate counts and payments explained.",
+  "h1": "Privacy Policy",
+  "heroText": "Classroom Timer is built to need as little of your data as possible. The free timer runs in your browser and collects nothing about you: no account, no cookies, no advertising trackers.",
+  "ctas": [
+    {
+      "label": "Contact us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "Free visitors: nothing personal. The site counts page views and timer starts in aggregate, without cookies and without identifiers, so we know the tool is being used but not who by. Nothing you set — durations, presets, themes — is recorded on a server."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "If you subscribe to the Teacher plan, payment is handled by Stripe, our payment provider. Stripe processes your card details under its own privacy terms; we receive only enough to identify your subscription, such as the email address on the receipt. We never see or store card numbers."
+    },
+    {
+      "id": "children",
+      "title": "Children's privacy",
+      "body": "This site is shown to children in classrooms every day, and it is built for that: it collects no personal information from anyone, including children under 13, consistent with the Children's Online Privacy Protection Act (COPPA). No account is required to use the free timer, and we do not create profiles of students or track them across sites."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and contact",
+      "body": "Because the free tier holds no personal data, there is usually nothing to delete. If you subscribed and want your subscription data removed, or you have a question about anything on this page, write through the [contact form](/contact/). Changes to this policy are dated on this page when they happen, and continued use after a change means you accept it."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you use cookies?",
+      "answer": "No. The site carries no cookies and no advertising trackers. The aggregate usage counts are cookieless and contain no identifiers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Classroom Timer",
+    "url": "https://site.example/privacy/"
+  }
+}

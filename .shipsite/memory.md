@@ -1,0 +1,24 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+- 2026-12-05 · check_design 对「首屏对比前三」每个逗号分句都要求紧跟（依据：…），逗号并列的两个分句必须各带依据；以及 sites 已带 noto serif sc / #14332e 深绿系，本项目改用 Schibsted Grotesk / Public Sans + #0e1526/#ffc94d 避免同族。 — why: turn 4 两次 prose 修订因此被拒且检查额度耗尽；下一轮写中文对比章节时一次写对，避免浪费检查轮次。 (from run_b260672a-126-design)
+
+## Lessons
+- 2026-12-05 · 首页 h1 不能用品牌语声行单独充当：render 前置检查要求 h1 携带主关键词（"free online classroom timer"），品牌语声行下移进 lede；契约里 brand_voice.headline 也要改写为含关键词的句子才能与出图一致。 — why: 本阶段 render_draft 以 h1 缺关键词为由拒稿一次；browser 通道仍不可用（同 2026-12-05 记录），出图前先按此修正可省一轮。 (from run_d7cc08ea-d91-design)
+- 2026-12-05 · 本站设计阶段站点浏览器通道未连接（owner_browser_unavailable:not_connected），render_draft 无法出图；首页首屏草稿已存且 self_check_draft 源级自查无阻塞项。设计方向已冻结：深蓝黑 #0e1526 场、琥珀收缩环 #ffc94d 为唯一饱和色、Schibsted Grotesk/Public Sans、签名母题=300° 派收缩环。 — why: 跨 3 回合 10 次 render 全部因浏览器通道失败，非草稿问题；下游构建阶段应直接按已通过 check_design 的契约（passes:true）建页并出图复核，不要重试本阶段的 render 或重学设计方向。 (from run_b260672a-126-design)

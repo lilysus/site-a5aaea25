@@ -1,0 +1,137 @@
+{
+  "title": "Free Online Classroom Timer for Projectors & Whiteboards",
+  "description": "Project a big, free classroom timer on your whiteboard or projector. Presets from 1 to 60 minutes, a fullscreen countdown ring and an end alarm. No sign-up needed.",
+  "h1": "Free Online Classroom Timer",
+  "heroText": "Set a time limit the whole class can see, mid-lesson, in seconds. Classroom Timer is a free online countdown timer built for projectors and whiteboards: pick a preset or type a time, run it fullscreen, and every student paces themselves against the shrinking ring. No sign-up, no ads, and nothing leaves your browser.",
+  "ctas": [
+    {
+      "label": "Start the countdown",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Teacher plan",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three taps from a lesson in motion to a countdown the back row can read.",
+      "steps": [
+        {
+          "title": "Pick a duration",
+          "body": "Tap a preset chip from 1 to 60 minutes, or type an exact time like 7:30 for a spelling sprint or a science rotation."
+        },
+        {
+          "title": "Run it fullscreen",
+          "body": "One click fills the screen with the countdown ring, sized for a projector or interactive whiteboard at the front of the room."
+        },
+        {
+          "title": "Adjust mid-run",
+          "body": "A discussion runs long or finishes early? Add or remove a single minute without stopping the countdown."
+        },
+        {
+          "title": "Let the alarm close it",
+          "body": "When time is up, an alarm sounds at the volume you set, so the transition starts itself even if you are across the room."
+        }
+      ]
+    },
+    {
+      "id": "built-for-the-classroom",
+      "title": "Built for the classroom screen",
+      "body": "Details teachers ask for on a projected countdown, in one place.",
+      "items": [
+        {
+          "title": "A ring that shows time at a glance",
+          "body": "The countdown shrinks as a proportional ring, so first graders and eighth graders both read how much time is left without decoding digits."
+        },
+        {
+          "title": "An ends-at clock",
+          "body": "The screen shows the exact time the countdown finishes, so students working to a deadline know their own finish line."
+        },
+        {
+          "title": "Readable from anywhere",
+          "body": "Large type and high contrast keep the remaining time visible from the back of the room and on washed-out projectors."
+        },
+        {
+          "title": "Runs on what you already have",
+          "body": "It works in the browser on your classroom laptop, desktop or interactive panel. Nothing to install, nothing for IT to approve."
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free for every lesson",
+      "body": "The full countdown timer is free, every day, with no account. Teachers who want a set of classroom themes, saved presets and an exam mode can subscribe to the Teacher plan from $2.50 a month on yearly billing: details and prices on the [pricing page](/pricing/), and every subscription carries a [14-day refund promise](/refund-policy/). Your use of the free timer stays private: nothing you set or run is stored, as the [privacy policy](/privacy/) records."
+    },
+    {
+      "id": "start-now",
+      "title": "Start your countdown",
+      "body": "Scroll back up, tap a duration, and put a timer on the screen before your next transition begins."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the classroom timer work without internet?",
+      "answer": "Once the page is open, the countdown itself runs entirely in your browser, so a dropped connection mid-lesson does not stop a running timer. You do need the page loaded to start a new countdown."
+    },
+    {
+      "question": "Can students see it from the back of the room?",
+      "answer": "Yes. Fullscreen mode uses large, high-contrast digits and a ring that shrinks in proportion to the time left, sized for projectors and whiteboards viewed from across a classroom."
+    },
+    {
+      "question": "Do you store anything about me or my class?",
+      "answer": "No. The free timer keeps nothing: no account, no cookies, and no record of the durations you set. The privacy policy explains the only data the site ever touches."
+    },
+    {
+      "question": "Can I use my preset times on another device?",
+      "answer": "Saved presets belong to the Teacher plan and stay with your account, so your usual rotation, like 10:00 independent reading and 5:00 clean-up, is ready on whichever classroom device you sign in on."
+    },
+    {
+      "question": "What does the paid plan add for a teacher?",
+      "answer": "The Teacher plan adds a library of 24 classroom themes, 100 saved presets and an exam mode, on top of the free timer everyone already has."
+    },
+    {
+      "question": "Who can I write to if something looks wrong?",
+      "answer": "Use the contact form: tell us what you set, what you saw, and what you expected, and a person reads it. Questions about subscriptions and billing go to the same place."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Free Online Classroom Timer for Projectors & Whiteboards",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Classroom Timer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern browser",
+        "url": "https://site.example/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "description": "Full countdown timer, free, no account"
+          }
+        ]
+      }
+    ]
+  }
+}
