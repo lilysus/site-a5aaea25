@@ -67,12 +67,30 @@ async function coreFlow(page, label) {
   await page.waitForTimeout(400);
   const alarm1 = await page.evaluate((t0) => { const ctx = window.__ctAudioCtx; return ctx ? { state: ctx.state, dt: ctx.currentTime - t0 } : null; }, alarm0 ? alarm0.t : 0);
   mark(`test-alarm@${label}`, !!alarm1 && alarm1.state === "running" && alarm1.dt > 0.05, `audioCtx=${alarm1 ? alarm1.state : "none"} advanced=${alarm1 ? alarm1.dt.toFixed(3) : "n/a"}s`);
-  // fullscreen toggle: top-level control, one click in, one click out
+  // fullscreen toggle: top-level control, one click in, one click out. On
+  // engines without the element Fullscreen API (iPhone Safari) the tool
+  // keeps the promise with its own fake-fullscreen overlay, marked
+  // data-fake-fullscreen; the check accepts either path but only after
+  // measuring that the tool really covers the viewport, and that the exit
+  // click clears it again.
+  const inFs = () => {
+    const doc = document;
+    const el = document.querySelector("[data-timer]");
+    const on = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement || (el && el.hasAttribute("data-fake-fullscreen")));
+    if (!on || !el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= window.innerWidth - 2 && r.height >= window.innerHeight - 2;
+  };
+  const outFs = () => {
+    const doc = document;
+    const el = document.querySelector("[data-timer]");
+    return !doc.fullscreenElement && !doc.webkitFullscreenElement && !(el && el.hasAttribute("data-fake-fullscreen"));
+  };
   try {
-    await page.getByRole("button", { name: /Fullscreen/i, exact: true }).click();
-    await page.waitForFunction(() => !!document.fullscreenElement, null, { timeout: 5000 });
+    await page.getByRole("button", { name: /^Fullscreen/i }).click();
+    await page.waitForFunction(inFs, null, { timeout: 5000 });
     await page.getByRole("button", { name: /Exit fullscreen/i }).click();
-    await page.waitForFunction(() => !document.fullscreenElement, null, { timeout: 5000 });
+    await page.waitForFunction(outFs, null, { timeout: 5000 });
     mark(`fullscreen-toggle@${label}`, true, "entered and exited fullscreen");
   } catch (e) {
     mark(`fullscreen-toggle@${label}`, false, String(e).slice(0, 120));

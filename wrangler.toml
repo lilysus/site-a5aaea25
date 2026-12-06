@@ -69,5 +69,5 @@ database_name = "site-a5aaea25-production"
 database_id = "356f4c6a-32e0-4b07-9d55-08f8b09e2c02"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-c6ecb689-2ae-site-a5aaea25.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://classroomtimertool.com"
 SHIPSITE_ENVIRONMENT = "production"

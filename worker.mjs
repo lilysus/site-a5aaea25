@@ -87,6 +87,29 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - In production the Worker's own workers.dev address must not serve the
+//   site as a second copy: workers.dev has no zone, so no deployment-level
+//   redirect rule can attach there — the Worker's code is the only place
+//   this redirect can live. Every request on *.workers.dev moves
+//   permanently (301, 308 with the body for other methods) to the same path
+//   and query on NEXT_PUBLIC_SITE_URL, the owner's domain once it serves,
+//   so visitors and search ranking move with it. The preview keeps its
+//   workers.dev address and never redirects. No loop: the target host equal
+//   to the request host skips the redirect.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  let target;
+  try { target = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "")); } catch { return null; }
+  if (target.protocol !== "https:" || target.hostname.toLowerCase() === host) return null;
+  target.pathname = url.pathname;
+  target.search = url.search;
+  return target.toString();
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -115,6 +138,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(env.SHIPSITE_ENVIRONMENT !== "production" ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
+    const domainUrl = workersDevRedirectFor(request.url, env);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own /api routes live in backend/routes.mjs; it answers null
     // for anything that is not /api/*, which falls through to the assets.
     const api = await handleApi(request, env);
