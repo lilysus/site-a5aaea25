@@ -48,7 +48,16 @@ export default function HomePage({ content, config }: { content: PageContent; co
             </figure>
           </div>
 
-          <CountdownTimer ui={ui} toolId="countdown-timer" variant="standard" initialMinutes={5} />
+          <div className="tool-stack">
+            <CountdownTimer ui={ui} toolId="countdown-timer" variant="standard" initialMinutes={5} />
+            <div className="theme-timer-block">
+              <h2>Themed countdown</h2>
+              <p className="hint">
+                The same countdown inside an animated scene — Space, Ocean, Seasons or Holidays.
+              </p>
+              <CountdownTimer ui={ui} toolId="theme-timer" variant="standard" initialMinutes={5} />
+            </div>
+          </div>
         </div>
 
         {sections.map((section) => {

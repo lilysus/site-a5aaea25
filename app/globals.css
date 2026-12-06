@@ -99,6 +99,8 @@ h1{font-size:clamp(34px,3.4vw,46px);line-height:1.12;margin:10px 0 14px}
 .hero-photo figcaption{font-size:13px;color:var(--dim);margin-top:8px}
 
 /* tool card */
+.tool-stack{display:flex;flex-direction:column;gap:40px;min-width:0}
+.theme-timer-block h2{font-size:24px;margin:0 0 6px}
 .tool{background:var(--surface);border-radius:var(--r);padding:28px 28px 24px;display:flex;flex-direction:column;gap:20px;position:relative}
 .tool.fake-fs{position:fixed;inset:0;z-index:1000;border-radius:0;overflow:auto;background:var(--background);padding:40px 24px;justify-content:center}
 .dial{display:flex;align-items:center;justify-content:center;position:relative;height:280px}

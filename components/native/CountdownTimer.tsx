@@ -54,6 +54,10 @@ export default function CountdownTimer({
   const [holdHint, setHoldHint] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
+  // Two tool surfaces share this component (the countdown and the themed
+  // countdown both live on "/"), so every field id is namespaced per tool.
+  const pid = toolId === "countdown-timer" ? "ct" : "tt";
+
   const toolRef = useRef<HTMLDivElement | null>(null);
   const endAtRef = useRef(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -344,11 +348,11 @@ export default function CountdownTimer({
 
       <div className="set">
         <div className="field">
-          <label htmlFor="ct-minutes">{ui.minutes}</label>
+          <label htmlFor={`${pid}-minutes`}>{ui.minutes}</label>
           <div className="stepper">
             <button type="button" aria-label={ui.decreaseMinutes} onClick={() => bump("m", -1)}>−</button>
             <input
-              id="ct-minutes"
+              id={`${pid}-minutes`}
               type="number"
               inputMode="numeric"
               min={0}
@@ -361,11 +365,11 @@ export default function CountdownTimer({
           </div>
         </div>
         <div className="field">
-          <label htmlFor="ct-seconds">{ui.seconds}</label>
+          <label htmlFor={`${pid}-seconds`}>{ui.seconds}</label>
           <div className="stepper">
             <button type="button" aria-label={ui.decreaseSeconds} onClick={() => bump("s", -1)}>−</button>
             <input
-              id="ct-seconds"
+              id={`${pid}-seconds`}
               type="number"
               inputMode="numeric"
               min={0}
@@ -379,8 +383,8 @@ export default function CountdownTimer({
         </div>
         {showTheme && (
           <div className="field">
-            <label htmlFor="ct-theme">{ui.theme}</label>
-            <select id="ct-theme" data-tool-input="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <label htmlFor={`${pid}-theme`}>{ui.theme}</label>
+            <select id={`${pid}-theme`} data-tool-input="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
               {FREE_THEMES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
@@ -440,17 +444,17 @@ export default function CountdownTimer({
       <p className="end-note">{quiet ? ui.alarmPlayedSilent : ui.endNote}</p>
 
       <div className="vol">
-        <label htmlFor="ct-vol">{ui.alarmVolume}</label>
+        <label htmlFor={`${pid}-vol`}>{ui.alarmVolume}</label>
         <input
           type="range"
-          id="ct-vol"
+          id={`${pid}-vol`}
           min={0}
           max={100}
           value={volume}
           disabled={muted || quiet}
           onChange={(e) => setVolume(Number(e.target.value))}
         />
-        <output htmlFor="ct-vol">{volume}</output>
+        <output htmlFor={`${pid}-vol`}>{volume}</output>
         <button type="button" className="quiet-link" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>
           {muted ? ui.unmute : ui.mute}
         </button>
