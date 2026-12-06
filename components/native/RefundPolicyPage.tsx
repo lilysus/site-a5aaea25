@@ -1,7 +1,7 @@
 import { Container } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import type {NativeRouteProps} from "./registry.tsx";
-import { copy } from "./Copy.tsx";
+import type {NativeRouteProps} from "./registry";
+import { copy } from "./Copy";
 
 export default function RefundPolicyPage({config,content:d}:NativeRouteProps) {
   const steps = d.sections?.find((s) => s.id === "how-to-request");

@@ -1,9 +1,9 @@
-import {copy} from './Copy.tsx';
+import {copy} from './Copy';
 import {Container} from '@/components/Layout';
 import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
 import {uiStringsFor} from '@/lib/ui-strings';
-import Countdown from './Countdown.tsx';
-import type {NativeRouteProps} from './registry.tsx';
+import Countdown from './Countdown';
+import type {NativeRouteProps} from './registry';
 export default function ExamTimerPage({config,content}:NativeRouteProps){
  const s=uiStringsFor('en').tool;
  const closing=content.sections?.find(x=>x.id==='start-exam');
