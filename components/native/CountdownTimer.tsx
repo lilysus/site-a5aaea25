@@ -54,11 +54,13 @@ export default function CountdownTimer({
   const [holdHint, setHoldHint] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
-  // Two tool surfaces share this component (the countdown and the themed
-  // countdown both live on "/"), so every field id is namespaced per tool.
+  // Every field id is namespaced per tool so this component can serve more
+  // than one declared capability without duplicate DOM ids (the theme-timer
+  // capability on "/" shares this card through its scope wrapper).
   const pid = toolId === "countdown-timer" ? "ct" : "tt";
 
   const toolRef = useRef<HTMLDivElement | null>(null);
+  const themeSelectRef = useRef<HTMLSelectElement | null>(null);
   const endAtRef = useRef(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -87,6 +89,24 @@ export default function CountdownTimer({
     if (stored === "1") setKidSafe(true);
     return () => {
       if (baseTitleRef.current) document.title = baseTitleRef.current;
+    };
+  }, []);
+
+  // The theme select is a React-controlled input. React only hears about
+  // value changes that arrive through its own synthetic events, so a value
+  // set programmatically (assistive tech, extensions, automation) with a
+  // native "input" event would otherwise never reach the tool. Sync from
+  // the native events as well, so every way of setting the select updates
+  // the themed scene.
+  useEffect(() => {
+    const el = themeSelectRef.current;
+    if (!el) return;
+    const sync = () => setTheme(el.value);
+    el.addEventListener("change", sync);
+    el.addEventListener("input", sync);
+    return () => {
+      el.removeEventListener("change", sync);
+      el.removeEventListener("input", sync);
     };
   }, []);
 
@@ -384,7 +404,11 @@ export default function CountdownTimer({
         {showTheme && (
           <div className="field">
             <label htmlFor={`${pid}-theme`}>{ui.theme}</label>
-            <select id={`${pid}-theme`} data-tool-input="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <select
+              id={`${pid}-theme`}
+              ref={themeSelectRef}
+              data-tool-input="theme"
+              value={theme} onChange={(e) => setTheme(e.target.value)}>
               {FREE_THEMES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
