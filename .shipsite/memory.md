@@ -14,7 +14,8 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-06 · Maker chose build: Route 1 (/) passes the unlabeled-controls check and the tool's promise holds as worded: the alarm-volume slider carries a programmatic accessible name tied to i — why: QA blocked on one accessibility defect (unlabeled alarm-volume control) on the home page, and the value-promise check marks the fullscreen promise partial because the copy says "one click" while Fullscreen sits inside "More options". Both a (from run_15f61d9b-bbc-infra-qa)
+- 2026-12-06 · 首页工具主控件布局规则：Fullscreen 必须是主控件区的顶层按钮（Start/Pause/Reset 旁），不得折叠进 "More options"——文案冻结为 "Run it fullscreen: One click fills the screen"，控件必须兑现一次点击；报警音量滑块必须带与可见文字 "Alarm volume" 绑定的程序化标签（<label for> 或 aria-label），仅显示数值（如 "65 — why: QA run_15f61d9b-bbc-infra-qa 因音量控件无 accessible name 阻断；同时价值承诺检查把 "一键全屏" 记为 partial，因为 Fullscreen 曾藏在 More options 里需两次点击。修复走 build（控件补标签+上移 Fullscreen），不改文案。 (from run_15f61d9b-bbc-infra-qa)
 
 ## Open issues
 - 2026-12-05 · check_design 对「首屏对比前三」每个逗号分句都要求紧跟（依据：…），逗号并列的两个分句必须各带依据；以及 sites 已带 noto serif sc / #14332e 深绿系，本项目改用 Schibsted Grotesk / Public Sans + #0e1526/#ffc94d 避免同族。 — why: turn 4 两次 prose 修订因此被拒且检查额度耗尽；下一轮写中文对比章节时一次写对，避免浪费检查轮次。 (from run_b260672a-126-design)

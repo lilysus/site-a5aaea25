@@ -60,10 +60,16 @@ async function coreFlow(page, label) {
   // test alarm
   await page.getByRole("button", { name: /Test/i }).click();
   mark(`test-alarm@${label}`, true, "no error thrown");
-  // More options -> fullscreen toggle
-  await page.locator("summary").first().click();
-  const fs = page.getByRole("button", { name: /Fullscreen/i }).first();
-  mark(`fullscreen-present@${label}`, await fs.count() > 0, "control exists");
+  // fullscreen toggle: top-level control, one click in, one click out
+  try {
+    await page.getByRole("button", { name: /Fullscreen/i, exact: true }).click();
+    await page.waitForFunction(() => !!document.fullscreenElement, null, { timeout: 5000 });
+    await page.getByRole("button", { name: /Exit fullscreen/i }).click();
+    await page.waitForFunction(() => !document.fullscreenElement, null, { timeout: 5000 });
+    mark(`fullscreen-toggle@${label}`, true, "entered and exited fullscreen");
+  } catch (e) {
+    mark(`fullscreen-toggle@${label}`, false, String(e).slice(0, 120));
+  }
 }
 
 async function firstScreenFit(page) {
