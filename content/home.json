@@ -75,7 +75,7 @@
     {
       "id": "free-and-paid",
       "title": "Free for every lesson",
-      "body": "The full countdown timer is free, every day, with no account. Teachers who want a set of classroom themes, saved presets and an exam mode can subscribe to the Teacher plan from $2.50 a month on yearly billing: details and prices on the [pricing page](/pricing/), and every subscription carries a [14-day refund promise](/refund-policy/). Your use of the free timer stays private: nothing you set or run is stored, as the [privacy policy](/privacy/) records."
+      "body": "The full countdown timer is free, every day, with no account. Classroom themes, saved presets and an exam mode are planned for the Teacher plan: it is not open for subscriptions yet, and the plans and prices on the [pricing page](/pricing/) say what it will include. Your use of the free timer stays private: no account, no cookies, and nothing about who used it is stored, as the [privacy policy](/privacy/) records."
     },
     {
       "id": "start-now",
@@ -94,11 +94,11 @@
     },
     {
       "question": "Do you store anything about me or my class?",
-      "answer": "No. There is no account and no cookies, and nothing about you is recorded. The timer runs in your browser; the site counts only anonymous usage — that a timer ran and how long — never who you are or what you set. The privacy policy has the details."
+      "answer": "No. There is no account and no cookies, and nothing about who used the timer is stored: the timer runs entirely in your browser. The privacy policy has the details."
     },
     {
       "question": "Can I use my preset times on another device?",
-      "answer": "Saved presets belong to the Teacher plan and stay with your account, so your usual rotation, like 10:00 independent reading and 5:00 clean-up, is ready on whichever classroom device you sign in on."
+      "answer": "Saved presets are planned for the Teacher plan, which is not open for subscriptions yet, so there is nothing to sign in to today. The free timer keeps everything in your browser with no account: your preset times live on the device you set them on."
     },
     {
       "question": "What does the paid plan add for a teacher?",
