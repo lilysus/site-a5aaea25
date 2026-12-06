@@ -12,13 +12,41 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  start: "Start the countdown",
+  pause: "Pause",
+  resume: "Resume",
+  stop: "Stop",
+  fullscreen: "Fullscreen",
+  exitFullscreen: "Exit fullscreen",
+  mute: "Mute alarm",
+  unmute: "Unmute alarm",
+  alarmVolume: "Alarm volume",
+  settings: "Settings",
+  kidSafe: "Kid-safe stop (hold longer to end early)",
+  presets: "Presets",
+  presetMinutes: "{n} min",
+  statusReady: "Ready — press Start",
+  statusRunning: "Running… hold Stop to end early",
+  statusPaused: "Paused",
+  statusEnded: "Time's up",
+  endNote: "Time's up — the alarm played and the screen flashed.",
+  idleHint: "Set the length, press Start — it fills the screen for the projector with one click.",
+  runHint: "Controls fade for the class; press and hold Stop to end early.",
+  holdHint: "Keep holding to end early…",
+  minutes: "Minutes",
+  seconds: "Seconds",
+  theme: "Theme",
+  decreaseMinutes: "Decrease minutes",
+  increaseMinutes: "Increase minutes",
+  decreaseSeconds: "Decrease seconds",
+  increaseSeconds: "Increase seconds",
+  tabTitleSuffix: "Classroom Timer",
+  quietMode: "Quiet mode (no sound, visual alert only)",
+  hideDigits: "Calm display (hide the digits)",
+  alarmPlayedSilent: "Time's up — visual alert shown (quiet mode).",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
