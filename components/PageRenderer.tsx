@@ -10,6 +10,10 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+// The site's own measurement (owner-accounts.md, "Analytics" + "Events"):
+// analytics tags from lib/site-config.json analyticsTags, production only,
+// and one page_view per page view.
+import { AnalyticsLoader, PageViewTracker } from "./site/Measure";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -416,7 +420,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
+            code (owner 2026-11-20); QA measures each outcome. The site's
+            measurement is that code too: AnalyticsLoader reads
+            lib/site-config.json analyticsTags (production builds only) and
+            PageViewTracker reports one page_view per page view. */}
+        <AnalyticsLoader />
+        <PageViewTracker />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>

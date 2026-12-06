@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Classroom Timer for Teachers",
-      "description": "Classroom Timer pricing: the full countdown timer is free in your browser. The Teacher plan adds themes, saved presets and exam mode from $2.50 a month, billed yearly.",
+      "description": "Classroom Timer pricing: the full countdown timer is free in your browser. The Teacher plan — themes, saved presets and exam mode — is coming soon.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1308,6 +1308,7 @@
     }
   ],
   "footerNote": "Classroom Timer is an independent site, not affiliated with Online-Stopwatch or Classroomscreen. Teacher plan payments run through Stripe; cancel anytime, full refund within 14 days.",
+  "analyticsTags": {},
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

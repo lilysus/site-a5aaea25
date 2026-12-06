@@ -14,7 +14,7 @@
     {
       "id": "what-we-collect",
       "title": "What the site collects",
-      "body": "Free visitors: nothing personal. The site counts page views and timer starts in aggregate, without cookies and without identifiers, so we know the tool is being used but not who by. Nothing you set — durations, presets, themes — is recorded on a server."
+      "body": "Free visitors: nothing personal. The site counts page views and timer starts in aggregate, without cookies and without identifiers, so we know the tool is being used but not who by. What is counted is usage only — that a timer ran and how long it ran — never who used it or what was set."
     },
     {
       "id": "payments",
@@ -34,7 +34,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job — that it ran, how long it ran, and whether it finished — never anything you typed."
     }
   ],
   "faq": [

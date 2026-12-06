@@ -118,6 +118,8 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <p className="ct-smallprint">
           &copy; {year} {brandName(config)} &middot; Last updated{" "}
           <time dateTime="2026-12-05">5 December 2026</time>
+          {" "}&middot;{" "}Made with{" "}
+          <a href="https://shipsite.ai">ShipSite.ai</a>
         </p>
       </div>
     </footer>

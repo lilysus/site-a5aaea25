@@ -2,7 +2,7 @@
   "title": "Free Online Classroom Timer for Projectors & Whiteboards",
   "description": "Project a big, free classroom timer on your whiteboard or projector. Presets from 1 to 60 minutes, a fullscreen countdown ring and an end alarm. No sign-up needed.",
   "h1": "Free Online Classroom Timer",
-  "heroText": "Set a time limit the whole class can see, mid-lesson, in seconds. Classroom Timer is a free online countdown timer built for projectors and whiteboards: pick a preset or type a time, run it fullscreen, and every student paces themselves against the shrinking ring. No sign-up, no ads, and nothing leaves your browser.",
+  "heroText": "Set a time limit the whole class can see, mid-lesson, in seconds. Classroom Timer is a free online countdown timer built for projectors and whiteboards: pick a preset or type a time, run it fullscreen, and every student paces themselves against the shrinking ring. No sign-up, no ads, and no account — the timer itself runs entirely in your browser.",
   "ctas": [
     {
       "label": "Start the countdown",
@@ -94,7 +94,7 @@
     },
     {
       "question": "Do you store anything about me or my class?",
-      "answer": "No. The free timer keeps nothing: no account, no cookies, and no record of the durations you set. The privacy policy explains the only data the site ever touches."
+      "answer": "No. There is no account and no cookies, and nothing about you is recorded. The timer runs in your browser; the site counts only anonymous usage — that a timer ran and how long — never who you are or what you set. The privacy policy has the details."
     },
     {
       "question": "Can I use my preset times on another device?",

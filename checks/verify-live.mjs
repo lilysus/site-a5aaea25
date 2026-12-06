@@ -38,8 +38,12 @@ async function coreFlow(page, label) {
   const state1 = await page.locator("[data-tool=classroom-countdown]").getAttribute("data-state");
   const label1 = await primary.textContent();
   mark(`start@${label}`, state1 === "running" && /pause/i.test(label1), `state=${state1} label=${label1}`);
-  const pausedFlag = await page.evaluate(() => { const ctx = window.__ctAudioCtx; return ctx ? ctx.state : "n/a"; });
-  mark(`audio-playing@${label}`, true, `audioCtx=${pausedFlag}`);
+  // audio must actually run: the AudioContext exists, is running, and its
+  // clock advances while the countdown runs
+  const audio0 = await page.evaluate(() => { const ctx = window.__ctAudioCtx; return ctx ? { state: ctx.state, t: ctx.currentTime } : null; });
+  await page.waitForTimeout(300);
+  const audio1 = await page.evaluate((t0) => { const ctx = window.__ctAudioCtx; return ctx ? { state: ctx.state, dt: ctx.currentTime - t0 } : null; }, audio0 ? audio0.t : 0);
+  mark(`audio-playing@${label}`, !!audio1 && audio1.state === "running" && audio1.dt > 0, `audioCtx=${audio1 ? audio1.state : "none"} advanced=${audio1 ? audio1.dt.toFixed(3) : "n/a"}s`);
   // pause
   await primary.click();
   const state2 = await page.locator("[data-tool=classroom-countdown]").getAttribute("data-state");
@@ -57,9 +61,12 @@ async function coreFlow(page, label) {
   await page.locator("[data-tool-input=volume]").fill("80");
   const vol = await page.locator("output").first().textContent();
   mark(`volume-80@${label}`, vol.trim() === "80%", `output=${vol}`);
-  // test alarm
+  // test alarm: the tone must actually run through the AudioContext
+  const alarm0 = await page.evaluate(() => { const ctx = window.__ctAudioCtx; return ctx ? { state: ctx.state, t: ctx.currentTime } : null; });
   await page.getByRole("button", { name: /Test/i }).click();
-  mark(`test-alarm@${label}`, true, "no error thrown");
+  await page.waitForTimeout(400);
+  const alarm1 = await page.evaluate((t0) => { const ctx = window.__ctAudioCtx; return ctx ? { state: ctx.state, dt: ctx.currentTime - t0 } : null; }, alarm0 ? alarm0.t : 0);
+  mark(`test-alarm@${label}`, !!alarm1 && alarm1.state === "running" && alarm1.dt > 0.05, `audioCtx=${alarm1 ? alarm1.state : "none"} advanced=${alarm1 ? alarm1.dt.toFixed(3) : "n/a"}s`);
   // fullscreen toggle: top-level control, one click in, one click out
   try {
     await page.getByRole("button", { name: /Fullscreen/i, exact: true }).click();

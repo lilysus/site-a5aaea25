@@ -199,6 +199,18 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Analytics platform ids the owner connected (GA4, GTM, Clarity, Cloudflare
+   *  Web Analytics, Plausible). The site's measurement reads them
+   *  (components/site/Measure.tsx): each tag loads on the production build
+   *  only, never on a preview. Shipsite keeps this current from the owner's
+   *  settings; the site never hardcodes an id. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src: string; domain?: string };
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

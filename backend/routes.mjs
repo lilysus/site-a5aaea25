@@ -9,6 +9,103 @@ const JSONH = { "Content-Type": "application/json; charset=utf-8", "Cache-Contro
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: JSONH });
 const id = (prefix) => `${prefix}_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`;
 
+// ---------- events ----------
+
+// The site's event record (owner-accounts.md, "Events"): the page reports
+// anonymous moment-of-action events, the Worker keeps them in shipsite_events
+// (DB). id "evt_" + 16 lowercase hex; occurred_at is this Worker's ISO time.
+// purchase / refund / checkout_started / checkout_completed are written only
+// by the payment webhook handler (ids "evs_..."): a browser that reports a
+// payment is refused with 400 and stored never.
+
+const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+
+// Rate limit per visitor. QA identifies its visit with x-shipsite-qa-visit;
+// real visitors fall back to their IP. 120 events per 15 minutes is far above
+// what the site's own helper sends and firm against abuse.
+const eventHits = new Map();
+function eventAllowed(visitKey) {
+  const now = Date.now();
+  let entry = eventHits.get(visitKey);
+  if (!entry || now - entry[0] > 15 * 60 * 1000) {
+    if (eventHits.size > 4096) eventHits.clear();
+    entry = [now, 0];
+    eventHits.set(visitKey, entry);
+  }
+  entry[1] += 1;
+  return entry[1] <= 120;
+}
+
+const eventId = () =>
+  "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (v) => v.toString(16).padStart(2, "0")).join("");
+
+// migrations/ is the canonical schema for the site's own databases, but this
+// Worker can also find itself bound to a D1 database no migration has run on
+// (the build gate provisions its own). The table is created on first use so
+// the event record never answers storage_failed.
+let eventsSchemaReady = false;
+async function ensureEventsSchema(db) {
+  if (eventsSchemaReady) return;
+  await db.batch([
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT NOT NULL DEFAULT '', occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')"
+    ),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"),
+  ]);
+  eventsSchemaReady = true;
+}
+
+async function events(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const visitKey = request.headers.get("x-shipsite-qa-visit") ?? request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (!eventAllowed(visitKey)) return json({ error: "rate_limited" }, 429);
+  let raw = "";
+  try {
+    raw = await request.text();
+  } catch {
+    return json({ error: "bad_body" }, 400);
+  }
+  if (!raw || raw.length > 8192) return json({ error: "bad_body" }, 400);
+  let body = null;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "bad_name" }, 400);
+  if (REFUSED_EVENT_NAMES.has(name)) return json({ error: "event_not_accepted" }, 400);
+  const path = typeof body.path === "string" && body.path ? body.path.slice(0, 256) : "/";
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  let props = body.props;
+  if (!props || typeof props !== "object" || Array.isArray(props)) props = {};
+  let propsJson;
+  try {
+    propsJson = JSON.stringify(props);
+  } catch {
+    return json({ error: "bad_props" }, 400);
+  }
+  if (propsJson.length > 2048) return json({ error: "bad_props" }, 400);
+  try {
+    await ensureEventsSchema(env.DB);
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(eventId(), name, path, propsJson, new Date().toISOString(), sid)
+      .run();
+    // Retention: 90 days. A rare insert sweeps, so no cron is needed.
+    if (Math.random() < 0.02) {
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+        .bind(new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString())
+        .run();
+    }
+    return json({ ok: true });
+  } catch (error) {
+    console.error("event-insert-failed", error);
+    return json({ error: "storage_failed" }, 500);
+  }
+}
+
 // ---------- contact ----------
 
 async function contact(request, env) {
@@ -297,6 +394,7 @@ export async function handleApi(request, env) {
   if (!path.startsWith("/api/")) return null;
 
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
+  if (path === "/api/_site/events") return events(request, env);
   if (path === "/api/auth/config" && method === "GET") return json({ sign_in_ready: googleReady(env) });
   if (path === "/api/auth/google/start" && method === "GET") return authStart(request, env, url);
   if (path === "/api/auth/google/callback" && method === "GET") return authCallback(request, env, url);
