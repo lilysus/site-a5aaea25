@@ -1,0 +1,100 @@
+{
+  "title": "Exam Timer Online — Fullscreen Countdown for Exams",
+  "description": "A quiet fullscreen countdown timer for exams and timed quizzes. Project it for the whole room, time each section, free with no sign-up.",
+  "h1": "Exam Timer for the Whole Room",
+  "heroText": "Set the total exam length, start it fullscreen on the projector or whiteboard, and the whole room watches one shared countdown. It is the same instant Classroom Timer your lessons already run on, preset here for exam use — free, with no sign-up for you or your students.",
+  "ctas": [
+    {
+      "label": "Start the countdown",
+      "href": "/exam-timer/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "exam-sections",
+      "title": "Time each section on its own countdown",
+      "body": "A long single run hides how much of the paper each part deserves. Instead, give reading time its own 10-minute countdown, the writing section a fresh 20 minutes, and the final check-through its own short run. When one part ends, the alert marks the transition, you reset for the next, and the room always sees the time left for the section it is actually in.",
+      "items": [
+        {
+          "title": "Reading time",
+          "body": "Run a short countdown before the pen touches paper, so the whole room starts writing at the same moment."
+        },
+        {
+          "title": "Writing sections",
+          "body": "One countdown per essay or task keeps the middle of the exam as visible as the start."
+        },
+        {
+          "title": "Checking time",
+          "body": "A final 5-minute run tells everyone, without you saying a word, that it is time to review answers."
+        }
+      ]
+    },
+    {
+      "id": "test-section-lengths",
+      "title": "Ready-made lengths for common test sections",
+      "body": "The presets cover the section lengths you meet in exams styled after common tests such as the SAT, GRE, IELTS and TOEFL — short verbal and reading parts, longer essay blocks, whole-paper runs. Set any custom minutes between 1 and 60 for a section the presets do not match. These are general-purpose lengths for your own papers and practice; the timer is not affiliated with any testing organisation, and its presets are not official exam times."
+    },
+    {
+      "id": "shared-screen",
+      "title": "A big countdown beats a wall clock",
+      "body": "On a wall clock, every student who wants the time has to work it out — or ask you. On the shared screen, the countdown ring answers the question from any seat in the room. Students glance up instead of raising a hand, and nobody reaches for a phone to check the hour, which keeps desks clear and the room quiet."
+    },
+    {
+      "id": "quizzes-and-drills",
+      "title": "Quizzes and practice papers",
+      "body": "Between full-length timed tests, the same presets run the short stuff: a 1-minute recall drill, a 3-minute mental-math sprint, a 5-minute practice question set. You build the habit of one shared clock on quizzes, so on real exam day the routine is already familiar."
+    },
+    {
+      "id": "exam-room-fairness",
+      "title": "One public clock, fair for everyone",
+      "body": "When time lives on phones and watches at the desks, every student is working from a different clock and some are tempted by more than the time. One timer on the shared screen gives the whole room the same countdown to the second, and the audible alert at the end is something everyone notices at once — no single student is left holding a half-finished answer nobody warned them about."
+    },
+    {
+      "id": "how-to",
+      "title": "Run your exam countdown",
+      "body": "Four short steps, done in under a minute before the papers go out.",
+      "items": [
+        {
+          "title": "1. Set the minutes",
+          "body": "Choose a preset or type the exact length the section needs, from 1 to 60 minutes."
+        },
+        {
+          "title": "2. Choose the alert",
+          "body": "Pick an end alarm and set its volume to a level the back row will hear over a quiet room."
+        },
+        {
+          "title": "3. Start the countdown",
+          "body": "Press start when you hand out the papers, so the countdown and the exam begin together."
+        },
+        {
+          "title": "4. Enter fullscreen",
+          "body": "Expand the timer to fill the projector or whiteboard display, and leave it there until the section ends."
+        }
+      ]
+    },
+    {
+      "id": "start-exam",
+      "title": "Set your exam timer",
+      "body": "The timer at the top of this page is already preset for exam use. Enter your section's minutes, start the countdown, and put it fullscreen for the room."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it free to use during an exam?",
+      "answer": "Yes — the countdown, the fullscreen display and the end alert cost nothing and run entirely in your browser. There is nothing to pay to run an exam; if you ever subscribe to the paid Teacher plan when it opens, the [refund policy](/refund-policy/) covers that purchase."
+    },
+    {
+      "question": "Can I run each section separately?",
+      "answer": "Yes. Reset the timer between parts and give each section — reading, writing, checking — its own fresh countdown, so the room always sees the time left for the part it is in."
+    },
+    {
+      "question": "Does it work on a projector or whiteboard?",
+      "answer": "Yes. Fullscreen mode fills whatever screen the room shares, and the countdown ring and remaining time stay readable from the back of a classroom."
+    },
+    {
+      "question": "Do students need to sign up?",
+      "answer": "No. Nobody in the room needs an account, a login or a device — the timer lives on the one screen you project, and students just watch it."
+    }
+  ]
+}

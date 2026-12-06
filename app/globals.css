@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   design system here (the :root values, the base styles, anything else).
+   The platform ships no values and no base styles. The block below only
+   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …) so the site's own markup has
+   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --spacing-related: var(--space-related);
+  --spacing-group: var(--space-group);
+  --spacing-section: var(--space-section);
+
+  --text-display: var(--type-display);
+  --text-title: var(--type-title);
+  --text-heading: var(--type-heading);
+  --text-lead: var(--type-lead);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+.dial svg{pointer-events:none}.dial .dial-number{position:relative;z-index:1}.price-grid,.ct-points{display:grid;gap:24px}.price-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:32px 0 64px}.price-grid article,.ct-form{background:var(--surface);border-radius:18px;padding:clamp(18px,2vw,32px)}.price-grid strong{font-size:36px}.price-grid a{display:inline-flex;align-items:center;text-decoration:none}.price-scroll{overflow-x:auto;max-width:100%;margin-bottom:48px}.price-scroll table{border-collapse:collapse;width:100%;min-width:660px;font-variant-numeric:tabular-nums}.price-scroll caption{text-align:left;padding:16px 0}.price-scroll :is(th,td){padding:15px 18px;text-align:right}.price-scroll :is(th,td):first-child{text-align:left}.price-scroll thead{background:#26324b}.price-scroll tbody tr:nth-child(odd){background:var(--surface)}.ct-steps li+li{margin-top:20px}.ct-section{margin:56px 0}.ct-form{display:grid;gap:16px;max-width:740px}.ct-form label,.ct-form .field{display:block;width:100%}.ct-form textarea{min-height:150px;resize:vertical}.ct-points{grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0}.reading{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;column-gap:48px}.reading h2{grid-row:1/3}.reading>div{grid-column:2}.countdown input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:32px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 8px;cursor:pointer}.countdown input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--surface-alt);border:1px solid rgba(240,244,255,.55)}.countdown input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent)}.countdown input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--surface-alt);border:1px solid rgba(240,244,255,.55)}.countdown input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent)}.more-options summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--text-muted)}.more-options summary:hover{color:var(--text)}.more-options>div{display:grid;gap:12px;padding:12px 0 0}section.reading,section.ct-closing{padding:calc(var(--space-section)/2) 0;margin:0}
+.ct-closing{margin:0;display:grid;gap:16px;justify-items:start}.ct-closing .btn-primary{min-height:48px}@media(max-width:900px){.row.actions{flex-direction:column;align-items:stretch}}@media(max-width:700px){.countdown .dial{grid-row:1}.ct-points,.price-grid,.reading{display:block}.price-grid article+article,.ct-points li+li{margin-top:18px}}
+/* Fake fullscreen: engines without the element Fullscreen API (iPhone
+   Safari) still keep the one-click promise — the tool itself covers the
+   viewport; data-fake-fullscreen on the section marks the state. */
+.countdown.fake-fullscreen{position:fixed;inset:0;z-index:2000;background:var(--surface);display:grid;grid-template:none;max-width:none;margin:0;align-content:center;justify-items:center;overflow:auto;padding:clamp(16px,4vw,48px)}

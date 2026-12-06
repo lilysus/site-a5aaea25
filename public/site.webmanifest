@@ -1,0 +1,16 @@
+{
+  "name": "Classroom Timer",
+  "short_name": "Classroom Timer",
+  "description": "Free online classroom timer. Set a countdown, run it fullscreen on your projector or whiteboard, and get an alarm the whole class hears. No sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e1526",
+  "theme_color": "#0e1526",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

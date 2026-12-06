@@ -1,0 +1,548 @@
+{
+ "collection": "themed-timers",
+ "observedAt": "2026-12-05T16:21:14.054Z",
+ "recordCount": 69,
+ "records": [
+  {
+   "name": "Egg Timer",
+   "fields": {
+    "category": "classic classroom timer",
+    "design": "animated design showing the time lapsed and time remaining"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Clock Countdown",
+   "fields": {
+    "category": "classic classroom timer",
+    "design": "animated design showing the time lapsed and time remaining"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Candle Timer",
+   "fields": {
+    "category": "classic classroom timer",
+    "design": "animated design showing the time lapsed and time remaining"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Bar Timer",
+   "fields": {
+    "category": "classic classroom timer",
+    "design": "animated design showing the time lapsed and time remaining"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Basketball Teddy!",
+   "fields": {
+    "category": "random number classroom timer",
+    "behavior": "shows a random animation during the timer duration, then displays a random number at the end"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Circus Dog!",
+   "fields": {
+    "category": "random number classroom timer",
+    "behavior": "shows a random animation during the timer duration, then displays a random number at the end"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Monkey Trouble!",
+   "fields": {
+    "category": "random number classroom timer",
+    "behavior": "shows a random animation during the timer duration, then displays a random number at the end"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Chirpy Chicken!",
+   "fields": {
+    "category": "random number classroom timer",
+    "behavior": "shows a random animation during the timer duration, then displays a random number at the end"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Mucky Puppy!",
+   "fields": {
+    "category": "random number classroom timer",
+    "behavior": "shows a random animation during the timer duration, then displays a random number at the end"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Shooting Stars!",
+   "fields": {
+    "category": "random number classroom timer",
+    "behavior": "shows a random animation during the timer duration, then displays a random number at the end"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Happy Crocodile!",
+   "fields": {
+    "category": "random ending timer",
+    "behavior": "animated sequence during the countdown, followed by a surprise ending when the timer reaches zero"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Boat Boy!",
+   "fields": {
+    "category": "random ending timer",
+    "behavior": "animated sequence during the countdown, followed by a surprise ending when the timer reaches zero"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Boat Rescue!",
+   "fields": {
+    "category": "random ending timer",
+    "behavior": "animated sequence during the countdown, followed by a surprise ending when the timer reaches zero"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "The Curious Tortoise!",
+   "fields": {
+    "category": "random ending timer",
+    "behavior": "animated sequence during the countdown, followed by a surprise ending when the timer reaches zero"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Rocket Timer",
+   "fields": {
+    "category": "cracking fun timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Bomb Countdown",
+   "fields": {
+    "category": "cracking fun timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Dynamite Timer",
+   "fields": {
+    "category": "cracking fun timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "C4 Timer",
+   "fields": {
+    "category": "cracking fun timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Spaceship Timer",
+   "fields": {
+    "category": "space and sci-fi timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Robot Race Timer",
+   "fields": {
+    "category": "space and sci-fi timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Jetpack Race Timer",
+   "fields": {
+    "category": "space and sci-fi timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Monster Race!",
+   "fields": {
+    "category": "space and sci-fi timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Emoji Race!",
+   "fields": {
+    "category": "space and sci-fi timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Block Race!",
+   "fields": {
+    "category": "space and sci-fi timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Running Timer",
+   "fields": {
+    "category": "sports themed timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Swimming Timer",
+   "fields": {
+    "category": "sports themed timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "BMX Timer",
+   "fields": {
+    "category": "sports themed timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Canoe Timer",
+   "fields": {
+    "category": "sports themed timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Pogo Stick Race Timer",
+   "fields": {
+    "category": "sports themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Womens Running Timer",
+   "fields": {
+    "category": "sports themed timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Fancy Dress Race!",
+   "fields": {
+    "category": "sports themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Sack Race!",
+   "fields": {
+    "category": "sports day themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Space Hopper Race Timer",
+   "fields": {
+    "category": "sports day themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Egg and Spoon Race!",
+   "fields": {
+    "category": "sports day themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Snail Racing Timer",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Duck Race",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Dino Race Timer",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Horse Race Timer",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Bird Race Timer",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Fish Race Timer",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Kitty Race",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Puppy Dog Race!",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "At the Races! Horse Race!",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Camel Race!",
+   "fields": {
+    "category": "animal timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Pirate Race Timer",
+   "fields": {
+    "category": "party themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Princess Race!",
+   "fields": {
+    "category": "party themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Super Hero Race!",
+   "fields": {
+    "category": "party themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Unicorn Race!",
+   "fields": {
+    "category": "party themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Mermaid Race!",
+   "fields": {
+    "category": "party themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Clown Race!",
+   "fields": {
+    "category": "party themed timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Car Race Timer",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Motorbike Race Timer",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Go Karts Race!",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Speedboat Race!",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Lorry Race!",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Plane Race!",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Slot Car Race Timer",
+   "fields": {
+    "category": "motors and tech timer",
+    "type": "race timer"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Elf Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Snowman Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Growing Trees!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Thanksgiving Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Turkey Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Halloween Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Zombie Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Egg Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Bunny Race!",
+   "fields": {
+    "category": "holiday themed timer",
+    "description": "classroom timer with a fun theme for holidays and events"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/classroom-timers/"
+  },
+  {
+   "name": "Amazing Race Timers! Premium members can have up to 100 Characters in all the Race Timers! Note: Subject to device meeti",
+   "fields": {
+    "free": "6 Characters",
+    "premium": "100 Characters"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/premium/"
+  },
+  {
+   "name": "Amazing Random Name Pickers! Premium members can have up to 10,000 Names in MOST of our Random Name Pickers! Other Premi",
+   "fields": {
+    "free": "100 Names",
+    "premium": "10,000 Names*"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/premium/"
+  },
+  {
+   "name": "Optional Group Account! A Group Account is a money saving way for schools and other organisations to buy 30 Premium Acco",
+   "fields": {
+    "premium": "Optional!"
+   },
+   "sourceUrl": "https://www.online-stopwatch.com/premium/"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "title": "Pricing — Classroom Timer for Teachers",
+  "description": "Classroom Timer pricing: the full countdown timer is free in your browser. The Teacher plan — themes, saved presets and exam mode — is coming soon.",
+  "h1": "Pricing for Classroom Timer",
+  "heroText": "Every plan runs the same timer on the same screen. Start free with the complete countdown tool; the Teacher plan — a themed set of timers, your own saved presets and an exam mode — is coming soon.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "",
+      "table": {
+        "caption": "Classroom Timer plans",
+        "columns": [
+          "What you get",
+          "Free",
+          "Teacher (monthly)",
+          "Teacher (yearly)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Full countdown timer",
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "full-countdown-timer",
+            "observedAt": "2026-12-05T14:23:13.268Z"
+          },
+          {
+            "cells": [
+              "Fullscreen ring and end alarm",
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "fullscreen-ring-and-end-alarm",
+            "observedAt": "2026-12-05T14:23:13.268Z"
+          },
+          {
+            "cells": [
+              "Classroom themes",
+              "—",
+              "Coming soon",
+              "Coming soon"
+            ],
+            "status": "working",
+            "recordKey": "classroom-themes",
+            "observedAt": "2026-12-05T14:23:13.268Z"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "—",
+              "Coming soon",
+              "Coming soon"
+            ],
+            "status": "working",
+            "recordKey": "saved-presets",
+            "observedAt": "2026-12-05T14:23:13.268Z"
+          },
+          {
+            "cells": [
+              "Exam mode",
+              "—",
+              "Coming soon",
+              "Coming soon"
+            ],
+            "status": "working",
+            "recordKey": "exam-mode",
+            "observedAt": "2026-12-05T14:23:13.268Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "A note before you subscribe",
+      "body": "The Teacher plan is not open for subscriptions yet. When it opens, checkout is handled by Stripe, the payment provider, and we never see your card details. Every subscription can be cancelled anytime and carries a 14-day refund promise: the [refund policy](/refund-policy/) states the terms, and the [terms of service](/terms/) cover the subscription itself."
+    },
+    {
+      "id": "plan-cards",
+      "title": "Plan cards",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "The complete countdown tool: presets from 1 to 60 minutes, a fullscreen ring, an ends-at clock, mid-run adjustments and an alarm with volume control. No sign-up, no ads."
+        },
+        {
+          "title": "Teacher: monthly",
+          "body": "Everything in Free, plus 24 classroom themes, 100 saved presets and exam mode. Planned at $3 a month. Not open for subscriptions yet."
+        },
+        {
+          "title": "Teacher: yearly",
+          "body": "The same plan for teachers who use it every school day. Planned at $2.50 a month, billed $30 yearly, two months free against monthly billing."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "You are not charged yet: the Teacher plan is not open for subscriptions. When it opens, you pay on the day you subscribe, then again at the start of each period: monthly plans renew every month, yearly plans once a year, each at the price shown on its card."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Once you subscribe: cancel anytime and your plan stops renewing at the end of the period you have paid for. Billing questions and cancellation requests go through the contact form."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "When subscriptions open, every subscription carries a full refund within 14 days of purchase: ask through the contact form and the amount returns to your original payment method; the refund policy has the details."
+    },
+    {
+      "question": "Which plan should I pick?",
+      "answer": "None yet — the free timer is the whole product for now. When the Teacher plan opens, subscribe monthly to try the themes and exam mode for a term, and switch to yearly once the timer is part of your daily routine."
+    },
+    {
+      "question": "Do you offer school or group licenses?",
+      "answer": "Not yet. When plans open, each subscription is one teacher's plan. If your school needs many licenses, write us through the contact form so we know the demand is there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing — Classroom Timer for Teachers",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": []
+      }
+    ]
+  }
+}

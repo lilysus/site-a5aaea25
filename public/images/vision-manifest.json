@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T23:55:14.269Z",
+  "assets": {
+    "/images/classroom-front-row.png": {
+      "path": "/images/classroom-front-row.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An empty elementary classroom with rows of desks and chairs, tall windows letting in daylight, and walls with posters.",
+      "subjectTags": [
+        "classroom",
+        "desks",
+        "windows",
+        "daylight",
+        "empty"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T16:20:54.204Z",
+      "sourceEtag": "cdea39fc0fda548acc1f700fa3afa60d"
+    },
+    "/images/classroom-line-up.png": {
+      "path": "/images/classroom-line-up.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A teacher in a mask stands facing a line of young masked children lined up along a classroom chalkboard with writings and classroom displays.",
+      "subjectTags": [
+        "classroom",
+        "children",
+        "line-up",
+        "teacher",
+        "chalkboard",
+        "masks"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T16:20:54.204Z",
+      "sourceEtag": "0f4194fecf47b33602467dc6a866d001"
+    },
+    "/images/classroom-projector-countdown.png": {
+      "path": "/images/classroom-projector-countdown.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A teacher stands beside a whiteboard with a labeled diagram while a boy holds a marker and another student raises her hand in a classroom.",
+      "subjectTags": [
+        "classroom",
+        "teacher",
+        "whiteboard",
+        "students",
+        "lesson"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T16:20:54.204Z",
+      "sourceEtag": "05c225ce16116a408ce3e4a67b47a6f9"
+    },
+    "/images/contact-classroom-door.png": {
+      "path": "/images/contact-classroom-door.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c9cad9",
+        "#9da4a8",
+        "#929898",
+        "#b8c2d4",
+        "#dad8e4"
+      ],
+      "contentDescription": "A bright school corridor with tall windows on the left, paneled walls, and several open classroom doors with glass panes along the right side, leading to a door at the far end.",
+      "subjectTags": [
+        "school",
+        "corridor",
+        "classroom",
+        "doors",
+        "interior",
+        "windows"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T23:55:14.269Z",
+      "sourceEtag": "b7a8ddc78ffeb0cc73b31d4c7581c8e6"
+    },
+    "/images/pricing-teacher-laptop.png": {
+      "path": "/images/pricing-teacher-laptop.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A blonde woman with glasses in a black blazer and white shirt works at a laptop at a wooden desk, in front of a chalkboard covered in handwritten math formulas. Books, an apple, and a pen holder sit o",
+      "subjectTags": [
+        "teacher",
+        "laptop",
+        "classroom",
+        "chalkboard",
+        "woman",
+        "education"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T16:20:54.204Z",
+      "sourceEtag": "854fe0dcf25db9965587c0d66d0ddeeb"
+    },
+    "/images/teacher-desk-planning.png": {
+      "path": "/images/teacher-desk-planning.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A teacher wearing glasses sits at a wooden desk reading a notebook beside an open laptop, with a whiteboard of geometry charts behind her.",
+      "subjectTags": [
+        "teacher",
+        "desk",
+        "laptop",
+        "planning",
+        "notebook",
+        "whiteboard"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T16:20:54.204Z",
+      "sourceEtag": "f282f183d3082d46c00a386357c37c60"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T23:55:14.269Z"
+  }
+}

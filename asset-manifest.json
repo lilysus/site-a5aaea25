@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/classroom-front-row.png",
+    "/images/classroom-line-up.png",
+    "/images/classroom-projector-countdown.png",
+    "/images/contact-classroom-door.png",
+    "/images/pricing-teacher-laptop.png",
+    "/images/teacher-desk-planning.png",
+    "/images/vision-manifest.json",
+    "/images/entities/full-countdown-timer.svg",
+    "/images/entities/fullscreen-ring-and-end-alarm.svg",
+    "/images/entities/classroom-themes.svg",
+    "/images/entities/saved-presets.svg",
+    "/images/entities/exam-mode.svg"
+  ],
+  "missing": []
+}

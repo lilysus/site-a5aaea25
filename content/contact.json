@@ -1,0 +1,54 @@
+{
+  "title": "Contact Classroom Timer",
+  "description": "Contact Classroom Timer: billing and refund questions, a timer result that looks wrong, or a missing feature: write through the form and a person replies.",
+  "h1": "Contact Classroom Timer",
+  "heroText": "A person reads every message sent through this form. Most replies go out within a couple of school days.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Refund Policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Whatever brought you here, include the details below so your message can be acted on the first time.",
+      "items": [
+        {
+          "title": "Billing and refunds",
+          "body": "Your subscription, a charge or the 14-day refund: include the email address on your checkout receipt and the date of the charge."
+        },
+        {
+          "title": "A result that looks wrong",
+          "body": "If the timer did something unexpected, tell us what duration you set, what you saw, and what you expected to see."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us the routine your classroom needs a timer for and what it should do. Requests shape what gets built next."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Ask what the site holds about you or ask for it to be removed. The privacy policy explains what exists to begin with, which for most visitors is nothing."
+        }
+      ]
+    },
+    {
+      "id": "not-handled",
+      "title": "What we cannot help with",
+      "body": "This site runs the timer you see on the home page and nothing else. We cannot help with another website's timer, with a school's device policy or IT setup, or with tutoring and curriculum questions. Messages about payment cards never ask you to send card numbers: we never see them, Stripe does."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Classroom Timer",
+    "url": "https://site.example/contact/"
+  }
+}

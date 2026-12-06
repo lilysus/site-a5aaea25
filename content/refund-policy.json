@@ -1,0 +1,55 @@
+{
+  "title": "Refund Policy — Classroom Timer",
+  "description": "The Classroom Timer refund policy: a full refund within 14 days of subscribing to the Teacher plan, requested through the contact form, returned to your payment method.",
+  "h1": "Refund Policy",
+  "heroText": "If the Teacher plan is not right for your classroom, tell us within 14 days of your purchase and we refund the full amount to your original payment method. No forms to argue with, no conditions beyond the 14 days.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "One message is all it takes.",
+      "steps": [
+        {
+          "title": "Write through the contact form",
+          "body": "Include the email address on your checkout receipt and the date you subscribed, so we can find the payment."
+        },
+        {
+          "title": "Tell us what did not work",
+          "body": "A sentence is enough. It helps us make the plan better, and it never affects your refund."
+        },
+        {
+          "title": "Wait for the confirmation",
+          "body": "We confirm every refund by reply before it is processed, so you know it went through."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "The details",
+      "body": "Refunds are available once per subscription, within 14 days of the payment you are asking about, for the full amount of that payment. The amount returns to the card or method you paid with; your bank may take a few days to show it. After a refund, your themes, saved presets and exam mode stop at once, and the subscription does not renew. Cancelling without a refund is always possible too: your plan stays active until the end of the period you paid for. Questions about a payment older than 14 days still reach us through the [contact form](/contact/), and we would rather look at it than assume."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does cancelling give me a refund?",
+      "answer": "Cancelling stops the next charge and keeps your plan until the end of the period you paid for; it does not return money already paid. A refund is the separate 14-day request described on this page."
+    },
+    {
+      "question": "What happens to my presets after a refund?",
+      "answer": "They stop working immediately, along with the themes and exam mode. The free [exam timer](/exam-timer/) is untouched, so your classroom keeps a full countdown tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy — Classroom Timer",
+    "url": "https://site.example/refund-policy/"
+  }
+}
