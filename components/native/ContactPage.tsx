@@ -12,7 +12,7 @@ export default function ContactPage({config,content:d}:NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} current="/contact/"/>
+      <SiteHeader config={config} currentPath="/contact/"/>
       <main id="main">
         <Container>
           <section className="ct-pagehead">

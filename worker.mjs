@@ -113,7 +113,7 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(env.SHIPSITE_ENVIRONMENT !== "production" ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
     const apiUrl = new URL(request.url);
     const googleReady = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB);
     if (apiUrl.pathname === '/api/auth/config' && request.method === 'GET') {
@@ -123,6 +123,29 @@ export default {
       return request.headers.get('Accept')?.includes('text/html')
         ? Response.redirect(new URL('/', apiUrl), 302)
         : Response.json({error:'google_auth_not_configured'}, {status:409});
+    }
+    if (apiUrl.pathname === '/api/_site/contact' && request.method === 'POST') {
+      if (!env.DB) {
+        return Response.json({ error: 'storage_unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+      let body = null;
+      try { body = await request.json(); } catch { /* fall through to validation */ }
+      const email = typeof body?.email === 'string' ? body.email.trim() : '';
+      const message = typeof body?.message === 'string' ? body.message.trim() : '';
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+      const messageOk = message.length > 0 && message.length <= 5000;
+      if (!emailOk || !messageOk) {
+        return Response.json({ error: emailOk ? 'empty_message' : 'invalid_email' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
+      }
+      try {
+        await env.DB.prepare('INSERT INTO contact_messages (email, message, created_at) VALUES (?, ?, ?)')
+          .bind(email, message, new Date().toISOString())
+          .run();
+        return Response.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+      } catch (error) {
+        console.error('contact-insert-failed', error);
+        return Response.json({ error: 'storage_failed' }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
+      }
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -142,6 +165,7 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

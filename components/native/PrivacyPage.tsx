@@ -7,7 +7,7 @@ export default function PrivacyPage({config,content:d}:NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} current="/privacy/"/>
+      <SiteHeader config={config} currentPath="/privacy/"/>
       <main id="main">
         <Container>
           <section className="ct-pagehead">

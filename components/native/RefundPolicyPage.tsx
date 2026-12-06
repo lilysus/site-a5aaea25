@@ -9,7 +9,7 @@ export default function RefundPolicyPage({config,content:d}:NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} current="/refund-policy/"/>
+      <SiteHeader config={config} currentPath="/refund-policy/"/>
       <main id="main">
         <Container>
           <section className="ct-pagehead">

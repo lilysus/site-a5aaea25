@@ -30,6 +30,7 @@ export type ToolStrings = {
   typedInvalid: string;
   typedTooShort: string;
   alarmNote: string;
+  moreOptions: string;
 };
 
 export type ChromeStrings = {
@@ -64,6 +65,7 @@ const en: ToolStrings = {
   typedInvalid: "Type a time like 7:30",
   typedTooShort: "Give the timer at least 10 seconds",
   alarmNote: "A chime plays when the ring closes.",
+  moreOptions: "More options",
 };
 
 const contact = {stored:"Your message was received.", invalidEmail:"Enter a valid reply address.", error:"Your message was not sent. Please try again.", emailLabel:"Reply email", emailPlaceholder:"you@school.edu", messageLabel:"Message", messagePlaceholder:"How can we help?", send:"Send message"};

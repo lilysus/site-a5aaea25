@@ -7,7 +7,7 @@ export default function TermsPage({config,content:d}:NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} current="/terms/"/>
+      <SiteHeader config={config} currentPath="/terms/"/>
       <main id="main">
         <Container>
           <section className="ct-pagehead">

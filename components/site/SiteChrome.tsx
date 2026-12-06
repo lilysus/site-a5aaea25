@@ -1,32 +1,38 @@
-import {AccountArea} from "@/components/AccountArea";
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type NavLink = { label: string; href: string };
+type FooterGroup = { title: string; links: NavLink[] };
+type ChromeConfig = SiteConfig & {
+  nav?: NavLink[];
+  footerGroups?: FooterGroup[];
+  footerNote?: string | null;
+};
 
-function navLinks(config: SiteConfig): NavLink[] {
-  const nav = (config as unknown as { nav?: unknown }).nav;
-  if (Array.isArray(nav)) return nav as NavLink[];
-  return [];
+function navOf(config: ChromeConfig): NavLink[] {
+  const nav = config.nav;
+  return Array.isArray(nav) ? nav : [];
 }
 
-function footerGroups(config: SiteConfig): { title: string; links: NavLink[] }[] {
-  const groups = (config as unknown as { footerGroups?: unknown }).footerGroups;
-  if (Array.isArray(groups)) return groups as { title: string; links: NavLink[] }[];
-  return [];
+function footerGroupsOf(config: ChromeConfig): FooterGroup[] {
+  const groups = config.footerGroups;
+  return Array.isArray(groups) ? groups : [];
 }
 
-function footerNote(config: SiteConfig): string {
-  const note = (config as unknown as { footerNote?: unknown }).footerNote;
+function footerNote(config: ChromeConfig): string {
+  const note = config.footerNote;
   return typeof note === "string" ? note : "";
 }
 
-function brandName(config: SiteConfig): string {
-  const brand = (config as unknown as { brand?: unknown; brandName?: unknown }).brand;
+function brandName(config: ChromeConfig): string {
+  const brand = (config as { brand?: unknown }).brand;
   if (typeof brand === "string" && brand) return brand;
   if (typeof (config as { brandName?: unknown }).brandName === "string") {
-    return (config as unknown as { brandName: string }).brandName;
+    return (config as { brandName: string }).brandName;
   }
   return "Classroom Timer";
 }
@@ -50,8 +56,10 @@ function Ring({ className }: { className?: string }) {
   );
 }
 
-export function SiteHeader({ config, current }: { config: SiteConfig; current?: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const { chrome } = uiStringsFor("en");
+  const pathname = usePathname();
+  const here = currentPath ?? pathname;
   return (
     <header className="ct-header">
       <a className="ct-skip" href="#main">
@@ -63,19 +71,16 @@ export function SiteHeader({ config, current }: { config: SiteConfig; current?: 
           {brandName(config)}
         </Link>
         <nav className="ct-nav" aria-label="Main">
-          {navLinks(config).map((link) => (
+          {navOf(config).map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              aria-current={current === link.href ? "page" : undefined}
+              aria-current={here === link.href ? "page" : undefined}
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="ct-header-cta">
-          <AccountArea />
-        </div>
       </div>
     </header>
   );
@@ -97,7 +102,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
                 "A free fullscreen countdown timer for classrooms, projectors and whiteboards."}
             </p>
           </div>
-          {footerGroups(config).map((group) => (
+          {footerGroupsOf(config).map((group) => (
             <div key={group.title}>
               <h3>{group.title}</h3>
               <ul>
@@ -111,9 +116,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           ))}
         </div>
         <p className="ct-smallprint">
-          &copy; {year} {brandName(config)}
+          &copy; {year} {brandName(config)} &middot; Last updated{" "}
+          <time dateTime="2026-12-05">5 December 2026</time>
         </p>
       </div>
     </footer>
   );
 }
+
+export { Ring };
