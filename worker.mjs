@@ -114,6 +114,16 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const apiUrl = new URL(request.url);
+    const googleReady = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.DB);
+    if (apiUrl.pathname === '/api/auth/config' && request.method === 'GET') {
+      return Response.json({ sign_in_ready: googleReady }, {headers: {'Cache-Control':'no-store'}});
+    }
+    if (apiUrl.pathname === '/api/auth/google/start' && !googleReady) {
+      return request.headers.get('Accept')?.includes('text/html')
+        ? Response.redirect(new URL('/', apiUrl), 302)
+        : Response.json({error:'google_auth_not_configured'}, {status:409});
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
