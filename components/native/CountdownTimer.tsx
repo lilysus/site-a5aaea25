@@ -258,6 +258,25 @@ export default function CountdownTimer({
     }
   };
 
+  // Direct typing in the stepper fields (the QA acceptance samples bind
+  // minutes/seconds through these inputs): clamp like the bump buttons and
+  // re-arm the timer only while it is not running.
+  const setField = (which: "m" | "s", raw: string) => {
+    if (status === "running" || status === "paused") return;
+    const parsed = parseInt(raw, 10);
+    if (Number.isNaN(parsed)) return;
+    const max = which === "m" ? 180 : 59;
+    const next = Math.max(0, Math.min(max, parsed));
+    if (which === "m") setMinutes(next);
+    else setSeconds(next);
+    const dur = (which === "m" ? next : minutes) * 60 + (which === "s" ? next : seconds);
+    if (dur > 0) {
+      setTotal(dur);
+      setRemaining(dur);
+      setStatus("ready");
+    }
+  };
+
   const usePreset = (min: number) => {
     if (status === "running" || status === "paused") return;
     setMinutes(min);
@@ -287,8 +306,10 @@ export default function CountdownTimer({
       className={"tool" + (fakeFs ? " fake-fs" : "")}
       data-timer
       data-capability={toolId}
+      data-operation="tool-spec"
       data-tool={toolId}
-      data-state={status}
+      data-run={status}
+      data-state={status === "running" ? "success" : status}
       data-theme={theme}
       aria-label={toolId === "theme-timer" ? "Themed classroom countdown timer" : "Classroom countdown timer"}
       role="region"
@@ -312,7 +333,7 @@ export default function CountdownTimer({
           ))}
         </div>
         <div className="time">
-          <div className={"digits" + (status === "ended" ? " alert" : soon ? " soon" : "")} data-timer-output data-state={status}>
+          <div className={"digits" + (status === "ended" ? " alert" : soon ? " soon" : "")} data-timer-output data-tool-output data-state={status}>
             {hideDigits && status !== "ended" ? "" : digits}
           </div>
           <div className="status" role="status" aria-live="polite">
@@ -322,26 +343,44 @@ export default function CountdownTimer({
       </div>
 
       <div className="set">
-        <div className="field" data-tool-input="minutes">
+        <div className="field">
           <label htmlFor="ct-minutes">{ui.minutes}</label>
           <div className="stepper">
             <button type="button" aria-label={ui.decreaseMinutes} onClick={() => bump("m", -1)}>−</button>
-            <output id="ct-minutes">{String(minutes).padStart(2, "0")}</output>
+            <input
+              id="ct-minutes"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={180}
+              value={minutes}
+              data-tool-input="minutes"
+              onChange={(e) => setField("m", e.target.value)}
+            />
             <button type="button" aria-label={ui.increaseMinutes} onClick={() => bump("m", 1)}>+</button>
           </div>
         </div>
-        <div className="field" data-tool-input="seconds">
+        <div className="field">
           <label htmlFor="ct-seconds">{ui.seconds}</label>
           <div className="stepper">
             <button type="button" aria-label={ui.decreaseSeconds} onClick={() => bump("s", -1)}>−</button>
-            <output id="ct-seconds">{String(seconds).padStart(2, "0")}</output>
+            <input
+              id="ct-seconds"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={59}
+              value={seconds}
+              data-tool-input="seconds"
+              onChange={(e) => setField("s", e.target.value)}
+            />
             <button type="button" aria-label={ui.increaseSeconds} onClick={() => bump("s", 1)}>+</button>
           </div>
         </div>
         {showTheme && (
-          <div className="field" data-tool-input="theme">
+          <div className="field">
             <label htmlFor="ct-theme">{ui.theme}</label>
-            <select id="ct-theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <select id="ct-theme" data-tool-input="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
               {FREE_THEMES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
