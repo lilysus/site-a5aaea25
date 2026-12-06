@@ -184,12 +184,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/exam-timer/",
+      "contentKey": "exam-timer",
+      "role": "tool_variant",
+      "title": "Exam Timer Online — Fullscreen Countdown for Exams",
+      "description": "A quiet fullscreen countdown timer for exams and timed quizzes. Project it for the whole room, time each section, free with no sign-up.",
+      "index": true,
+      "navLabel": "Exam timer",
+      "lastModified": "2026-12-06",
+      "canonical": "/exam-timer/"
     }
   ],
   "nav": [
     {
       "label": "Timer",
       "href": "/"
+    },
+    {
+      "label": "Exam timer",
+      "href": "/exam-timer/"
     },
     {
       "label": "Pricing",
@@ -1279,6 +1294,10 @@
           "href": "/"
         },
         {
+          "label": "Exam timer",
+          "href": "/exam-timer/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -1316,18 +1335,17 @@
     }
   ],
   "footerNote": "Classroom Timer is an independent site, not affiliated with Online-Stopwatch or Classroomscreen. Teacher plan payments run through Stripe; cancel anytime, full refund within 14 days.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "classroomtimertool.com"
     }
+  },
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "payment_platform"
+    ]
   }
 }

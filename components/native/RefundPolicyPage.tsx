@@ -52,6 +52,14 @@ export default function RefundPolicyPage({config,content:d}:NativeRouteProps) {
               </div>
             </section>
           )}
+          <section className="ct-section ct-prose" aria-labelledby="refund-related">
+            <h2 id="refund-related">Related</h2>
+            <p>
+              Not subscribed and just running timed lessons? The free{" "}
+              <a href="/exam-timer/">exam timer</a> works with no account at all, so there is
+              nothing to buy and nothing to refund.
+            </p>
+          </section>
         </Container>
       </main>
       <SiteFooter config={config}/>

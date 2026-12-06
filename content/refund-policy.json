@@ -43,7 +43,7 @@
     },
     {
       "question": "What happens to my presets after a refund?",
-      "answer": "They stop working immediately, along with the themes and exam mode. The free timer is untouched, so your classroom keeps a full countdown tool."
+      "answer": "They stop working immediately, along with the themes and exam mode. The free [exam timer](/exam-timer/) is untouched, so your classroom keeps a full countdown tool."
     }
   ],
   "schema": {

@@ -7,8 +7,8 @@ type FSDoc=Document&{webkitFullscreenElement?:Element|null;webkitExitFullscreen?
 type FSEl=HTMLElement&{webkitRequestFullscreen?:()=>Promise<void>;webkitRequestFullScreen?:()=>void};
 const picks=[1,3,5,10,15,20,30,45,60];
 const digits=(s:number)=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-export default function Countdown({s}:{s:ToolStrings}){
- const [base,setBase]=useState(300),[left,setLeft]=useState(300),[end,setEnd]=useState(0),[mode,state]=useState('ready'),[typed,type]=useState(''),[vol,volume]=useState(65),[err,error]=useState(''),[full,fullscreen]=useState(false),[fake,fakeFull]=useState(false),[tested,test]=useState(false),[total,setTotal]=useState(300);
+export default function Countdown({s,defaultSeconds=300}:{s:ToolStrings;defaultSeconds?:number}){
+ const [base,setBase]=useState(defaultSeconds),[left,setLeft]=useState(defaultSeconds),[end,setEnd]=useState(0),[mode,state]=useState('ready'),[typed,type]=useState(''),[vol,volume]=useState(65),[err,error]=useState(''),[full,fullscreen]=useState(false),[fake,fakeFull]=useState(false),[tested,test]=useState(false),[total,setTotal]=useState(defaultSeconds);
  const panel=useRef<HTMLElement>(null),audio=useRef<AudioContext|null>(null),level=useRef(vol),done=useRef(false),dur=useRef(base),job=useRef<Record<string,string|number>|null>(null),startedAt=useRef(0);level.current=vol;
  function unlock(){try{audio.current??=new AudioContext();(window as unknown as {__ctAudioCtx?:AudioContext}).__ctAudioCtx=audio.current;void audio.current.resume().catch(()=>{});}catch{error('Audio is unavailable on this device.')}}
  function bell(){const a=audio.current;if(!a)return;const o=a.createOscillator(),g=a.createGain(),now=a.currentTime;o.frequency.value=660;g.gain.setValueAtTime(level.current/400,now);g.gain.exponentialRampToValueAtTime(.0001,now+.85);o.connect(g);g.connect(a.destination);o.start();o.stop(now+.9);}
