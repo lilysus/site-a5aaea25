@@ -1215,13 +1215,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1687,5 +1680,18 @@
       ]
     }
   ],
-  "footerNote": "Classroom Timer is an independent tool for teachers and is not affiliated with any school platform or timer brand. A software timer is a classroom aid — don't leave an activity unsupervised on it alone."
+  "footerNote": "Classroom Timer is an independent tool for teachers and is not affiliated with any school platform or timer brand. A software timer is a classroom aid — don't leave an activity unsupervised on it alone.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "classroomtimertool.com"
+    }
+  }
 }
