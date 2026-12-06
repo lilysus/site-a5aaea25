@@ -1307,6 +1307,10 @@
         {
           "label": "Refund Policy",
           "href": "/refund-policy/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
         }
       ]
     }
