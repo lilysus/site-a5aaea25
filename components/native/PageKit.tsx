@@ -66,7 +66,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
       {section.body ? <p className="lead"><InlineText text={section.body} /></p> : null}
 
       {section.steps ? (
-        <ol className="ss-cards" style={{ listStyle: "decimal", paddingInlineStart: "1.4em", margin: 0, display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", background: "none", border: "none", padding: 0 }}>
+        <ol className="ss-cards" style={{ listStyle: "decimal", paddingInlineStart: "1.4em", margin: 0, display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", background: "none", border: "none", padding: 0 }}>
           {section.steps.map((step) => (
             <li key={step.title} className="ss-cards-item" style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--radius)", padding: "var(--space-group)", display: "grid", gap: "var(--space-related)", alignContent: "start", listStyle: "none" }}>
               <h3>{step.title}</h3>
@@ -77,7 +77,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
       ) : null}
 
       {section.items ? (
-        <div className="ss-cards" style={{ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+        <div className="ss-cards" style={{ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))" }}>
           {section.items.map((item) => (
             <div key={item.title}>
               <h3>{item.title}</h3>

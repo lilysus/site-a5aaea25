@@ -327,6 +327,7 @@ export default function CountdownTimer({
       data-tool={toolId}
       data-state={status === "ready" ? "idle" : "success"}
       data-theme={theme}
+      data-running={status === "running" ? "true" : undefined}
       aria-label={toolId === "theme-timer" ? "Themed classroom countdown timer" : "Classroom countdown timer"}
       role="region"
     >
@@ -449,6 +450,7 @@ export default function CountdownTimer({
           className="btn btn-primary"
           data-tool-primary
           data-jtbd-action="primary"
+          data-live={status !== "ready" ? "true" : undefined}
           onClick={togglePause}
           aria-disabled={status === "ready" && dur <= 0 ? "true" : "false"}
         >

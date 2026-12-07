@@ -66,7 +66,9 @@ body {
   margin: 0;
 }
 
-h1 { font-size: var(--type-display); margin: 0 0 var(--space-related); }
+h1 { font-size: var(--type-display); line-height: 1.15; margin: 0 0 var(--space-related); }
+h1, h2, h3, p.lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 h2 { font-size: var(--type-title); margin: 0; }
 h3 { font-size: var(--type-heading); margin: 0; }
 @media (max-width: 599px) {
@@ -360,6 +362,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .tool-actions { display: flex; flex-wrap: wrap; gap: var(--space-related); justify-content: center; }
 .tool-actions .btn { min-width: 160px; }
+
+/* the run row: Start (which reads Pause/Resume while live) beside Stop and Fullscreen */
+.run-row { display: flex; flex-wrap: wrap; gap: var(--space-related); justify-content: center; }
+.run-row .btn-primary { min-width: 200px; }
+.btn-primary .pause-label { display: none; }
+.btn-primary[data-live="true"] .start-label { display: none; }
+.btn-primary[data-live="true"] .pause-label { display: inline; }
 .tool-hint { color: var(--dim); text-align: center; font-size: 0.95rem; max-width: 60ch; }
 
 /* fake fullscreen (iPhone Safari) */
@@ -388,7 +397,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   /* minutes and seconds side by side, the optional label spanning both */
   .tool[data-timer-panel]:not(.fake-fs) .set {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 16px;
     justify-content: stretch;
   }
@@ -414,13 +423,23 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 /* home's countdown sits in a narrower column: keep it compact there */
 @media (min-width: 1000px) {
   .narrow-tool .tool[data-timer-panel]:not(.fake-fs) {
-    grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+    grid-template-columns: 250px minmax(0, 1fr);
     column-gap: var(--space-group);
   }
 }
 .narrow-tool .tool[data-timer-panel]:not(.fake-fs) > .dial { grid-column: 1; grid-row: 1; align-self: start; }
 .narrow-tool .dial { width: min(100%, 250px); margin-inline: auto; }
 .narrow-tool .digits { font-size: clamp(2.8rem, 6vw, 4rem); }
+/* mid widths: the narrow tool's controls column stacks so nothing is clipped */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .narrow-tool .tool[data-timer-panel]:not(.fake-fs) .set { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* home hero: one column until the tool has room beside the copy */
+.home-hero { display: grid; gap: var(--space-group); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1000px) {
+  .home-hero { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+}
 
 /* phone: dial first, Start right under it, then set/presets/example */
 @media (max-width: 999px) {
@@ -463,6 +482,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 /* ---------- content sections ---------- */
 
 .section-grid { display: grid; gap: var(--space-group); }
+.section-grid > h2 { max-width: 680px; }
+.section-grid > p, .section-grid p.lead { max-width: 680px; }
 .section-grid p a, .section-grid li a, .prose a { text-decoration: underline; text-underline-offset: 2px; }
 article.prose > * { }
 .figure { margin: 0; }
@@ -499,7 +520,7 @@ article.prose > * { }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: "+"; color: var(--accent); font-weight: 700; }
 .faq-item[open] summary::after { content: "–"; }
-.faq-item .faq-body { padding: 0 20px 16px; color: var(--dim); max-width: 72ch; }
+.faq-item .faq-body { padding: 0 20px 16px; color: var(--dim); max-width: 65ch; }
 
 .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
@@ -543,7 +564,7 @@ article.prose > * { }
 
 /* ---------- legal pages ---------- */
 
-.legal-body { display: grid; gap: var(--space-group); max-width: 72ch; }
+.legal-body { display: grid; gap: var(--space-group); max-width: 65ch; }
 .legal-body h2 { margin-top: var(--space-group); }
 .legal-body p, .legal-body li { color: var(--dim); }
 

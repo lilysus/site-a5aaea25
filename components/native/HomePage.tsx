@@ -17,7 +17,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
   const secondaryCta = content.ctas[1];
   return (
     <PageShell config={config} currentPath={route.path}>
-      <div className="ss-container" style={containerStyle({ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", paddingBlock: "var(--space-section)" })}>
+      <div className="ss-container home-hero" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)" })}>
         <div style={{ display: "grid", gap: "var(--space-group)", alignContent: "start", minWidth: 0 }}>
           <div style={{ display: "grid", gap: "var(--space-related)" }}>
             <h1 style={{ textWrap: "balance" }}>{content.h1}</h1>
@@ -35,16 +35,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
               ) : null}
             </div>
           </div>
-          <section id="themed" className="section-grid" aria-label={ui.themeStripTitle} style={{ gap: "var(--space-related)" }}>
-            <h2 style={{ fontSize: "var(--type-heading)" }}>{ui.themeStripTitle}</h2>
-            <p style={{ color: "var(--dim)" }}>{ui.themeStripBody}</p>
-            <ThemeTimer ui={ui} />
-          </section>
         </div>
         <section id="tool" aria-label={ui.start} className="narrow-tool">
           <CountdownTimer ui={ui} toolId="countdown-timer" variant="standard" initialMinutes={5} />
         </section>
       </div>
+      <section id="themed" className="ss-container section-grid" aria-label={ui.themeStripTitle} style={containerStyle({ gap: "var(--space-related)", paddingBlock: "0 var(--space-section)" })}>
+        <h2 style={{ fontSize: "var(--type-heading)" }}>{ui.themeStripTitle}</h2>
+        <p style={{ color: "var(--dim)" }}>{ui.themeStripBody}</p>
+        <ThemeTimer ui={ui} />
+      </section>
       <div className="section-grid" style={{ gap: "var(--space-section)", paddingBlock: "var(--space-section) 0" }}>
         {content.sections.map((section) => (
           <SectionBlock key={section.id} section={section} />
