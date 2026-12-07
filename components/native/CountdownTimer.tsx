@@ -41,6 +41,7 @@ export default function CountdownTimer({
 }) {
   const [minutes, setMinutes] = useState(initialMinutes);
   const [seconds, setSeconds] = useState(initialSeconds);
+  const [label, setLabel] = useState("");
   const [total, setTotal] = useState(initialMinutes * 60 + initialSeconds || 300);
   const [remaining, setRemaining] = useState(initialMinutes * 60 + initialSeconds || 300);
   const [status, setStatus] = useState<Status>("ready");
@@ -51,6 +52,7 @@ export default function CountdownTimer({
   const [kidSafe, setKidSafe] = useState(false);
   const [hideDigits, setHideDigits] = useState(false);
   const [fakeFs, setFakeFs] = useState(false);
+  const [fsReal, setFsReal] = useState(false);
   const [holdHint, setHoldHint] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -214,12 +216,28 @@ export default function CountdownTimer({
       void document.exitFullscreen();
       return;
     }
-    const anyEl = el as HTMLDivElement & { webkitRequestFullscreen?: () => void };
+    const anyEl = el as HTMLDivElement & {
+      webkitRequestFullscreen?: () => void;
+    };
+    const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
+    const isRealFs = () => !!(document.fullscreenElement || doc.webkitFullscreenElement);
+    // iPhone Safari's webkitRequestFullscreen can silently do nothing, so
+    // after any real attempt verify on the next frame that fullscreen
+    // actually engaged; if it did not, take the CSS overlay path so the
+    // Fullscreen promise always holds.
+    const verify = () => {
+      requestAnimationFrame(() => {
+        if (!isRealFs()) setFakeFs(true);
+      });
+    };
     if (el.requestFullscreen) {
-      el.requestFullscreen().catch(() => setFakeFs(true));
+      el.requestFullscreen()
+        .then(verify)
+        .catch(() => setFakeFs(true));
     } else if (anyEl.webkitRequestFullscreen) {
       try {
         anyEl.webkitRequestFullscreen();
+        verify();
       } catch {
         setFakeFs(true);
       }
@@ -230,7 +248,10 @@ export default function CountdownTimer({
 
   useEffect(() => {
     const onFsChange = () => {
-      if (!document.fullscreenElement) setFakeFs(false);
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      const on = !!(document.fullscreenElement || doc.webkitFullscreenElement);
+      setFsReal(on);
+      if (!on) setFakeFs(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && fakeFs) setFakeFs(false);
@@ -242,6 +263,20 @@ export default function CountdownTimer({
       document.removeEventListener("keydown", onKey);
     };
   }, [fakeFs]);
+
+  const setPart = (which: "m" | "s", raw: number) => {
+    if (status === "running" || status === "paused") return;
+    const max = which === "m" ? 180 : 59;
+    const next = Math.max(0, Math.min(max, Number.isFinite(raw) ? Math.floor(raw) : 0));
+    if (which === "m") setMinutes(next);
+    else setSeconds(next);
+    const dur = (which === "m" ? next : minutes) * 60 + (which === "s" ? next : seconds);
+    if (dur > 0) {
+      setTotal(dur);
+      setRemaining(dur);
+      setStatus("ready");
+    }
+  };
 
   const bump = (which: "m" | "s", delta: number) => {
     if (status === "running" || status === "paused") return;
@@ -286,10 +321,11 @@ export default function CountdownTimer({
       ref={toolRef}
       className={"tool" + (fakeFs ? " fake-fs" : "")}
       data-timer
+      data-timer-panel
       data-capability={toolId}
       data-operation="start"
       data-tool={toolId}
-      data-state={status}
+      data-state={status === "ready" ? "idle" : "success"}
       data-theme={theme}
       aria-label={toolId === "theme-timer" ? "Themed classroom countdown timer" : "Classroom countdown timer"}
       role="region"
@@ -312,7 +348,8 @@ export default function CountdownTimer({
             <span key={i} className="scene-dot" style={{ top: d.top, left: d.left, animationDelay: d.delay }} />
           ))}
         </div>
-        <div className="time">
+        <div className="time" data-tool-output>
+          <div className="timer-label" aria-live="off">{label}</div>
           <div className={"digits" + (status === "ended" ? " alert" : soon ? " soon" : "")} data-timer-output data-state={status}>
             {hideDigits && status !== "ended" ? "" : digits}
           </div>
@@ -323,26 +360,55 @@ export default function CountdownTimer({
       </div>
 
       <div className="set">
-        <div className="field" data-tool-input="minutes">
+        <div className="field">
           <label htmlFor="ct-minutes">{ui.minutes}</label>
           <div className="stepper">
             <button type="button" aria-label={ui.decreaseMinutes} onClick={() => bump("m", -1)}>−</button>
-            <output id="ct-minutes">{String(minutes).padStart(2, "0")}</output>
+            <input
+              id="ct-minutes"
+              type="number"
+              min={0}
+              max={180}
+              inputMode="numeric"
+              data-tool-input="m"
+              value={minutes}
+              onChange={(e) => setPart("m", e.target.valueAsNumber)}
+            />
             <button type="button" aria-label={ui.increaseMinutes} onClick={() => bump("m", 1)}>+</button>
           </div>
         </div>
-        <div className="field" data-tool-input="seconds">
+        <div className="field">
           <label htmlFor="ct-seconds">{ui.seconds}</label>
           <div className="stepper">
             <button type="button" aria-label={ui.decreaseSeconds} onClick={() => bump("s", -1)}>−</button>
-            <output id="ct-seconds">{String(seconds).padStart(2, "0")}</output>
+            <input
+              id="ct-seconds"
+              type="number"
+              min={0}
+              max={59}
+              inputMode="numeric"
+              data-tool-input="s"
+              value={seconds}
+              onChange={(e) => setPart("s", e.target.valueAsNumber)}
+            />
             <button type="button" aria-label={ui.increaseSeconds} onClick={() => bump("s", 1)}>+</button>
           </div>
         </div>
+        <div className="field">
+          <label htmlFor="ct-label">{ui.labelOptional}</label>
+          <input
+            id="ct-label"
+            type="text"
+            placeholder={ui.labelPlaceholder}
+            data-tool-input="label"
+            value={label}
+            onChange={(e) => setLabel(e.target.value)}
+          />
+        </div>
         {showTheme && (
-          <div className="field" data-tool-input="theme">
+          <div className="field">
             <label htmlFor="ct-theme">{ui.theme}</label>
-            <select id="ct-theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <select id="ct-theme" data-tool-input="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
               {FREE_THEMES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
@@ -357,7 +423,7 @@ export default function CountdownTimer({
           <button
             key={min}
             type="button"
-            aria-pressed={status === "ready" && minutes === min && seconds === 0}
+            data-active={status === "ready" && minutes === min && seconds === 0 ? "true" : undefined}
             onClick={() => usePreset(min)}
           >
             {formatMessage(ui.presetMinutes, { n: min })}
@@ -365,10 +431,23 @@ export default function CountdownTimer({
         ))}
       </div>
 
+      <p className="example-row">
+        <button
+          type="button"
+          className="example-link"
+          data-shipsite-example
+          onClick={() => { setPart("m", 5); setPart("s", 0); setLabel("Reading circle"); }}
+        >
+          {ui.loadExample}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
+      </p>
+
       <div className="run-row capability-actions">
         <button
           type="button"
           className="btn btn-primary"
+          data-tool-primary
           data-jtbd-action="primary"
           onClick={togglePause}
           aria-disabled={status === "ready" && dur <= 0 ? "true" : "false"}
@@ -391,11 +470,12 @@ export default function CountdownTimer({
         >
           {ui.stop}
         </button>
-        <button type="button" className="btn btn-secondary" onClick={toggleFullscreen} aria-pressed={fakeFs}>
-          {fakeFs ? ui.exitFullscreen : ui.fullscreen}
+        <button type="button" className="btn btn-secondary" onClick={toggleFullscreen} aria-pressed={fakeFs || fsReal}>
+          {fakeFs || fsReal ? ui.exitFullscreen : ui.fullscreen}
         </button>
       </div>
 
+      <div className="tool-notes">
       <p className={"hold-note" + (holdHint ? " show" : "")}>{ui.holdHint}</p>
       <p className="hint idle-hint">{ui.idleHint}</p>
       <p className="hint run-hint">{ui.runHint}</p>
@@ -442,6 +522,7 @@ export default function CountdownTimer({
           )}
         </div>
       </details>
+      </div>
     </div>
   );
 }

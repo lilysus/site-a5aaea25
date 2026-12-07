@@ -20,20 +20,27 @@ async function drive(page, route, isPhoneLike) {
   console.error("ROUTE " + tag + (isPhoneLike ? " [phone]" : ""));
   try {
   await page.goto(BASE.replace(/\/$/, "") + route, { waitUntil: "load" });
-  const tool = page.locator("[data-tool]").first();
+  const tool = page.locator('[data-capability="countdown-timer"]').first();
   await tool.waitFor({ state: "visible", timeout: 15000 });
 
   // Preset: pick 5 minutes, check the minutes readout follows
   await tool.locator('.presets button', { hasText: "5" }).first().click();
-  const mins = await tool.locator("#ct-minutes").innerText();
-  record(tag + ":preset-5min", mins.trim() === "05", `minutes readout=${mins.trim()}`);
+  const mins = await tool.locator("#ct-minutes").inputValue();
+  record(tag + ":preset-5min", mins.trim() === "5", `minutes readout=${mins.trim()}`);
 
-  // Per-digit steppers
-  const plusBtn = tool.locator('[data-tool-input="seconds"] button').nth(1);
-  await plusBtn.click();
-  const secs = await tool.locator("#ct-seconds").innerText();
-  record(tag + ":stepper-seconds", secs.trim() === "01", `seconds readout=${secs.trim()}`);
-  await tool.locator('[data-tool-input="seconds"] button').first().click();
+  // Label field reflects what is typed
+  await tool.locator("#ct-label").fill("Reading time");
+  const lbl = await tool.locator('[data-tool-input="label"]').inputValue();
+  record(tag + ":label", lbl === "Reading time", `label=${lbl}`);
+
+  // Per-digit steppers (only where the seconds field exists)
+  if (await tool.locator("#ct-seconds").count()) {
+    const plusBtn = tool.locator(".field:has(#ct-seconds) button").nth(1);
+    await plusBtn.click();
+    const secs = await tool.locator("#ct-seconds").inputValue();
+    record(tag + ":stepper-seconds", secs.trim() === "1", `seconds readout=${secs.trim()}`);
+    await tool.locator(".field:has(#ct-seconds) button").first().click();
+  }
 
   // Theme select where present
   const theme = tool.locator("#ct-theme");
@@ -135,10 +142,18 @@ async function drive(page, route, isPhoneLike) {
   }
 
   // Keyboard: focus a preset and activate with Space
+  // Example control: fills the label and a real classroom duration
+  if (await tool.locator("[data-shipsite-example]").count()) {
+    await tool.locator("[data-shipsite-example]").click();
+    const exMins = Number(await tool.locator("#ct-minutes").inputValue());
+    const exLabel = (await tool.locator(".timer-label").innerText()).trim();
+    if (exMins !== 5 || !/reading circle/i.test(exLabel)) throw new Error(`example failed: m=${exMins} label="${exLabel}"`);
+  }
+
   const kbPreset = tool.locator(".presets button").first();
   await kbPreset.focus();
   await page.keyboard.press("Space");
-  const kbMins = await tool.locator("#ct-minutes").innerText();
+  const kbMins = await tool.locator("#ct-minutes").inputValue();
   record(tag + ":keyboard-preset", !!kbMins, `after Space minutes=${kbMins.trim()}`);
 
   // Stop (hold) returns to ready. Resume first if the earlier pause left the
@@ -163,8 +178,26 @@ async function drive(page, route, isPhoneLike) {
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   const vw = page.viewportSize().width;
   if (sw > vw + 1) overflow.push(`${tag}@${vw}: scrollWidth ${sw} > ${vw}`);
+
+  // At desktop width after a run: inputs, primary button, result and its
+  // controls all sit inside the first screen.
+  if (page.viewportSize().width === 1440) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const inView = await page.evaluate(() => {
+      const root = document.querySelector('[data-capability="countdown-timer"]') || document;
+      const sels = ['[data-tool-input="m"]', '[data-tool-input="s"]', "button.btn-primary", "[data-timer-output]", "button.stop-label"];
+      return sels.map((s) => {
+        const el = root.querySelector(s);
+        if (!el) return { s, found: false };
+        const b = el.getBoundingClientRect();
+        return { s, found: true, bottom: Math.round(b.bottom), inViewport: b.bottom <= window.innerHeight + 2 && b.top >= -2 };
+      });
+    });
+    const bad = inView.filter((r) => !r.found || !r.inViewport);
+    record(tag + ":first-screen", bad.length === 0, bad.length ? JSON.stringify(bad) : "all controls within 900px");
+  }
   } catch (e) {
-    record(tag + ":drive-error", false, String(e && e.message || e).slice(0, 120));
+    record(tag + ":drive-error", false, String(e && e.message || e).slice(0, 400));
   }
 }
 
@@ -195,6 +228,39 @@ if (BROWSER !== "webkit") {
   const page = await ctx.newPage();
   page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/i.test(m.text())) consoleErrors.push("[phone] " + m.text().slice(0, 150)); });
   for (const route of pages) await drive(page, route, true);
+  await ctx.close();
+}
+
+// Contact form + info pages (desktop)
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/i.test(m.text())) consoleErrors.push("[contact] " + m.text().slice(0, 150)); });
+  try {
+    await page.goto(BASE.replace(/\/$/, "") + "/contact/", { waitUntil: "load" });
+    const form = page.locator("form[data-shipsite-contact]");
+    await form.waitFor({ state: "visible", timeout: 10000 });
+    await form.locator('input[name="email"]').fill("teacher@example.com");
+    await form.locator('textarea[name="message"]').fill("Automated check: does the contact form store a message?");
+    await form.locator('button[type="submit"]').click();
+    const statusLine = page.locator("p[data-shipsite-status]");
+    await statusLine.waitFor({ state: "visible", timeout: 10000 });
+    const statusText = (await statusLine.innerText()).trim();
+    record("contact:submit", statusText.length > 0 && !/error|failed/i.test(statusText), `status="${statusText}"`);
+  } catch (e) {
+    record("contact:drive-error", false, String(e && e.message || e).slice(0, 400));
+  }
+  for (const route of ["/pricing/", "/privacy/", "/terms/", "/refund-policy/"]) {
+    try {
+      await page.goto(BASE.replace(/\/$/, "") + route, { waitUntil: "load" });
+      const h1 = (await page.locator("h1").first().innerText()).trim();
+      const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (sw > 1440 + 1) overflow.push(`${route}@1440: scrollWidth ${sw}`);
+      record(route + ":loads", h1.length > 0, `h1="${h1}"`);
+    } catch (e) {
+      record(route + ":load-error", false, String(e && e.message || e).slice(0, 120));
+    }
+  }
   await ctx.close();
 }
 

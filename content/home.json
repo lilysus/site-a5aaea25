@@ -19,7 +19,7 @@
     {
       "id": "how-to",
       "title": "Start your countdown in three steps",
-      "body": "A classroom timer only works if it is faster than finding your phone. Three steps and the clock is on the wall.",
+      "body": "A classroom timer only works if it is faster than finding your phone. On this page the clock is already on the wall: set the minutes with the number pad, choose a theme if your class likes one, and press start. Everything runs in this tab — the digits, the depleting ring and the alarm are all drawn and played by the browser itself, so nothing to install and nothing for students to click.",
       "steps": [
         {
           "title": "Set the time",
@@ -71,20 +71,20 @@
   ],
   "faq": [
     {
-      "question": "Is this classroom timer free to use?",
-      "answer": "Yes. Every core timer is free: the countdown, the fullscreen projector display and the alarm sound all work without paying. A paid Teacher plan exists for extras — 24 themed timers, exam mode and 100 saved presets — for $3 a month or $30 a year. You never need it to run a countdown."
+      "question": "Does the timer keep running if I switch tabs?",
+      "answer": "Yes. The countdown is calculated from the clock, not from the tab, so switching to your slides or a document does not pause it. Come back and the digits show the true time remaining. The alarm still sounds at zero even in a background tab."
     },
     {
-      "question": "Do I need to sign up or install anything?",
-      "answer": "No sign up and no install. Open the page, set your duration, and press start. The timer runs on the classroom computer itself, which also means it keeps working when the school Wi-Fi is unreliable."
+      "question": "Can students see it from the back of the room?",
+      "answer": "That is the whole point of the design. The digits are the largest thing on the page, and the Fullscreen button removes every other element so only the clock remains on your projector or whiteboard."
     },
     {
-      "question": "Will the alarm sound reach the back of the room?",
-      "answer": "The alarm plays through the speakers your computer or projector is connected to. On a classroom setup with a projector's built-in speakers it is clearly audible at zero, and a flashing visual alert backs it up on screen."
+      "question": "Does it work on a Chromebook or interactive whiteboard?",
+      "answer": "Yes. The timer is a normal web page, so it runs on any classroom computer with a browser — Chromebooks, desktop PCs, interactive panels and tablets all included. Nothing is installed and no account is needed."
     },
     {
-      "question": "What is the Teacher plan for?",
-      "answer": "It adds the parts regulars use daily: all 24 themed timers, an exam mode built for quiet tests, and 100 saved presets so Monday's routine is one click. See the full breakdown on the [pricing page](/pricing/)."
+      "question": "Is my students' data collected?",
+      "answer": "No. The timer runs entirely on your device. No sign up, no uploads, no tracking of what you time — the privacy policy explains exactly what the site does and does not record."
     }
   ],
   "schema": {

@@ -137,13 +137,14 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       : ui.statusReady;
 
   return (
-    <div className="tool" data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"}>
+    <div className="tool" data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"} data-state={running || ended ? "success" : "idle"}>
       <div className="flash" aria-hidden="true" />
-      <div className="field" data-tool-input="theme">
+      <div className="field">
         <label htmlFor="tt-theme">{ui.theme}</label>
         <select
           id="tt-theme"
           data-theme-select
+          data-tool-input="theme"
           value={theme}
           onChange={(event) => setTheme(event.target.value as Theme)}
         >
@@ -183,7 +184,8 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
               strokeDashoffset={circumference * (1 - fraction)}
             />
           </svg>
-          <div className="time">
+          <div className="time" data-tool-output>
+            <div className="timer-label" aria-live="off">{theme}</div>
             <div className={"digits" + (ended ? " alert" : remaining <= 10 && running ? " soon" : "")} data-timer-output data-state={ended ? "ended" : running && !paused ? "running" : "ready"}>
               {display}
             </div>
@@ -196,7 +198,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       </p>
 
       <div className="set">
-        <div className="field" data-tool-input="tm">
+        <div className="field">
           <label htmlFor="tt-minutes">{ui.minutes}</label>
           <input
             id="tt-minutes"
@@ -204,11 +206,12 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
             min={0}
             max={99}
             data-theme-minutes
+            data-tool-input="tm"
             value={minutes}
             onChange={(event) => setMinutes(clampPart(event.target.valueAsNumber, 99))}
           />
         </div>
-        <div className="field" data-tool-input="ts">
+        <div className="field">
           <label htmlFor="tt-seconds">{ui.seconds}</label>
           <input
             id="tt-seconds"
@@ -216,6 +219,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
             min={0}
             max={59}
             data-theme-seconds
+            data-tool-input="ts"
             value={seconds}
             onChange={(event) => setSeconds(clampPart(event.target.valueAsNumber, 59))}
           />
@@ -227,8 +231,10 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
           type="button"
           className="btn btn-primary"
           data-theme-start
+          data-tool-primary
+          data-jtbd-action="start"
           data-ready={total > 0 && !running ? "true" : "false"}
-          aria-disabled={running ? "true" : undefined}
+          aria-disabled={total <= 0 && !running ? "true" : "false"}
           onClick={() => (running ? togglePause() : start())}
         >
           {running ? (paused ? ui.resume : ui.pause) : ui.start}

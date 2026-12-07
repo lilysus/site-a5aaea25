@@ -18,20 +18,20 @@
   "sections": [
     {
       "id": "how-to",
-      "title": "Put the countdown on your projector",
-      "body": "Two clicks from a browser tab to a wall-sized clock.",
+      "title": "Project the countdown in three steps",
+      "body": "This page is the timer a projector needs: one clock, one start, and a fullscreen mode that hides everything else. Set the duration, press Fullscreen and the countdown fills the display — no tabs, no toolbars, no notifications. When time is up the alarm rings through the room's speakers and the clock flashes, so the class knows the task is over from the back row.",
       "steps": [
         {
-          "title": "Set your duration",
-          "body": "Enter the minutes your task gets. For a 5 minute timer, the [5 minute classroom timer](/5-minute-timer/) page opens pre-set."
+          "body": "Enter the minutes your task gets. For a 5 minute timer, the [5 minute classroom timer](/5-minute-timer/) page opens pre-set.",
+          "title": "Set your duration"
         },
         {
-          "title": "Go fullscreen",
-          "body": "One press makes the countdown timer fill the whole display, with every control hidden so students see only the clock. Browsers switch out of fullscreen with the Escape key."
+          "body": "One press makes the countdown timer fill the whole display, with every control hidden so students see only the clock. Browsers switch out of fullscreen with the Escape key.",
+          "title": "Go fullscreen"
         },
         {
-          "title": "Let it ring",
-          "body": "The alarm sound plays through your projector's speakers at zero, and the clock flashes so the room knows the task is over."
+          "body": "The alarm sound plays through your projector's speakers at zero, and the clock flashes so the room knows the task is over.",
+          "title": "Let it ring"
         }
       ],
       "image": {
@@ -47,32 +47,32 @@
       "body": "Fullscreen countdowns are a daily habit in K-8 rooms, so this page keeps only what a projector needs.",
       "items": [
         {
-          "title": "Readable from the last row",
-          "body": "Digits are sized for a projected display and use high contrast, so students at the back read the remaining time without squinting."
+          "body": "Digits are sized for a projected display and use high contrast, so students at the back read the remaining time without squinting.",
+          "title": "Readable from the last row"
         },
         {
-          "title": "Nothing else on screen",
-          "body": "Fullscreen hides tabs, toolbars and notifications, which matters when the display doubles as your lesson screen."
+          "body": "Fullscreen hides tabs, toolbars and notifications, which matters when the display doubles as your lesson screen.",
+          "title": "Nothing else on screen"
         },
         {
-          "title": "Stays in your browser",
-          "body": "The fullscreen mode is the [standard one built into every modern browser](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API), so it works the same on a projector, a whiteboard or a laptop. The countdown never leaves the classroom computer, and no account is asked for."
+          "body": "The fullscreen mode is the [standard one built into every modern browser](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API), so it works the same on a projector, a whiteboard or a laptop. The countdown never leaves the classroom computer, and no account is asked for.",
+          "title": "Stays in your browser"
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How do I exit fullscreen when time is up?",
-      "answer": "Press the Escape key or move the mouse and use the exit control the browser shows. The countdown keeps its end alert whether the clock is fullscreen or not."
+      "answer": "Yes. On desktop browsers and Chromebooks the button uses the browser's standard fullscreen mode, so the countdown takes over the whole display. On iPhone and iPad Safari, which does not offer that mode to web pages, the timer falls back to a full-screen overlay that covers the whole viewport — the clock still fills the screen either way.",
+      "question": "Does fullscreen work on iPads and iPhones?"
     },
     {
-      "question": "Does the fullscreen timer work on interactive whiteboards?",
-      "answer": "Yes. Any display driven by the classroom computer — projector, interactive whiteboard or large monitor — shows the same fullscreen countdown. If the board's touch input selects the fullscreen button, the rest runs by itself."
+      "answer": "Press the Fullscreen button on the timer. To leave, press Escape on a keyboard — the only control worth keeping within a student's reach is the clock itself.",
+      "question": "How do I get the timer onto the projector?"
     },
     {
-      "question": "Is there a timer preset for short tasks?",
-      "answer": "The [exam timer](/exam-timer/) suits long, quiet tests, while the [5 minute classroom timer](/5-minute-timer/) opens ready for writing sprints and tidy-up rounds. Both use the same alarm sound and fullscreen display as this page."
+      "answer": "Yes. The alarm sound plays through whatever speakers the computer is connected to, including the projector's or a classroom speaker, and the clock flashes at zero so the room sees the task is over even if the audio is quiet.",
+      "question": "Will the alarm play through the projector speakers?"
     }
   ],
   "schema": {

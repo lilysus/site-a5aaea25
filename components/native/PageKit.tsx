@@ -175,7 +175,7 @@ export function PageShell({
 
 export function PageHeader({ content }: { content: PageContent }): ReactNode {
   return (
-    <div className="ss-container" style={{ padding: "var(--space-section) var(--gutter) 0", maxWidth: "var(--container)", margin: "0 auto", boxSizing: "border-box" }}>
+    <div className="ss-container" style={{ padding: "var(--space-group) var(--gutter) 0", maxWidth: "var(--container)", margin: "0 auto", boxSizing: "border-box" }}>
       <h1 style={{ textWrap: "balance" }}>{content.h1}</h1>
       {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
     </div>

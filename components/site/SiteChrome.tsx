@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 import type { ReactNode } from "react";
 
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -32,6 +36,8 @@ function NavLink({ link, currentPath }: { link: { label: string; href: string };
 }
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const path = pathname ?? currentPath;
   const navLinks = [
     ...config.nav,
     ...(config.navGroups ?? []).flatMap((group) => group.items),
@@ -46,7 +52,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </a>
         <nav className="site-nav" aria-label={ui.mainNav}>
           {navLinks.map((link, index) => (
-            <NavLink key={`${link.href}-${index}`} link={link} currentPath={currentPath} />
+            <NavLink key={`${link.href}-${index}`} link={link} currentPath={path} />
           ))}
         </nav>
         <details className="phone-menu-wrap" style={{ marginLeft: "auto" }}>
@@ -55,7 +61,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </summary>
           <nav className="phone-menu" aria-label={ui.mainNav}>
             {navLinks.map((link, index) => (
-              <NavLink key={`m-${link.href}-${index}`} link={link} currentPath={currentPath} />
+              <NavLink key={`m-${link.href}-${index}`} link={link} currentPath={path} />
             ))}
           </nav>
         </details>

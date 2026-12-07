@@ -41,7 +41,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
             <ThemeTimer ui={ui} />
           </section>
         </div>
-        <section id="tool" aria-label={ui.start}>
+        <section id="tool" aria-label={ui.start} className="narrow-tool">
           <CountdownTimer ui={ui} toolId="countdown-timer" variant="standard" initialMinutes={5} />
         </section>
       </div>
