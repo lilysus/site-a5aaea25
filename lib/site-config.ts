@@ -199,6 +199,16 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The owner's analytics tags, kept current by Shipsite from the owner's
+   *  settings. Each vendor's tag loads only when its key is present, so an
+   *  id change here needs no code change and a duplicate is never written. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string } | null;
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
