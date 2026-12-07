@@ -1,71 +1,101 @@
-"use client";
+import type { ReactNode } from "react";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { siteConfig, type SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { resolveHref } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
 
-type SiteHeaderProps = { config?: SiteConfig; currentPath?: string };
+// The site's shared chrome: the header (brand mark, grouped nav, the one
+// main action on the far right) and the footer (the config's link groups
+// and its smallprint). Every top-level page renders both.
 
-function normalize(href: string, pathname: string) {
-  const a = href.replace(/\/+$/, "") || "/";
-  const b = pathname.replace(/\/+$/, "") || "/";
+const ui = uiStringsFor("en");
+
+function hrefOf(link: { href: string }): string {
+  return resolveHref(link.href);
+}
+
+function isCurrent(href: string, currentPath: string | undefined): boolean {
+  if (!currentPath) return false;
+  const a = href.endsWith("/") ? href : `${href}/`;
+  const b = currentPath.endsWith("/") ? currentPath : `${currentPath}/`;
   return a === b;
 }
 
-export function SiteHeader({ config = siteConfig, currentPath }: SiteHeaderProps) {
-  const routed = usePathname() ?? "/";
-  const pathname = currentPath ?? routed;
-  const nav = config.nav?.length ? config.nav : [];
+function NavLink({ link, currentPath }: { link: { label: string; href: string }; currentPath?: string }) {
+  const href = hrefOf(link);
+  const current = isCurrent(href, currentPath);
   return (
-    <header className="site">
-      <a className="skip-link" href="#main">Skip to the timer</a>
-      <div className="wrap bar">
-        <Link className="brand" href="/">
-          {config.brandLogo ? (
-            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
-          ) : (
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M32 11 A21 21 0 1 0 53 32" fill="none" stroke="#FFB347" strokeWidth="8" strokeLinecap="round" />
-              <circle cx="32" cy="32" r="5" fill="#F4F8FC" />
-            </svg>
-          )}
-          Classroom Timer
-        </Link>
-        <nav className="primary" aria-label="Primary">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={normalize(item.href, pathname) ? "page" : undefined}>
-              {item.label}
-            </Link>
+    <a href={href} aria-current={current ? "page" : undefined}>
+      {link.label}
+    </a>
+  );
+}
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const navLinks = [
+    ...config.nav,
+    ...(config.navGroups ?? []).flatMap((group) => group.items),
+  ];
+  return (
+    <header className="site-header">
+      <div className="ss-container bar">
+        <a className="brand" href={resolveHref("/")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={config.brandLogo} alt="" width={30} height={30} />
+          <span>Classroom Timer</span>
+        </a>
+        <nav className="site-nav" aria-label={ui.settings === "Settings" ? "Site" : "Site"}>
+          {navLinks.map((link, index) => (
+            <NavLink key={`${link.href}-${index}`} link={link} currentPath={currentPath} />
           ))}
         </nav>
+        <details className="phone-menu-wrap" style={{ marginLeft: "auto" }}>
+          <summary className="btn btn-secondary menu-toggle" aria-label={ui.settings}>
+            Menu
+          </summary>
+          <nav className="phone-menu" aria-label={ui.settings === "Settings" ? "Site" : "Site"}>
+            {navLinks.map((link, index) => (
+              <NavLink key={`m-${link.href}-${index}`} link={link} currentPath={currentPath} />
+            ))}
+          </nav>
+        </details>
+        <a className="btn btn-primary header-cta" href={resolveHref("/fullscreen/")}>
+          {ui.fullscreen}
+        </a>
       </div>
     </header>
   );
 }
 
-type SiteFooterProps = { config?: SiteConfig };
-
-export function SiteFooter({ config = siteConfig }: SiteFooterProps) {
-  const groups = config.footerGroups ?? [];
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <footer className="site">
-      <div className="wrap">
-        <div className="cols">
-          {groups.map((group) => (
+    <footer className="site-footer">
+      <div className="ss-container" style={{ display: "grid", gap: "var(--space-group)" }}>
+        <div className="footer-grid">
+          {(config.footerGroups ?? []).map((group) => (
             <div key={group.title}>
-              <h3>{group.title}</h3>
+              <h2>{group.title}</h2>
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
+                    <a href={hrefOf(link)}>{link.label}</a>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <p>{config.footerNote}</p>
+        {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
       </div>
     </footer>
+  );
+}
+
+/** The skip link every page carries, pointing at the page's main content. */
+export function SkipLink(): ReactNode {
+  return (
+    <a className="skip-link" href="#main">
+      {ui.skipToContent}
+    </a>
   );
 }

@@ -1,0 +1,97 @@
+{
+  "title": "Fullscreen Classroom Timer – Free Projector Countdown",
+  "description": "A fullscreen classroom timer made for projectors and whiteboards. Set a countdown, make it fill the screen, and the alarm sound ends the task. Free, no sign up.",
+  "h1": "Fullscreen Classroom Timer",
+  "heroText": "This fullscreen classroom timer turns any projector or interactive whiteboard into a countdown your whole room can read. Set the duration, press the fullscreen button, and the countdown timer fills the display until the alarm sound calls time. Free, no sign up, nothing to install.",
+  "ctas": [
+    {
+      "label": "Open the fullscreen timer",
+      "href": "/fullscreen/",
+      "primary": true
+    },
+    {
+      "label": "Back to the classroom timer",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "Put the countdown on your projector",
+      "body": "Two clicks from a browser tab to a wall-sized clock.",
+      "steps": [
+        {
+          "title": "Set your duration",
+          "body": "Enter the minutes your task gets. For a 5 minute timer, the [5 minute classroom timer](/5-minute-timer/) page opens pre-set."
+        },
+        {
+          "title": "Go fullscreen",
+          "body": "One press makes the countdown timer fill the whole display, with every control hidden so students see only the clock. Browsers switch out of fullscreen with the Escape key."
+        },
+        {
+          "title": "Let it ring",
+          "body": "The alarm sound plays through your projector's speakers at zero, and the clock flashes so the room knows the task is over."
+        }
+      ],
+      "image": {
+        "src": "/images/classroom-front-row.png",
+        "alt": "Empty classroom desks and chairs facing the front of the room",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/desks-and-chairs-in-classroom-8500630/"
+      }
+    },
+    {
+      "id": "projector-tips",
+      "title": "Made for the classroom screen",
+      "body": "Fullscreen countdowns are a daily habit in K-8 rooms, so this page keeps only what a projector needs.",
+      "items": [
+        {
+          "title": "Readable from the last row",
+          "body": "Digits are sized for a projected display and use high contrast, so students at the back read the remaining time without squinting."
+        },
+        {
+          "title": "Nothing else on screen",
+          "body": "Fullscreen hides tabs, toolbars and notifications, which matters when the display doubles as your lesson screen."
+        },
+        {
+          "title": "Stays in your browser",
+          "body": "The fullscreen mode is the [standard one built into every modern browser](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API), so it works the same on a projector, a whiteboard or a laptop. The countdown never leaves the classroom computer, and no account is asked for."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I exit fullscreen when time is up?",
+      "answer": "Press the Escape key or move the mouse and use the exit control the browser shows. The countdown keeps its end alert whether the clock is fullscreen or not."
+    },
+    {
+      "question": "Does the fullscreen timer work on interactive whiteboards?",
+      "answer": "Yes. Any display driven by the classroom computer — projector, interactive whiteboard or large monitor — shows the same fullscreen countdown. If the board's touch input selects the fullscreen button, the rest runs by itself."
+    },
+    {
+      "question": "Is there a timer preset for short tasks?",
+      "answer": "The [exam timer](/exam-timer/) suits long, quiet tests, while the [5 minute classroom timer](/5-minute-timer/) opens ready for writing sprints and tidy-up rounds. Both use the same alarm sound and fullscreen display as this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fullscreen Classroom Timer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://classroomtimertool.com/fullscreen/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

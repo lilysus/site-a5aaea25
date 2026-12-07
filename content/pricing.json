@@ -1,22 +1,17 @@
 {
-  "title": "Classroom Timer Pricing – Free Timer, Teacher Plan",
-  "description": "Classroom Timer pricing: the countdown timer is free. The Teacher plan adds 24 themed scenes, 100 saved presets and exam mode at $3 a month.",
-  "h1": "Classroom Timer pricing",
-  "heroText": "Plans for teachers who time their classroom every day. The countdown timer on every page stays free; a plan adds the extras that save setup time week after week.",
+  "title": "Classroom Timer Pricing – Free Plan & Teacher Plan",
+  "description": "Use the countdown timer free, no account. The Teacher plan adds 24 themed timers, 100 saved presets and exam mode for $3 a month or $30 a year.",
+  "h1": "Classroom Timer pricing: free timer, Teacher plan",
+  "heroText": "Every countdown on Classroom Timer is free to use, with no account needed. The Teacher plan exists for one thing: a whole school year of themed timers, saved presets and exam mode for less than the cost of one coffee a month.",
   "ctas": [
     {
-      "label": "Start timing free",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get the Teacher plan",
-      "href": "/pricing/",
+      "label": "Time your next lesson free",
+      "href": "/fullscreen/",
       "primary": true
     },
     {
-      "label": "Get Teacher yearly",
-      "href": "/pricing/",
+      "label": "Contact us about plans",
+      "href": "/contact/",
       "primary": false
     }
   ],
@@ -24,72 +19,62 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Two ways to pay, both for one teacher. Same features; the yearly plan simply costs less per month.",
+      "body": "Two ways to use the site: free, for the timer itself; or the Teacher plan, for the extras that save setup time across a school year.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. Every core timer: any duration, full-screen display, alarm sound at zero. No account needed."
+          "title": "Free — for any teacher trying it",
+          "body": "The full countdown timer at $0: set a duration, run it fullscreen on your projector, and get the alert at zero. No sign-up, no card."
         },
         {
-          "title": "Teacher",
-          "body": "$3 a month. 24 themed scenes, 100 saved presets and exam mode. Cancel anytime."
+          "title": "Teacher — monthly, $3 a month",
+          "body": "For one teacher's classroom, month to month. Includes 24 themed timers, 100 saved presets and exam mode. Cancel whenever."
         },
         {
-          "title": "Teacher yearly",
-          "body": "$2.50 a month, save 17%, billed $30 yearly. The same Teacher features at the lower rate."
+          "title": "Teacher — yearly, $2.50 a month",
+          "body": "The same 24 themes, 100 saved presets and exam mode, billed $30 once a year. That is $2.50 a month — save 17% against monthly and pay once in September."
         }
-      ]
-    },
-    {
-      "id": "compare",
-      "title": "What separates the plans",
-      "body": "The table is the whole difference; nothing else changes between the plans.",
+      ],
       "table": {
-        "caption": "Plan differences at a glance",
+        "caption": "What separates the plans",
         "columns": [
-          "Free",
-          "Teacher",
+          "Teacher monthly",
           "Teacher yearly"
         ],
         "rows": [
           {
             "cells": [
-              "Themed scenes",
-              "None",
+              "Price",
+              "$3 a month"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "Themed timers",
               "24"
             ],
             "status": "working",
-            "recordKey": "pricing-themes",
+            "recordKey": "themes",
             "observedAt": "2026-12-05"
           },
           {
             "cells": [
               "Saved presets",
-              "None",
               "100"
             ],
             "status": "working",
-            "recordKey": "pricing-presets",
+            "recordKey": "presets",
             "observedAt": "2026-12-05"
           },
           {
             "cells": [
               "Exam mode",
-              "No",
-              "Yes"
+              "Included"
             ],
             "status": "working",
-            "recordKey": "pricing-exam",
-            "observedAt": "2026-12-05"
-          },
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$3/month"
-            ],
-            "status": "working",
-            "recordKey": "pricing-price",
+            "recordKey": "exam-mode",
             "observedAt": "2026-12-05"
           }
         ],
@@ -97,42 +82,79 @@
       }
     },
     {
-      "id": "billing-faq",
-      "title": "Billing questions",
-      "body": "Short answers to the questions teachers ask before subscribing."
+      "id": "checkout",
+      "title": "Start the Teacher plan",
+      "body": "Pick the billing that matches how your school pays. Checkout is handled by Stripe, and both plans carry the same features.",
+      "items": [
+        {
+          "title": "Teacher monthly",
+          "body": "$3 a month, billed each month. Cancel anytime from your account; you keep access to the end of the paid month."
+        }
+      ]
     },
     {
-      "id": "trust",
-      "title": "Ready when your classroom is",
-      "body": "Secure checkout, cancel anytime, and the free timers never ask for an account. Upgrade only when the extras earn their keep."
+      "id": "guarantee",
+      "title": "The short version",
+      "body": "Secure checkout by Stripe. Cancel anytime; the refund terms are in the FAQ below and the refund policy."
     }
   ],
   "faq": [
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel from your account's subscription page at any time. The plan keeps working until the end of the period you have already paid for, and no further charge is made."
+      "question": "What do I actually get for free?",
+      "answer": "The countdown timer itself: set any duration, run it fullscreen on your projector, and the alert fires at zero. No account, no card, no time limit on the free use."
     },
     {
-      "question": "Do you offer refunds?",
-      "answer": "Refunds follow the refund policy linked in the footer. In short: if the plan is not working for your classroom, write to us through the contact form soon after the charge and we will make it right."
+      "question": "What does the Teacher plan add?",
+      "answer": "24 themed timers, 100 saved presets and exam mode, on either billing. The themes and presets are the time-savers: your routine durations are one click instead of retyping them every lesson."
     },
     {
-      "question": "What happens to my presets if I cancel?",
-      "answer": "Your saved presets stay saved, and you keep full use of the free timers. The features the plan adds pause until you subscribe again."
+      "question": "How does yearly billing work?",
+      "answer": "Yearly costs $30, charged once, which works out to $2.50 a month instead of $3. You pay at checkout and the plan runs for twelve months from that day."
     },
     {
-      "question": "Is checkout secure?",
-      "answer": "Yes. Payments are processed over an encrypted connection by a payment provider; card details never pass through this site."
+      "question": "Can I cancel?",
+      "answer": "Yes, anytime. Cancelling stops the next charge; you keep everything you paid for until the end of the current month or year, then the plan returns to free."
+    },
+    {
+      "question": "What is your refund policy?",
+      "answer": "Refund terms are set out on the refund policy page, linked in the footer. If a yearly plan is not working for your classroom, write through the contact page and we will look at it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Classroom Timer pricing",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Classroom Timer",
-      "url": "https://classroomtimertool.com/"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://classroomtimertool.com/pricing/#page",
+        "name": "Classroom Timer Pricing – Free Plan & Teacher Plan",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Classroom Timer",
+          "url": "https://classroomtimertool.com/"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://classroomtimertool.com/pricing/#teacher",
+        "name": "Classroom Timer Teacher plan",
+        "description": "24 themed timers, 100 saved presets and exam mode for $3 a month or $30 a year.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Teacher monthly",
+            "price": "3.00",
+            "priceCurrency": "USD",
+            "url": "https://classroomtimertool.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Teacher yearly",
+            "price": "30.00",
+            "priceCurrency": "USD",
+            "url": "https://classroomtimertool.com/pricing/"
+          }
+        ]
+      }
+    ]
   }
 }

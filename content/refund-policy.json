@@ -1,76 +1,40 @@
 {
   "title": "Refund Policy – Classroom Timer",
-  "description": "How cancelling works on Classroom Timer's Teacher plan, when a refund applies, and how to ask for one through the contact form. Plain terms, no fine print.",
-  "h1": "Refund Policy",
-  "heroText": "This page explains what happens to your paid Teacher plan when you cancel, and how to ask for a refund. Classroom Timer charges $3 a month or $30 a year for the Teacher plan, and cancellation is always in your hands: you can stop the next payment from your account page at any time, without writing to anyone first. If something went wrong with a charge instead, the fastest way to us is the form on the contact page.",
+  "description": "How cancellations and refund requests work for the paid Teacher plan on Classroom Timer. Cancel anytime; requests go through the contact page.",
+  "h1": "Refund policy",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Read the plans and prices",
+      "label": "See plans and prices",
       "href": "/pricing/",
       "primary": true
-    },
-    {
-      "label": "Contact us",
-      "href": "/contact/",
-      "primary": false
     }
   ],
   "sections": [
     {
+      "id": "what-this-covers",
+      "title": "What this page covers",
+      "body": "This policy explains cancellations and refunds for the paid Teacher plan on Classroom Timer. Prices and what each plan includes are on the [pricing page](/pricing/); the free countdown timer needs no account and nothing to cancel."
+    },
+    {
       "id": "cancelling",
       "title": "Cancelling your plan",
-      "body": "Cancelling stops future charges. It does not delete anything straight away.",
-      "items": [
-        {
-          "title": "Cancel anytime",
-          "body": "You cancel from your own account settings. Your plan stays active until the day you already paid for, then it simply ends. No email or request is needed to cancel."
-        },
-        {
-          "title": "What stays with you",
-          "body": "Until the paid period ends you keep everything the Teacher plan includes: all 24 themes, 100 saved presets, exam mode, and the themed countdown scenes you already picked. If your lessons rely on a calm sensory timer or an audible alert that marks the end of a transition, they keep working for every day you have paid for."
-        },
-        {
-          "title": "No lock-in",
-          "body": "There is no minimum term. A monthly plan covers one month from the day you paid; a yearly plan covers twelve. Cancelling early does not shorten what you already bought, and it never triggers a fee."
-        }
-      ]
+      "body": "You can cancel at any time. When you cancel, billing stops and your plan stays active until the end of the period you already paid for. After that, the timer returns to the free version: the same countdown, fullscreen display and audible alert at zero, without the paid extras such as the 24 themed scenes, saved presets and exam mode."
     },
     {
       "id": "asking-for-a-refund",
       "title": "Asking for a refund",
-      "body": "Refunds are handled personally, because most teachers write to us about a specific charge. Send one message and we take it from there.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "Write through the contact page's message form. Include the email address you subscribed with, the plan you bought, and the date and amount of the charge you are asking about. If the class needs the tool back in service while we look into it, say so: classroom management runs on these timers, and we move quickly when a paid tool has stopped working for a class."
-        },
-        {
-          "title": "When we refund",
-          "body": "A duplicate charge, a charge you did not make, or a feature you paid for that did not work as this site describes it: tell us plainly and we will put it right, including reversing the charge where that is the fair answer. A plan you used for weeks and simply no longer need is not a defect, but write to us anyway; we would rather keep the number of unhappy teachers at zero."
-        },
-        {
-          "title": "After cancelling a yearly plan",
-          "body": "We look at time already used on cancelled yearly plans, not just the letter of the term. Tell us why you left and how much of the year you used, and we will answer fairly."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is cancelling the same as getting a refund?",
-      "answer": "No. Cancelling stops the next payment and is something you do yourself, in your account settings, at any time. A refund reverses a payment you already made, and that goes through the contact form so we can check the charge. Most teachers only need to cancel; the plan simply ends on the day they last paid for."
+      "body": "Refund requests are handled by the site's owner, one teacher or classroom at a time. Write through the form on the [contact page](/contact/) with the email address on the account and what went wrong, and the request is answered directly. If a payment was taken by mistake or the plan never worked for your classroom management routine, say so plainly; honest requests are not refused over wording."
     },
     {
-      "question": "Do my saved presets disappear when my plan ends?",
-      "answer": "The paid plan's room for 100 saved presets and its 24 themes belong to the plan, so when a paid period ends the account returns to the free tool and its limits. Nothing is hidden from you: the free countdown timer, including the fullscreen display and the alert at zero, keeps working without an account at all."
+      "id": "not-refundable",
+      "title": "What refunds do not cover",
+      "body": "Time already used on the plan is not refunded after the period has run, and the free plan costs nothing, so there is nothing to refund on it. Sensory timer and themed scenes that a class simply outgrew are not grounds for a refund either, though a cancellation request is always welcome."
     },
     {
-      "question": "What if I was charged twice or never subscribed?",
-      "answer": "Write to us through the contact form with the email on the charge, the amount and the date. A duplicate or unauthorised charge we can match to your payment is reversed. You do not need a PayPal dispute or a bank claim first; those routes are a last resort if we cannot resolve it together."
-    },
-    {
-      "question": "Does the free version change if I cancel?",
-      "answer": "No. The free classroom timer is the same tool for everyone: set a duration, watch the large countdown, hear the alert at zero. Cancelling a paid plan never removes features from the free version or moves you onto a restricted timer."
+      "id": "other-policies",
+      "title": "Other policies",
+      "body": "Use of the site is governed by the [Terms of Use](/terms/), and how visitor data is handled is described in the [Privacy Policy](/privacy/). If this policy and the terms ever disagree, the terms govern."
     }
   ],
   "schema": {

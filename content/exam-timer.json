@@ -1,85 +1,109 @@
 {
-  "title": "Classroom Timer: Exam Timer for Quiet, Fair Tests — Online",
-  "description": "An exam timer online with a quiet fullscreen countdown for tests. Same clock for every student, no numbers drawing attention, clear end alert. Free to run.",
-  "h1": "Exam Timer for Tests",
-  "heroText": "Classroom Timer doubles as an exam timer online: set the test length, project the countdown fullscreen, and every student works against the same clock. The end alert is a clear chime and flash rather than a raucous buzzer, so a quiet room stays quiet. Nothing to install and no account to create.",
+  "title": "Exam Timer Online – Free Countdown for Tests | Classroom Timer",
+  "description": "Run an exam timer online: a large countdown the whole class sees, formal time warnings before a section closes, and an alert at zero. Free to start, no sign-up.",
+  "h1": "Exam Timer Online",
+  "heroText": "This exam timer online is set up for tests: start it at the beginning of a section and the countdown stays visible to every student, formal warnings mark the time left before the section closes, and an audible alert fires at zero. Nothing about students is stored, and you can start timing without an account.",
   "ctas": [
     {
-      "label": "Set up the exam timer",
-      "href": "/exam-timer/",
+      "label": "Show the countdown fullscreen",
+      "href": "/fullscreen/",
       "primary": true
     },
     {
-      "label": "Run it fullscreen",
-      "href": "/fullscreen/",
+      "label": "See the Teacher plan",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "body": "Exam mode is the countdown stripped to what a test room needs: one large clock the whole room shares, and nothing that interrupts it.",
       "id": "exam-mode",
+      "title": "Formal warnings without interrupting the room",
+      "body": "Exam mode is built for tests rather than general timing: instead of you announcing the time left every few minutes, the timer marks the fixed points a formal assessment expects. It is part of the [Teacher plan](/pricing/), which costs $3 a month or $30 a year, and it runs on the same countdown every student can already see on the free plan.",
       "items": [
         {
-          "body": "The chime is off and the volume at zero. Nothing plays at the end; the colour shift at the last minute and the empty ring tell the room it is time to put pens down.",
-          "title": "Silent by default"
+          "title": "Warnings at the marks that matter",
+          "body": "The timer calls out the time left at the points you set before the test begins, typically five minutes and one minute before a section closes, so the warning schedule is the same for every class sitting the paper."
         },
         {
-          "body": "While it runs, the controls fade and stopping takes a held press. A curious finger near the machine cannot end the exam clock by accident.",
-          "title": "Locked against stray taps"
+          "title": "A calm visual countdown",
+          "body": "The display shows time remaining at a glance, so students who check the clock often can stop watching the wall clock and read one large number; this is the same idea behind the [sensory timer](/sensory-timer/) for younger classes."
         },
         {
-          "body": "One clock for everyone, visible from every seat, means no student is timing on their own phone - and no argument about whose time is right.",
-          "title": "One clock, fair to all"
+          "title": "One alert at zero",
+          "body": "When the section ends, the alarm sound and a visual flash mark it once, and the display holds until you start the next section."
         }
-      ],
-      "title": "Exam mode for a calm room"
+      ]
     },
     {
-      "body": "Set it before the papers are handed out and leave it alone for the hour.",
       "id": "how-to",
+      "title": "How to time a test",
+      "body": "Two steps, all from one screen on this page.",
       "steps": [
         {
-          "body": "Exam mode opens ready at 60 minutes for a standard paper; the steppers take any other length.",
-          "title": "Choose the length"
+          "title": "Set the section length",
+          "body": "Enter the minutes the section allows, for example 20 for a multiple-choice block, and the countdown is ready before students turn the page."
         },
         {
-          "body": "Volume is already at zero in exam mode. Check the mute state in settings if you changed it on the home page.",
-          "title": "Confirm it is silent"
+          "title": "Decide the warning marks",
+          "body": "On the Teacher plan, exam mode announces the time left at the marks you choose, so a 20 minute section warns at 5 minutes and 1 minute remaining without a word from you."
         },
         {
-          "body": "The countdown fills the screen and the controls fade. The browser tab title mirrors the minutes left if you switch windows.",
-          "title": "Press Fullscreen, then Start"
+          "title": "Start it fullscreen",
+          "body": "Open the [fullscreen timer](/fullscreen/) display so the countdown is legible from every desk, then start it when the section officially begins."
         },
         {
-          "body": "The digits shift colour in the last minute; at zero the ring is empty. Hold Stop to release the lock and bring the page back.",
-          "title": "Let it run to zero"
+          "title": "Let zero close the section",
+          "body": "The alert at zero marks the cutoff. Clear it, reset the length for the next section, and start again; nothing between sections is recorded."
         }
-      ],
-      "title": "How to run it"
+      ]
     },
     {
-      "body": "A visible shared clock does the reminding for you, the same way a wall clock does - only bigger and unambiguous. Students pace themselves against the ring instead of asking how long is left, and the room stays quiet because the answer is on the screen. It also removes the fairness problem of personal devices: nobody needs their phone under the desk to watch the time.",
-      "id": "why-one-clock",
-      "title": "Why a visible clock helps"
+      "id": "section-timing",
+      "title": "Timing a full paper",
+      "body": "Most papers are a sequence of timed sections, and the timer handles them one at a time.",
+      "items": [
+        {
+          "title": "Worked example",
+          "body": "A reading paper of 10 minutes for the passage, 20 for multiple choice and 30 for written responses is three starts and three alerts, each visible to the room."
+        },
+        {
+          "title": "Keep the schedule consistent",
+          "body": "Using the same lengths and warning marks for every sitting makes accommodations and catch-up sessions comparable."
+        },
+        {
+          "title": "Practice runs count too",
+          "body": "Run a practice paper with the same countdown so students learn how long they personally need for each section."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Nothing to collect during a test",
+      "body": "The timer runs in your browser and asks nothing about the students in the room: no names, no roster, no data entered at all. In an exam setting that matters, and a countdown that stores nothing sidesteps the question entirely."
+    },
+    {
+      "id": "start",
+      "title": "Time your first section",
+      "body": "Set the minutes above, put the display fullscreen, and start when the papers turn over."
     }
   ],
   "faq": [
     {
-      "answer": "Exam mode is part of the Teacher plan (3 dollars a month, or 30 a year). The standard countdown on the home page stays free - exam mode is the silent, locked variant for tests.",
-      "question": "Is exam mode free?"
+      "question": "Is the exam timer free to use?",
+      "answer": "Everyday timing is free with no account: set a length, start the countdown, and get the alert at zero. Exam mode, with its fixed warning marks, is part of the paid Teacher plan — the pricing page lists what it costs and what it adds."
     },
     {
-      "answer": "No. Exam mode starts with the chime off and the volume at zero. Nothing plays at zero; the last-minute colour shift and the empty ring are the whole signal.",
-      "question": "Will the timer make a sound during the exam?"
+      "question": "Can I time several exam sections in one sitting?",
+      "answer": "Yes. Time each section separately: when one alert fires, clear it, set the next section's length, and start again. Nothing is recorded between sections, so each paper runs exactly as you schedule it."
     },
     {
-      "answer": "During a run the controls fade out and stopping takes a held press, so a single stray tap does nothing. A deliberate hold-to-stop is the only way to cancel.",
-      "question": "What if someone touches the computer?"
+      "question": "Will students hear the warnings?",
+      "answer": "The audible alert plays through the speakers the display is connected to, and the visual flash marks the same moment on screen. In a silent exam room the flash alone is enough; in a normal room the sound carries on a projector's speakers."
     },
     {
-      "answer": "Yes. Dial any length with the steppers before you start, or load a pre-set page with ?m=45 or ?duration=2700 in the address.",
-      "question": "Can I set a section time instead of 60 minutes?"
+      "question": "Does it work with a projector?",
+      "answer": "That is the intended setup. Open the fullscreen timer view and the countdown uses large digits made for projection, legible from the back row of a normal classroom."
     }
   ],
   "schema": {
@@ -88,10 +112,9 @@
       {
         "@type": "SoftwareApplication",
         "name": "Classroom Timer",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
         "url": "https://classroomtimertool.com/exam-timer/",
-        "description": "An online exam timer with a quiet fullscreen countdown for tests.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -103,37 +126,47 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does the exam timer need an account?",
+            "name": "Is the exam timer free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Set the duration and run the countdown straight from the browser. Exam mode, with its quieter alert and calmer display, is part of the paid plan."
+              "text": "Everyday timing is free with no account: set a length, start the countdown, and get the alert at zero. Exam mode, with its fixed warning marks, is part of the paid Teacher plan — the pricing page lists what it costs and what it adds."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens when the exam timer reaches zero?",
+            "name": "Can I time several exam sections in one sitting?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It chimes and the screen flashes to mark the end of the test. In exam mode the alert is deliberately softer than the standard one, so a silent hall stays calm."
+              "text": "Yes. Time each section separately: when one alert fires, clear it, set the next section's length, and start again. Nothing is recorded between sections, so each paper runs exactly as you schedule it."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use it for a two-hour exam?",
+            "name": "Will students hear the warnings?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Any duration can be typed in, and presets cover common test lengths. The countdown keeps running fullscreen for as long as the paper needs."
+              "text": "The audible alert plays through the speakers the display is connected to, and the visual flash marks the same moment on screen. In a silent exam room the flash alone is enough; in a normal room the sound carries on a projector's speakers."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the timer record anything about students?",
+            "name": "Does it work with a projector?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The timer counts down and alerts. It has no camera, no student list and nothing to log, which is why it fits exam conditions."
+              "text": "That is the intended setup. Open the fullscreen timer view and the countdown uses large digits made for projection, legible from the back row of a normal classroom."
             }
           }
         ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Exam Timer Online",
+        "url": "https://classroomtimertool.com/exam-timer/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Classroom Timer",
+          "url": "https://classroomtimertool.com/"
+        }
       }
     ]
   }

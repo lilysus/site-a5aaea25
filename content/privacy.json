@@ -1,34 +1,45 @@
 {
   "title": "Privacy Policy – Classroom Timer",
-  "description": "What Classroom Timer collects, what it never collects, and how children's privacy is protected. Plain language, short.",
+  "description": "How Classroom Timer handles data: the timer runs in your browser, no account is needed for free use, and payments go through Stripe.",
   "h1": "Privacy Policy",
-  "heroText": "Classroom Timer is built to need as little of your data as a timer can. This page states exactly what is collected, what is not, and who to write to about it.",
-  "ctas": [],
+  "heroText": "Classroom Timer is built to need as little of your data as possible. The timer runs in your browser, free use needs no account, and this page explains the small number of cases where anything is stored at all.",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "Using the free timers collects nothing: the countdown runs in your browser and no usage profile is built. If you buy a paid plan, billing is handled by a payment provider and we receive only your email address and subscription status, never card details. Messages sent through the contact form are kept so we can reply to them."
+      "body": "Using the free timer collects nothing about you: durations are set on your device and nothing about your class is uploaded. The site does not use advertising trackers.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "If you write through the contact form, we keep your message and reply address only as long as needed to answer it."
+        },
+        {
+          "title": "Payment data",
+          "body": "Teacher-plan payments are processed by Stripe. Card details go to Stripe, not to this site; we see only the billing status of a subscription."
+        }
+      ]
     },
     {
-      "id": "children",
+      "id": "childrens-privacy",
       "title": "Children's privacy",
-      "body": "The tools here ask students for nothing: no account, no name, nothing to type. The site is not directed at children under 13 and does not knowingly collect personal information from them, consistent with the [Children's Online Privacy Protection Act](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy) as explained by the Federal Trade Commission. If you believe a child's information reached us, write through the contact form and it will be deleted."
-    },
-    {
-      "id": "cookies",
-      "title": "Cookies and analytics",
-      "body": "The site keeps a plain count of timer starts to know which tools teachers use; the count holds no identifiers. No advertising or tracking cookies are set."
-    },
-    {
-      "id": "changes",
-      "title": "Changes and contact",
-      "body": "If this policy changes materially, the changed page takes effect when it is published here. Questions and deletion requests go through the message form on the contact page."
+      "body": "This site is built for use in classrooms, and it stays on the right side of children's privacy rules by design: no account is needed for the tool, and no personal data about students is collected. We follow the approach set out in the FTC's [children's privacy guidance](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy)."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the duration you set and whether it finished) so the page can show your own recent timings, and that summary never leaves your browser. Nothing you enter into the timer — durations, themes, saved presets on the Teacher plan — is sent to a server or shared with anyone. Clearing your browser data removes it."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and questions",
+      "body": "If this policy changes materially, the changed version appears on this page with a new date. Questions about anything here go through the contact form."
     }
   ],
   "schema": {

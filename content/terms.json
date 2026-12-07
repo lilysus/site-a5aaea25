@@ -1,34 +1,40 @@
 {
   "title": "Terms of Use – Classroom Timer",
-  "description": "The terms that govern use of Classroom Timer: free use, paid plans, acceptable use and liability, in plain language.",
+  "description": "The terms of use for Classroom Timer: free timer use, the Teacher plan, refunds, and the site's independence from the brands it describes.",
   "h1": "Terms of Use",
-  "heroText": "These terms govern your use of Classroom Timer. By using the site you accept them.",
-  "ctas": [],
+  "heroText": "These terms cover your use of Classroom Timer: a free browser countdown tool with an optional paid Teacher plan. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Classroom Timer is an independent site, not affiliated with any other timer product or school platform, that provides browser-based countdown timers free of charge, plus an optional paid plan with themed scenes, saved presets and exam mode as described on the pricing page."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "The countdown timer is free to use and provided as it is, without a warranty of fitness for a particular purpose. You agree not to disrupt the site or use it unlawfully.",
+      "items": [
+        {
+          "title": "Your classroom's use",
+          "body": "You may use the timer with your classes on any devices your school allows. Nothing on the site is a substitute for supervising children."
+        },
+        {
+          "title": "The Teacher plan",
+          "body": "The paid plan is billed through Stripe at the price shown on the pricing page at signup. Cancelling stops future charges; access runs to the end of the paid period."
+        }
+      ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site for genuine classroom and personal timing. Do not attempt to disrupt the service, scrape it at scale, or resell access to paid features. We may suspend accounts that abuse the paid plan."
+      "id": "independence",
+      "title": "Independence",
+      "body": "Classroom Timer is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any other timer product, school platform or brand named anywhere on the site."
     },
     {
-      "id": "billing-terms",
-      "title": "Paid plans and billing",
-      "body": "Paid subscriptions renew automatically at the price shown at checkout until cancelled. Cancelling stops the next charge; the plan stays active until the end of the period already paid for. Refunds follow the refund policy."
-    },
-    {
-      "id": "liability",
-      "title": "No warranty and liability",
-      "body": "The service is provided as is. We aim for a reliable alert at zero, but do not leave an unattended activity unsupervised on the strength of any software timer, and we are not liable for losses arising from a missed or mistimed alert."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "We may update these terms as the service changes. The current version is always the page you are reading."
+      "id": "liability-and-changes",
+      "title": "Liability and changes",
+      "body": "The site is offered as it is; the owner is not liable for losses arising from its use, to the extent the law allows. These terms may be updated, and the current version always lives on this page."
     }
   ],
   "schema": {
