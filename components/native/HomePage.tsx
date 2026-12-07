@@ -32,6 +32,9 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <div>
             <p className="kicker">The last two minutes, on the wall.</p>
             <h1>Classroom Timer</h1>
+            <p className="kicker start-pointer">
+              Jump straight in: the timer is set to 5 minutes — press <strong>Start</strong>.
+            </p>
             <p className="kicker">
               Set a countdown, project it fullscreen, and let the alarm tell the class when time is
               up — free, no sign-up.
