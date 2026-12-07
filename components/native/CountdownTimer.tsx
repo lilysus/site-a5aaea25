@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
+import Link from "next/link";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/track";
 
 export type TimerVariant = "standard" | "exam" | "sensory" | "fullscreen";
 
@@ -14,6 +16,12 @@ const FREE_THEMES = [
   { value: "seasons", label: "Seasons" },
   { value: "holidays", label: "Holidays" },
 ] as const;
+
+// The five themes above are the whole free allowance (pricing contract: free
+// gets 5 starter themes; the other 19 themes, exam mode and preset saving are
+// the Teacher plan). This pseudo-value stands for everything beyond it in the
+// theme select; picking it is the moment the free visitor reaches the limit.
+const LOCKED_THEME = "more-themes";
 
 function fmt(totalSeconds: number): string {
   const s = Math.max(0, Math.ceil(totalSeconds));
@@ -48,6 +56,10 @@ export default function CountdownTimer({
   const [theme, setTheme] = useState<string>("plain");
   const [volume, setVolume] = useState(variant === "exam" ? 0 : 65);
   const [muted, setMuted] = useState(variant === "exam");
+  // The free-allowance upgrade note: shown when the visitor reaches past the
+  // free themes (selects the locked option), closable, never a modal.
+  const [showUpgrade, setShowUpgrade] = useState(false);
+  const upgradeVisibleRef = useRef(false);
   const [quiet, setQuiet] = useState(variant === "exam");
   const [kidSafe, setKidSafe] = useState(false);
   const [hideDigits, setHideDigits] = useState(false);
@@ -87,6 +99,31 @@ export default function CountdownTimer({
       if (baseTitleRef.current) document.title = baseTitleRef.current;
     };
   }, []);
+
+  // Picking the locked option is the moment the free visitor reaches the free
+  // allowance limit (pricing contract: free gets 5 starter themes). The select
+  // is controlled, so it snaps back to the current theme; the upgrade note
+  // explains what is beyond it, without blocking the timer.
+  const onThemeChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
+    if (e.target.value === LOCKED_THEME) {
+      setShowUpgrade(true);
+      return;
+    }
+    setTheme(e.target.value);
+    setShowUpgrade(false);
+  }, []);
+
+  // paywall_shown fires exactly once per time the note becomes visible, so the
+  // funnel step counts prompts a visitor actually saw, not renders.
+  useEffect(() => {
+    if (!showUpgrade) {
+      upgradeVisibleRef.current = false;
+      return;
+    }
+    if (upgradeVisibleRef.current) return;
+    upgradeVisibleRef.current = true;
+    trackEvent("paywall_shown", { where: "limit", surface: "theme-limit", tier: "teacher" });
+  }, [showUpgrade]);
 
   const clearTick = useCallback(() => {
     if (intervalRef.current) {
@@ -409,11 +446,25 @@ export default function CountdownTimer({
         {showTheme && (
           <div className="field">
             <label htmlFor="ct-theme">{ui.theme}</label>
-            <select id="ct-theme" data-tool-input="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <select id="ct-theme" data-tool-input="theme" value={theme} onChange={onThemeChange}>
               {FREE_THEMES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
+              <option value={LOCKED_THEME}>{ui.themeLockedOption}</option>
             </select>
+            {showUpgrade && (
+              <div className="upgrade-note" role="status" data-shipsite-limit-card="theme-limit">
+                <strong className="upgrade-title">{ui.upgradeTitle}</strong>
+                <span className="upgrade-body">{ui.upgradeBody}</span>
+                <span className="upgrade-actions">
+                  <Link className="btn btn-secondary" href="/pricing/">{ui.upgradeCta}</Link>
+                  <button type="button" className="quiet-link" onClick={() => setShowUpgrade(false)}>
+                    {ui.upgradeDismiss}
+                  </button>
+                </span>
+                <span className="upgrade-free">{ui.upgradeFreeNote}</span>
+              </div>
+            )}
           </div>
         )}
       </div>

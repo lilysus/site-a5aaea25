@@ -140,6 +140,43 @@ a:hover { color: var(--text); }
 }
 .btn-quiet:hover { color: var(--text); }
 
+/* Quiet in-tool actions (mute alarm, dismiss an upgrade note): read as links,
+   with an underline and a pointer cursor. */
+.quiet-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  min-height: 32px;
+  color: var(--secondary);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.quiet-link:hover { color: var(--text); }
+
+/* The free-allowance upgrade note in the timer: non-blocking, dismissible,
+   and its action is a link to /pricing (never a checkout — the site launches
+   free first). */
+.upgrade-note {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+.upgrade-note .upgrade-title { color: var(--text); font-weight: 700; }
+.upgrade-note .upgrade-body { color: var(--dim); line-height: 1.45; }
+.upgrade-note .upgrade-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.upgrade-note .upgrade-free { color: var(--dim); font-size: 0.8rem; }
+
 button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 3px solid var(--secondary);
   outline-offset: 2px;

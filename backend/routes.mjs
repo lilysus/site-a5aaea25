@@ -311,6 +311,7 @@ async function payCheckout(request, env, apiUrl, userId) {
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/`,
     client_reference_id: userId,
+    "metadata[tier]": tier,
   });
   if (user?.email) form.set("customer_email", user.email);
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -354,6 +355,33 @@ async function payWebhook(request, env) {
       await env.DB.prepare(
         "INSERT INTO subscriptions (user_id, plan, status, provider_subscription_id, renews_at, cancel_at_period_end) VALUES (?, 'teacher', ?, ?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET plan = 'teacher', status = excluded.status, provider_subscription_id = excluded.provider_subscription_id, renews_at = excluded.renews_at, cancel_at_period_end = excluded.cancel_at_period_end"
       ).bind(user.id, status, obj.subscription ?? obj.id ?? null, obj.current_period_end ? new Date(obj.current_period_end * 1000).toISOString().slice(0, 10) : null, obj.cancel_at_period_end ? 1 : 0).run();
+    }
+  }
+  if (event.type === "checkout.session.completed") {
+    // checkout_completed is written only here, by the verified payment
+    // webhook (ids evs_...): a browser reporting the same name is refused,
+    // so the funnel step stays payment truth. No payment platform is
+    // connected yet, so this never fires until the owner connects one.
+    try {
+      await ensureEventsSchema(env.DB);
+      const amountUsd = obj.currency === "usd" && typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(
+          "evs_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (v) => v.toString(16).padStart(2, "0")).join(""),
+          "checkout_completed",
+          "/pricing/",
+          JSON.stringify({
+            tier: typeof obj.metadata?.tier === "string" ? obj.metadata.tier : "unknown",
+            amount_usd: amountUsd,
+            provider: "stripe",
+            session: typeof obj.id === "string" ? obj.id.slice(0, 64) : null,
+          }),
+          new Date().toISOString(),
+          typeof obj.client_reference_id === "string" ? obj.client_reference_id.slice(0, 64) : ""
+        )
+        .run();
+    } catch (error) {
+      console.error("checkout-completed-event-failed", error);
     }
   }
   return json({ received: true });
