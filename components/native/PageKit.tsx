@@ -1,7 +1,17 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { resolveHref } from "../../lib/content";
-import type { PageContent, SiteConfig } from "../../lib/site-config";
+import type { PageContent } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { ReactNode } from "react";
+
+/** Shared English UI strings for server-rendered page copy. */
+export const ui = uiStringsFor("en");
+
+/** Content links are absolute paths ("/fullscreen/"); resolve them directly. */
+export function linkHref(href: string): string {
+  return resolveHref(href, []);
+}
 
 // Shared page building blocks. Pages are composed from these plus the
 // design system's classes in app/globals.css; sections always render in
@@ -15,7 +25,7 @@ export function InlineText({ text }: { text: string }): ReactNode {
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index));
     const [, label, target] = match;
-    const href = target.startsWith("/") ? resolveHref(target) : target;
+    const href = linkHref(target);
     const external = !target.startsWith("/");
     parts.push(
       <a key={match.index} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -40,7 +50,16 @@ function Body({ body }: { body?: string }): ReactNode {
 type Section = PageContent["sections"][number];
 
 export function SectionBlock({ section }: { section: Section }): ReactNode {
-  const table = section.table as { headers?: string[]; rows?: string[][] } | undefined;
+  const raw = section.table as
+    | { caption?: string; columns?: string[]; headers?: string[]; rows?: ({ cells?: string[] } | string[])[] }
+    | undefined;
+  const table = raw && Array.isArray(raw.rows) && raw.rows.length > 0
+    ? {
+        headers: raw.columns ?? raw.headers,
+        rows: raw.rows.map((row) => (Array.isArray(row) ? row : row.cells ?? [])),
+        caption: raw.caption,
+      }
+    : undefined;
   return (
     <section id={section.id} className="section-grid" style={{ maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
       <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
@@ -88,6 +107,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
 
       {table && Array.isArray(table.rows) && table.rows.length > 0 ? (
         <div style={{ overflowX: "auto" }}>
+          {table.caption ? <p className="table-caption">{table.caption}</p> : null}
           <table className="data-table">
             {table.headers ? (
               <thead>
@@ -147,7 +167,7 @@ export function PageShell({
     <>
       <SkipLink />
       <SiteHeader config={config} currentPath={currentPath} />
-      <main id="main">{children}</main>
+      <main id="main"><article>{children}</article></main>
       <SiteFooter config={config} />
     </>
   );
@@ -157,7 +177,7 @@ export function PageHeader({ content }: { content: PageContent }): ReactNode {
   return (
     <div className="ss-container" style={{ padding: "var(--space-section) var(--gutter) 0", maxWidth: "var(--container)", margin: "0 auto", boxSizing: "border-box" }}>
       <h1 style={{ textWrap: "balance" }}>{content.h1}</h1>
-      {content.heroText ? <p className="lead">{content.heroText}</p> : null}
+      {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
     </div>
   );
 }

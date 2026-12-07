@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import CountdownTimer from "./CountdownTimer";
 import ThemeTimer from "./ThemeTimer";
 import { FaqBlock, InlineText, PageShell, SectionBlock, containerStyle, ui } from "./PageKit";
-import { resolveHref } from "../../lib/content";
+import { linkHref } from "./PageKit";
 import type { NativeRouteProps } from "./registry";
 
 // Home: the projector stage. Left column carries the headline, the one
@@ -21,15 +21,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
         <div style={{ display: "grid", gap: "var(--space-group)", alignContent: "start", minWidth: 0 }}>
           <div style={{ display: "grid", gap: "var(--space-related)" }}>
             <h1 style={{ textWrap: "balance" }}>{content.h1}</h1>
-            <p className="lead">{content.heroText}</p>
+            <p className="lead"><InlineText text={content.heroText ?? ""} /></p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-related)" }}>
               {primaryCta ? (
-                <a className="btn btn-primary" href={resolveHref(primaryCta.href)}>
+                <a className="btn btn-primary" href={linkHref(primaryCta.href)}>
                   {primaryCta.label}
                 </a>
               ) : null}
               {secondaryCta ? (
-                <a className="btn btn-secondary" href={resolveHref(secondaryCta.href)}>
+                <a className="btn btn-secondary" href={linkHref(secondaryCta.href)}>
                   {secondaryCta.label}
                 </a>
               ) : null}

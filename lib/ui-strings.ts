@@ -43,6 +43,7 @@ const primary = {
   increaseMinutes: "Increase minutes",
   decreaseSeconds: "Decrease seconds",
   increaseSeconds: "Increase seconds",
+  brandName: "Classroom Timer",
   tabTitleSuffix: "Classroom Timer",
   skipToContent: "Skip to the timer",
   openMenu: "Menu",
@@ -53,6 +54,13 @@ const primary = {
   quietMode: "Quiet mode (no sound, visual alert only)",
   hideDigits: "Calm display (hide the digits)",
   alarmPlayedSilent: "Time's up — visual alert shown (quiet mode).",
+  formEmailLabel: "Your email (for the reply)",
+  formMessageLabel: "Your message",
+  formSend: "Send the message",
+  formSending: "Sending…",
+  formStored: "Thank you — the message is stored. We read every one and reply by email.",
+  formFailed: "Sorry — the message did not go through. Please try again in a moment.",
+  formInvalid: "Add your email and a short message first.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

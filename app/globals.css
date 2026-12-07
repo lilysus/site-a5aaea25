@@ -12,7 +12,8 @@
   --text: #F4F8FC;
   --dim: #B9C6DA;
   --accent: #FFB347;
-  --accent-ink: #16233B;
+  --accent-ink: color-mix(in srgb, var(--text) 55%, var(--background));
+  --ink-on-accent: #16233B;
   --ended: #FF8A5C;
   --secondary: #8FD8D2;
   --ctl-edge: #7A8FB4;
@@ -80,13 +81,13 @@ a:hover { color: var(--text); }
   top: 0;
   z-index: 60;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--ink-on-accent);
   padding: 10px 16px;
   border-radius: 0 0 var(--radius-inner) 0;
   font-weight: 600;
   text-decoration: none;
 }
-.skip-link:focus { left: 0; color: var(--accent-ink); }
+.skip-link:focus { left: 0; color: var(--ink-on-accent); }
 
 /* ---------- buttons: one family, one primary ---------- */
 
@@ -107,8 +108,8 @@ a:hover { color: var(--text); }
 }
 .btn:active { transform: translateY(1px); }
 
-.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn-primary:hover { background: #ffc06b; color: var(--accent-ink); }
+.btn-primary { background: var(--accent); color: var(--ink-on-accent); border-color: var(--accent); }
+.btn-primary:hover { background: #ffc06b; color: var(--ink-on-accent); }
 .btn-primary[data-ready="false"],
 .btn-primary[aria-disabled="true"] {
   background: #6b5a38;
@@ -141,7 +142,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 /* ---------- header ---------- */
 
-.site-header { border-bottom: 1px solid var(--line); background: var(--background); }
+.site-header { background: var(--background); }
 .site-header .bar {
   display: flex;
   align-items: center;
@@ -195,8 +196,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 /* ---------- footer ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--section);
+  background: var(--surface);
   padding-block: var(--space-section);
   margin-top: var(--space-section);
 }
@@ -336,7 +336,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   cursor: pointer;
 }
 .presets button:hover { background: #2d426e; }
-.presets button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.presets button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink-on-accent); }
 
 .tool-actions { display: flex; flex-wrap: wrap; gap: var(--space-related); justify-content: center; }
 .tool-actions .btn { min-width: 160px; }
@@ -371,37 +371,26 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .tt-stage .dial { width: min(52%, 240px); }
 .tt-stage .digits { font-size: clamp(2.4rem, 6vw, 3.6rem); }
 .scene { position: absolute; inset: 0; }
-.scene-dot {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.7;
-  animation: drift 9s linear infinite;
-}
-@keyframes drift {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(34px, -22px); }
-}
+.scene-dot { position: absolute; border-radius: 50%; }
 .tt-stage[data-theme="space"] { background: linear-gradient(180deg, #101c3c, #1b1240); color: #dfe6ff; }
 .tt-stage[data-theme="ocean"] { background: linear-gradient(180deg, #0d2a44, #11435f); color: #9fd8e8; }
 .tt-stage[data-theme="seasons"] { background: linear-gradient(180deg, #1d3320, #3a4d22); color: #d9e8b0; }
 .tt-stage[data-theme="holidays"] { background: linear-gradient(180deg, #23103a, #451a2e); color: #ffd2a8; }
 @media (prefers-reduced-motion: reduce) {
-  .scene-dot { animation: none; }
+  .scene-dot { position: absolute; border-radius: 50%; }
 }
 
 /* ---------- content sections ---------- */
 
 .section-grid { display: grid; gap: var(--space-group); }
+.section-grid p a, .section-grid li a, .prose a { text-decoration: underline; text-underline-offset: 2px; }
+article.prose > * { }
 .figure { margin: 0; }
 .figure img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
 .figure figcaption { color: var(--dim); font-size: 0.88rem; margin-top: 8px; }
 
 .ss-cards > * {
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--space-group);
   display: grid;
@@ -480,4 +469,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* prose links: not colour alone */
+article p a,
+article li a,
+.section-grid p a,
+.section-grid li a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

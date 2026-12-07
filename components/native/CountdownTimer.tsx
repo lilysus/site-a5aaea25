@@ -286,6 +286,8 @@ export default function CountdownTimer({
       ref={toolRef}
       className={"tool" + (fakeFs ? " fake-fs" : "")}
       data-timer
+      data-capability={toolId}
+      data-operation="start"
       data-tool={toolId}
       data-state={status}
       data-theme={theme}

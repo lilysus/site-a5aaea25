@@ -137,7 +137,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       : ui.statusReady;
 
   return (
-    <div className="tool" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"}>
+    <div className="tool" data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"}>
       <div className="flash" aria-hidden="true" />
       <div className="field" data-tool-input="theme">
         <label htmlFor="tt-theme">{ui.theme}</label>

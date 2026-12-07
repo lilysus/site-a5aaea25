@@ -11,7 +11,7 @@ import type { SiteConfig } from "../../lib/site-config";
 const ui = uiStringsFor("en");
 
 function hrefOf(link: { href: string }): string {
-  return resolveHref(link.href);
+  return resolveHref(link.href, []);
 }
 
 function isCurrent(href: string, currentPath: string | undefined): boolean {
@@ -39,27 +39,27 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   return (
     <header className="site-header">
       <div className="ss-container bar">
-        <a className="brand" href={resolveHref("/")}>
+        <a className="brand" href={resolveHref("/", [])}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={config.brandLogo} alt="" width={30} height={30} />
-          <span>Classroom Timer</span>
+          <img src={config.brandLogo ?? undefined} alt="" width={30} height={30} />
+          <span>{ui.brandName}</span>
         </a>
-        <nav className="site-nav" aria-label={ui.settings === "Settings" ? "Site" : "Site"}>
+        <nav className="site-nav" aria-label={ui.mainNav}>
           {navLinks.map((link, index) => (
             <NavLink key={`${link.href}-${index}`} link={link} currentPath={currentPath} />
           ))}
         </nav>
         <details className="phone-menu-wrap" style={{ marginLeft: "auto" }}>
-          <summary className="btn btn-secondary menu-toggle" aria-label={ui.settings}>
-            Menu
+          <summary className="btn btn-secondary menu-toggle" aria-label={ui.openMenu}>
+            {ui.openMenu}
           </summary>
-          <nav className="phone-menu" aria-label={ui.settings === "Settings" ? "Site" : "Site"}>
+          <nav className="phone-menu" aria-label={ui.mainNav}>
             {navLinks.map((link, index) => (
               <NavLink key={`m-${link.href}-${index}`} link={link} currentPath={currentPath} />
             ))}
           </nav>
         </details>
-        <a className="btn btn-primary header-cta" href={resolveHref("/fullscreen/")}>
+        <a className="btn btn-primary header-cta" href={resolveHref("/fullscreen/", [])}>
           {ui.fullscreen}
         </a>
       </div>
