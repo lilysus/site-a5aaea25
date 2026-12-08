@@ -296,6 +296,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/10-minute-timer/",
+      "contentKey": "10-minute-timer",
+      "role": "tool_variant",
+      "title": "10 Minute Classroom Timer – Free Online Countdown",
+      "description": "A ready 10-minute countdown for work blocks, reading time and group rotations. Fullscreen projector mode, quick +/- adjustments and a clear end signal.",
+      "index": true,
+      "navLabel": "10 Minute Timer",
+      "lastModified": "2026-12-08",
+      "canonical": "/10-minute-timer/"
     }
   ],
   "nav": [
@@ -319,6 +330,10 @@
         {
           "label": "5-Minute Timer",
           "href": "/5-minute-timer/"
+        },
+        {
+          "label": "10-Minute Timer",
+          "href": "/10-minute-timer/"
         },
         {
           "label": "Exam Timer",
@@ -1787,6 +1802,10 @@
         {
           "label": "5-Minute Timer",
           "href": "/5-minute-timer/"
+        },
+        {
+          "label": "10-Minute Timer",
+          "href": "/10-minute-timer/"
         },
         {
           "label": "Exam Timer",

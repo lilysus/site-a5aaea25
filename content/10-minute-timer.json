@@ -1,0 +1,72 @@
+{
+  "title": "10 Minute Classroom Timer – Free Online Countdown",
+  "description": "A ready 10-minute countdown for work blocks, reading time and group rotations. Fullscreen projector mode, quick +/- adjustments and a clear end signal.",
+  "h1": "10 Minute Classroom Timer",
+  "heroText": "The timer below is already set to 10:00 — press start and a large countdown ring begins draining on the screen the whole class is watching. Ten minutes is the length for independent work blocks, group rotations, reading time and short quizzes: long enough for real work, short enough that the ring's steady emptying keeps the room aware of it.",
+  "ctas": [
+    {
+      "label": "Open it fullscreen",
+      "href": "/fullscreen/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "ten-minute-tasks",
+      "title": "What ten minutes is the right length for",
+      "body": "Ten minutes is the work-block length: the tasks students settle into rather than finish in a burst. The timer opens on this page ready for them:",
+      "items": [
+        {
+          "title": "Independent work blocks",
+          "body": "A writing sprint or maths practice set with a visible finish line, so students pace themselves instead of asking how long is left."
+        },
+        {
+          "title": "Group rotations",
+          "body": "One round at a station, with the emptying ring telling every group when to move without an announcement."
+        },
+        {
+          "title": "Reading time",
+          "body": "Silent or paired reading with a calm countdown that holds attention on the book, not the clock."
+        },
+        {
+          "title": "Short quizzes",
+          "body": "A firm limit the class can see, ending with a signal everyone hears at once."
+        }
+      ]
+    },
+    {
+      "id": "adjust-mid-run",
+      "title": "Change the time without breaking the projection",
+      "body": "If the quiz runs long or the rotation finishes early, the +1 and −1 minute controls sit beside the countdown. Adjust mid-run without leaving fullscreen, so the projection never breaks and the class never sees you fumble through settings. One tap adds or removes a minute and the ring carries on from the new time."
+    },
+    {
+      "id": "readable-from-the-back",
+      "title": "Built to be read from the back row",
+      "body": "The countdown digits are large and the ring around them empties as time runs out, so a student at the back reads how much is left without squinting at the numbers. Fullscreen projector mode fills the whole screen with nothing else on it — no sidebar, no clutter, just the countdown. The fullscreen page shows the same timer with the display options laid out for the projector."
+    },
+    {
+      "id": "when-time-is-up",
+      "title": "The end signal the whole class notices",
+      "body": "At zero the timer plays a clear chime and the display flashes gently — sound and sight together, so heads come up from work no matter where eyes were pointing. The signals fire the moment the countdown ends, and you collect the room's attention immediately instead of losing class time checking whether the clock has run out."
+    },
+    {
+      "id": "free-in-the-browser",
+      "title": "Free, with nothing standing in the way",
+      "body": "This timer runs in the browser, free and with no sign-up, the same as every preset on Classroom Timer — open the home timer and any of its themed and preset lengths work the same way. Nothing to install, nothing to create an account for, ready the moment the page loads."
+    },
+    {
+      "id": "start",
+      "title": "Press start",
+      "body": "The countdown is set to 10:00 on this page. Press Start and the ring is running for your class."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I bookmark the timer with ten minutes already set?",
+      "answer": "Yes. Set it to ten minutes and bookmark the page: the address keeps your minutes, label and settings, so tomorrow the timer opens ready to start."
+    },
+    {
+      "question": "What if my room needs the countdown silent?",
+      "answer": "Lower or mute the chime with the volume control beside the countdown. Every visual signal — the emptying ring, the flash at zero — still runs, so the class still sees the end clearly."
+    }
+  ]
+}

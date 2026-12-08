@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import CountdownTimer from "./CountdownTimer";
-import { FaqBlock, InlineText, PageHeader, PageShell, SectionBlock, containerStyle } from "./PageKit";
+import { FaqBlock, InlineText, PageHeader, PageShell, SectionBlock, containerStyle, linkHref } from "./PageKit";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -22,7 +22,13 @@ export function ToolPage({
   content,
   config,
   timer,
-}: NativeRouteProps & { timer: TimerProps }): ReactNode {
+  relatedLinks,
+}: NativeRouteProps & {
+  timer: TimerProps;
+  // Quiet related-page links rendered just under the tool (a tool_variant
+  // page links to the sibling preset the frozen copy names).
+  relatedLinks?: { label: string; href: string }[];
+}): ReactNode {
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
@@ -30,6 +36,15 @@ export function ToolPage({
         <section id="tool" aria-label={ui.start}>
           <CountdownTimer ui={ui} toolId="countdown-timer" {...timer} />
         </section>
+        {relatedLinks?.length ? (
+          <p style={{ margin: "var(--space-related) 0 0" }}>
+            {relatedLinks.map((link) => (
+              <a key={link.href} className="quiet-link" href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </p>
+        ) : null}
       </div>
       <div className="section-grid" style={{ gap: "var(--space-section)", paddingBlock: "var(--space-section) 0" }}>
         {content.sections.map((section) => (
@@ -54,6 +69,16 @@ export function FullscreenPage(props: NativeRouteProps): ReactNode {
 
 export function FiveMinutePage(props: NativeRouteProps): ReactNode {
   return <ToolPage {...props} timer={{ variant: "standard", initialMinutes: 5 }} />;
+}
+
+export function TenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
+  // The frozen copy's own CTA ("Open it fullscreen") renders as the quiet
+  // link under the timer, back to the sibling page it names.
+  const relatedLinks = (content.ctas ?? [])
+    .filter((cta): cta is { label: string; href: string } =>
+      Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
+    .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+  return <ToolPage route={route} content={content} config={config} timer={{ variant: "standard", initialMinutes: 10 }} relatedLinks={relatedLinks} />;
 }
 
 export function ExamTimerPage(props: NativeRouteProps): ReactNode {
