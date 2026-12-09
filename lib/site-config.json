@@ -307,6 +307,17 @@
       "navLabel": "10 Minute Timer",
       "lastModified": "2026-12-08",
       "canonical": "/10-minute-timer/"
+    },
+    {
+      "path": "/15-minute-timer/",
+      "contentKey": "15-minute-timer",
+      "role": "tool_variant",
+      "title": "15 Minute Classroom Timer – Free Online Countdown",
+      "description": "Set a 15-minute countdown in one click with a big display for the whole class. Free fullscreen projector timer, no sign-in, works in the browser.",
+      "index": true,
+      "navLabel": "15 minute timer",
+      "lastModified": "2026-12-09",
+      "canonical": "/15-minute-timer/"
     }
   ],
   "nav": [
@@ -334,6 +345,10 @@
         {
           "label": "10-Minute Timer",
           "href": "/10-minute-timer/"
+        },
+        {
+          "label": "15-Minute Timer",
+          "href": "/15-minute-timer/"
         },
         {
           "label": "Exam Timer",
@@ -1806,6 +1821,10 @@
         {
           "label": "10-Minute Timer",
           "href": "/10-minute-timer/"
+        },
+        {
+          "label": "15-Minute Timer",
+          "href": "/15-minute-timer/"
         },
         {
           "label": "Exam Timer",

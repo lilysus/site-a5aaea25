@@ -64,11 +64,23 @@ export function ToolPage({
 }
 
 export function FullscreenPage(props: NativeRouteProps): ReactNode {
-  return <ToolPage {...props} timer={{ variant: "fullscreen", initialMinutes: 10 }} />;
+  return (
+    <ToolPage
+      {...props}
+      timer={{ variant: "fullscreen", initialMinutes: 10 }}
+      relatedLinks={[{ label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") }]}
+    />
+  );
 }
 
 export function FiveMinutePage(props: NativeRouteProps): ReactNode {
-  return <ToolPage {...props} timer={{ variant: "standard", initialMinutes: 5 }} />;
+  return (
+    <ToolPage
+      {...props}
+      timer={{ variant: "standard", initialMinutes: 5 }}
+      relatedLinks={[{ label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") }]}
+    />
+  );
 }
 
 export function TenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
@@ -79,6 +91,17 @@ export function TenMinutePage({ route, content, config }: NativeRouteProps): Rea
       Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
     .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
   return <ToolPage route={route} content={content} config={config} timer={{ variant: "standard", initialMinutes: 10 }} relatedLinks={relatedLinks} />;
+}
+
+export function FifteenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
+  // The frozen copy's own CTAs ("Open the fullscreen countdown", "Need
+  // shorter? Try the 5 minute timer") render as the quiet links under the
+  // timer, to the sibling pages they name.
+  const relatedLinks = (content.ctas ?? [])
+    .filter((cta): cta is { label: string; href: string } =>
+      Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
+    .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+  return <ToolPage route={route} content={content} config={config} timer={{ variant: "standard", initialMinutes: 15 }} relatedLinks={relatedLinks} />;
 }
 
 export function ExamTimerPage(props: NativeRouteProps): ReactNode {
