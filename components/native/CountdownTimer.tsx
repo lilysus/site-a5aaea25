@@ -508,21 +508,27 @@ export default function CountdownTimer({
           <span className="start-label">{ui.start}</span>
           <span className="pause-label">{primaryLabel}</span>
         </button>
-        <button
-          type="button"
-          className="btn btn-secondary stop-label"
-          onPointerDown={onHoldStart}
-          onPointerUp={onHoldEnd}
-          onPointerLeave={onHoldEnd}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") onHoldStart();
-          }}
-          onKeyUp={(e) => {
-            if (e.key === "Enter" || e.key === " ") onHoldEnd();
-          }}
-        >
-          {ui.stop}
-        </button>
+        {/* P19 one-path first screen: nothing is running yet, so the only
+            actions beside Start are the quiet preset links and Fullscreen.
+            Stop appears the moment the timer runs, pauses or has ended —
+            still reachable from where the timer was started. */}
+        {status !== "ready" ? (
+          <button
+            type="button"
+            className="btn btn-secondary stop-label"
+            onPointerDown={onHoldStart}
+            onPointerUp={onHoldEnd}
+            onPointerLeave={onHoldEnd}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") onHoldStart();
+            }}
+            onKeyUp={(e) => {
+              if (e.key === "Enter" || e.key === " ") onHoldEnd();
+            }}
+          >
+            {ui.stop}
+          </button>
+        ) : null}
         <button type="button" className="btn btn-secondary" onClick={toggleFullscreen} aria-pressed={fakeFs || fsReal}>
           {fakeFs || fsReal ? ui.exitFullscreen : ui.fullscreen}
         </button>

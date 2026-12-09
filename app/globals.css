@@ -326,6 +326,20 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   font: inherit;
   cursor: pointer;
 }
+/* The optional label input is a text field: it needs the same visible box as
+   the number fields (a transparent preflight input would sit borderless on
+   the surface — an invisible frame at 1:1 contrast). */
+.field input[type="text"] {
+  appearance: none;
+  background: var(--raised);
+  border: 1px solid var(--ctl-edge);
+  border-radius: var(--radius-inner);
+  color: var(--text);
+  font: inherit;
+  padding: 10px 12px;
+  width: 100%;
+  max-width: 260px;
+}
 .field input[type="number"] {
   appearance: textfield;
   -moz-appearance: textfield;
@@ -367,19 +381,30 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
 .presets > span { color: var(--dim); font-size: 0.9rem; font-weight: 600; }
+/* Preset lengths read as a row of quiet links (P19 one-path: Start is the
+   only accent-filled control on the first screen); the active preset gets a
+   tonal highlight, never a second solid button. */
 .presets button {
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 6px;
+  border: none;
   border-radius: var(--radius-inner);
-  border: 1px solid var(--ctl-edge);
-  background: var(--raised);
-  color: var(--text);
+  background: none;
+  color: var(--dim);
   font: inherit;
   font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
   cursor: pointer;
 }
-.presets button:hover { background: #2d426e; }
-.presets button[data-active="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink-on-accent); }
+.presets button:hover { color: var(--text); text-decoration-color: var(--secondary); }
+.presets button[data-active="true"] {
+  background: rgba(255, 179, 71, 0.16);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
 
 .example-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin: 0; }
 .example-link {

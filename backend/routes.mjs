@@ -56,6 +56,41 @@ async function ensureEventsSchema(db) {
   eventsSchemaReady = true;
 }
 
+// The contact form must land its message in the platform-canonical table
+// shape (id "msg_" + hex, path, payload JSON {name, email, message}) — the
+// shape QA reads and the owner's inbox query expects. migrations/ is the
+// canonical schema, but this Worker can also find itself bound to a D1
+// database no migration has run on, so the tables are created on first use
+// the same way the events tables are.
+let contactSchemaReady = false;
+async function ensureContactSchema(db) {
+  if (contactSchemaReady) return;
+  await db.batch([
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)"
+    ),
+    db.prepare(
+      "CREATE TABLE IF NOT EXISTS contact_rate (ip TEXT NOT NULL, hour_bucket TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ip, hour_bucket))"
+    ),
+  ]);
+  contactSchemaReady = true;
+}
+
+const contactMessageId = () =>
+  "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (v) => v.toString(16).padStart(2, "0")).join("");
+
+function contactPath(request) {
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try {
+      return (new URL(referer).pathname || "/").slice(0, 256);
+    } catch {
+      /* malformed referer: fall through to "/" */
+    }
+  }
+  return "/";
+}
+
 async function events(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
@@ -122,11 +157,12 @@ async function contact(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   const bucket = new Date().toISOString().slice(0, 13); // one bucket per hour (UTC)
   try {
+    await ensureContactSchema(env.DB);
     const row = await env.DB.prepare("INSERT INTO contact_rate (ip, hour_bucket, count) VALUES (?, ?, 1) ON CONFLICT (ip, hour_bucket) DO UPDATE SET count = count + 1 RETURNING count").bind(ip, bucket).first();
     if ((row?.count ?? 0) > 5) return json({ error: "rate_limited" }, 429);
-    const messageId = id("cm");
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(messageId, name, email, message, new Date().toISOString())
+    const messageId = contactMessageId();
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(messageId, contactPath(request), JSON.stringify({ name, email, message }), new Date().toISOString())
       .run();
     return json({ ok: true, id: messageId });
   } catch (error) {
