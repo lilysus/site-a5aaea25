@@ -1,0 +1,76 @@
+{
+  "title": "15 Minute Classroom Timer – Free Online Countdown",
+  "description": "Set a 15-minute countdown in one click with a big display for the whole class. Free fullscreen projector timer, no sign-in, works in the browser.",
+  "h1": "15 Minute Classroom Timer",
+  "heroText": "Fifteen minutes is already set on the timer above — press start and a big countdown fills the screen, readable from the back of the class, with an audible alert when it reaches zero. It runs entirely in your browser: nothing to install, no sign-up, and it works just as well on the classroom projector as it does on a phone.",
+  "ctas": [
+    {
+      "label": "Open the fullscreen countdown",
+      "href": "/fullscreen/",
+      "primary": true
+    },
+    {
+      "label": "Need shorter? Try the 5 minute timer",
+      "href": "/5-minute-timer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-click-countdown",
+      "title": "One click to fifteen minutes on the big screen",
+      "body": "The timer at the top of this page opens with 15:00 on the display, so a longer work block starts with a single press. The digits are large and the ring around them empties as time runs out, which means a student in the last row can tell how much of the block is left without reading the numbers. When it hits zero, a chime sounds and the display holds at 00:00 until you reset it."
+    },
+    {
+      "id": "fullscreen-projector",
+      "title": "Fullscreen projector mode every student can see",
+      "body": "Fifteen minutes is long enough that students lose track of it, so the whole class needs to see the countdown, not just the front row. Fullscreen projector mode fills the screen so the timer competes with nothing else — open it from this page and the remaining time is the only thing on the display. If you want the fullscreen view with any duration, the [fullscreen timer](/fullscreen/) page is the same tool opened wide."
+    },
+    {
+      "id": "lesson-segments",
+      "title": "Fifteen minutes alongside the 5 and 10 minute timers",
+      "body": "A fifteen-minute block rarely stands alone in a lesson. The same timer covers the shorter segments around it:",
+      "items": [
+        {
+          "title": "Warm-up, then work",
+          "body": "Run the [5 minute timer](/5-minute-timer/) for a starter or a turn-and-talk, then switch to this page for the main independent block."
+        },
+        {
+          "title": "A mid-lesson reset",
+          "body": "The [10 minute timer](/10-minute-timer/) fits a guided practice segment between longer stretches of work."
+        },
+        {
+          "title": "Station rotations",
+          "body": "Set each station to fifteen minutes and the countdown keeps every group moving at the same pace without you calling time."
+        },
+        {
+          "title": "Transition time",
+          "body": "A visible countdown between activities ends the drifting — the class can see exactly how long is left to pack up and settle."
+        }
+      ]
+    },
+    {
+      "id": "free-no-signup",
+      "title": "Free, no sign-up, straight from the browser",
+      "body": "There is no account to make and nothing to download. The page loads in any browser, on the laptop plugged into the projector or on a phone propped on the desk, and the countdown runs the same way on both. Book marking this page means fifteen minutes is ready every time you open it."
+    },
+    {
+      "id": "start",
+      "title": "Start your fifteen minutes",
+      "body": "The countdown is set to fifteen minutes on this page — scroll up, press Start, and open fullscreen for the projector."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I set a different length than fifteen minutes?",
+      "answer": "Yes. The minutes and seconds can be stepped by hand, and the preset row covers the other common classroom lengths. For the shorter ones pre-set, the 5 and 10 minute timer pages open ready to start."
+    },
+    {
+      "question": "Will the alert disturb a shared wall or a quiet room?",
+      "answer": "Switch Quiet mode on. The visual signals — the emptying ring, the digits turning at zero and the time mirrored in the browser tab — still run; only the sound is muted."
+    },
+    {
+      "question": "Can I add a label saying what the fifteen minutes are for?",
+      "answer": "Type it in the field under the digits and it shows above the countdown — \"Silent reading\", \"Group work\" — so the class knows what the block is for."
+    }
+  ]
+}
