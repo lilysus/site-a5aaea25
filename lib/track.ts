@@ -13,6 +13,7 @@ type EventProps = Record<string, string | number | boolean | null | undefined>;
 type AnalyticsWindow = {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
+  clarity?: (...args: unknown[]) => void;
 };
 
 export function trackEvent(name: string, props: EventProps = {}): void {
@@ -26,6 +27,8 @@ export function trackEvent(name: string, props: EventProps = {}): void {
     win.dataLayer = win.dataLayer ?? [];
     win.dataLayer.push({ event: name, ...clean });
     win.gtag?.("event", name, clean);
+    win.clarity?.("event", name);
+    win.clarity?.("set", "funnel_step", name);
   } catch {
     /* the analytics push must never break the tool */
   }
