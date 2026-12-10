@@ -131,8 +131,8 @@
     {
       "path": "/sensory-timer/",
       "contentKey": "sensory-timer",
-      "title": "Sensory Timer – Calm Visual Countdown for Kids | Classroom Timer",
-      "description": "A free sensory timer with calm animated scenes for young and special-education classes. Set it, project it, and let the visual countdown do the quiet work.",
+      "title": "Classroom Timers for Kids – Calm Visual Timer | Classroom Timer",
+      "description": "Free classroom timers for kids: calm visual countdowns with themes, quiet mode and kid-safe controls, built for young and special-education classes. Set it, project it.",
       "index": true,
       "canonical": "/sensory-timer/",
       "navLabel": "Sensory Timer",
@@ -154,7 +154,7 @@
       "copyContractRef": "copy:c940cf101a782e8d6dc7d0fbd222da6ac336632471e30183833231ba89e2e417",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/pricing/",
