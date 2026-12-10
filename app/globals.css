@@ -562,6 +562,15 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 article.prose > * { }
 .figure { margin: 0; }
 .figure img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+/* Home keeps its length: the how-to photo crops to a short wide banner and
+   the themed stage uses the cinema ratio instead of full 16/9. */
+#how-to .figure img { max-height: 240px; object-fit: cover; object-position: center; }
+#themed .tt-stage { aspect-ratio: 21 / 9; }
+#themed .tt-stage .dial { width: min(44%, 210px); }
+/* Feature list runs three across so five items fill two rows, not three. */
+#features .ss-cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)) !important; }
+/* How-to steps sit three across on desktop so the row stays one card tall. */
+#how-to .ss-cards { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)) !important; }
 .figure figcaption { color: var(--dim); font-size: 0.88rem; margin-top: 8px; }
 
 .ss-cards > * {
