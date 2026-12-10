@@ -61,7 +61,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
       }
     : undefined;
   return (
-    <section id={section.id} className="section-grid" style={{ maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
+    <section id={section.id} className="section-grid" style={{ width: "100%", maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
       <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
       {section.body ? <p className="lead"><InlineText text={section.body} /></p> : null}
 
@@ -137,7 +137,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
 export function FaqBlock({ faq }: { faq: PageContent["faq"] }): ReactNode {
   if (!faq || faq.length === 0) return null;
   return (
-    <section id="faq" className="section-grid" style={{ maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
+    <section id="faq" className="section-grid" style={{ width: "100%", maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
       <h2>Questions teachers ask</h2>
       <div className="faq-list">
         {faq.map((item) => (

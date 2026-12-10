@@ -17,7 +17,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
   const secondaryCta = content.ctas[1];
   return (
     <PageShell config={config} currentPath={route.path}>
-      <div className="ss-container home-hero" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)" })}>
+      <div className="ss-container home-hero" style={containerStyle({ paddingBlock: "var(--space-group) min(40px, var(--space-section))" })}>
         <div style={{ display: "grid", gap: "var(--space-group)", alignContent: "start", minWidth: 0 }}>
           <div style={{ display: "grid", gap: "var(--space-related)" }}>
             <h1 style={{ textWrap: "balance" }}>{content.h1}</h1>
@@ -40,17 +40,17 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
           <CountdownTimer ui={ui} toolId="countdown-timer" variant="standard" initialMinutes={5} />
         </section>
       </div>
-      <section id="themed" className="ss-container section-grid" aria-label={ui.themeStripTitle} style={containerStyle({ gap: "var(--space-related)", paddingBlock: "0 var(--space-section)" })}>
+      <section id="themed" className="ss-container section-grid" aria-label={ui.themeStripTitle} style={containerStyle({ gap: "var(--space-related)", paddingBlock: "0 min(40px, var(--space-section))" })}>
         <h2 style={{ fontSize: "var(--type-heading)" }}>{ui.themeStripTitle}</h2>
         <p style={{ color: "var(--dim)" }}>{ui.themeStripBody}</p>
         <ThemeTimer ui={ui} />
       </section>
-      <div className="section-grid" style={{ gap: "var(--space-section)", paddingBlock: "var(--space-section) 0" }}>
+      <div className="section-grid" style={{ gap: "min(40px, var(--space-section))", paddingBlock: "min(40px, var(--space-section)) 0" }}>
         {content.sections.map((section) => (
           <SectionBlock key={section.id} section={section} />
         ))}
         <FaqBlock faq={content.faq} />
-        <div style={containerStyle({ paddingBottom: "var(--space-section)" })}>
+        <div style={containerStyle({ paddingBottom: "min(40px, var(--space-section))" })}>
           <p>
             <a className="btn btn-primary" href="#tool">
               {ui.start}
