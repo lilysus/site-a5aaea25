@@ -469,8 +469,10 @@ export default function CountdownTimer({
         )}
       </div>
 
+      {/* One row of quiet links (P19 one-path + re-check finding at 1440px):
+          the preset lengths and the example load share a single row; the
+          credit line sits under it as plain text. */}
       <div className="presets" role="group" aria-label={ui.presets}>
-        <span>{ui.presets}:</span>
         {PRESETS.map((min) => (
           <button
             key={min}
@@ -481,9 +483,6 @@ export default function CountdownTimer({
             {formatMessage(ui.presetMinutes, { n: min })}
           </button>
         ))}
-      </div>
-
-      <p className="example-row">
         <button
           type="button"
           className="example-link"
@@ -492,6 +491,9 @@ export default function CountdownTimer({
         >
           {ui.loadExample}
         </button>
+      </div>
+
+      <p className="example-row">
         <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
       </p>
 
