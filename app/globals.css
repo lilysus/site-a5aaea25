@@ -395,7 +395,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--ctl-edge);
   cursor: pointer;
 }
 .presets button:hover { color: var(--text); text-decoration-color: var(--secondary); }
