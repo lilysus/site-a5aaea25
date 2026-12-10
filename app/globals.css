@@ -380,10 +380,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 }
 
 .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
-.presets > span { color: var(--dim); font-size: 0.9rem; font-weight: 600; }
-/* Preset lengths read as a row of quiet links (P19 one-path: Start is the
-   only accent-filled control on the first screen); the active preset gets a
-   tonal highlight, never a second solid button. */
+/* Preset lengths read as one row of quiet underlined links (P19 one-path:
+   Start is the only accent-filled control on the first screen); no fill or
+   border, so the active "5 min" still reads as a link, not plain text
+   (post-launch findings at 390px and 1440px). */
 .presets button {
   min-height: 44px;
   padding: 8px 6px;
@@ -400,9 +400,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 }
 .presets button:hover { color: var(--text); text-decoration-color: var(--secondary); }
 .presets button[data-active="true"] {
-  background: rgba(255, 179, 71, 0.16);
   color: var(--accent);
-  text-decoration: none;
   font-weight: 600;
 }
 
@@ -471,10 +469,24 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
     grid-template-columns: 1fr 1fr;
     gap: 8px var(--space-group);
   }
-  .tool[data-timer-panel]:not(.fake-fs) > :not(.dial):not(.flash):not(.tool-notes) { grid-column: 2; }
+  .tool[data-timer-panel]:not(.fake-fs) > :not(.dial):not(.flash):not(.tool-notes):not(.presets):not(.example-row) { grid-column: 2; }
   .tool[data-timer-panel]:not(.fake-fs) .set,
-  .tool[data-timer-panel]:not(.fake-fs) .presets,
   .tool[data-timer-panel]:not(.fake-fs) .tool-actions { justify-content: flex-start; }
+  /* the quiet links (presets + example) span the whole panel as one row below
+     the main path (dial and set, then Start), so the eight presets never wrap
+     in the narrow controls column (re-check finding at 1440px); compact so
+     the row fits one line */
+  .tool[data-timer-panel]:not(.fake-fs) > .tool-actions { order: 3; }
+  .tool[data-timer-panel]:not(.fake-fs) > .presets { grid-column: 1 / -1; order: 4; justify-content: center; gap: 4px; }
+  .tool[data-timer-panel]:not(.fake-fs) > .presets button {
+    min-height: 28px;
+    padding: 2px 2px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .tool[data-timer-panel]:not(.fake-fs) > .presets .example-link { min-height: 28px; padding: 2px 0; font-size: 0.78rem; }
+  .tool[data-timer-panel]:not(.fake-fs) > .example-row { grid-column: 1 / -1; order: 5; justify-content: center; }
+  .tool[data-timer-panel]:not(.fake-fs) > .tool-notes { order: 6; }
   .tool[data-timer-panel]:not(.fake-fs) .tool-hint { text-align: left; }
 }
 
