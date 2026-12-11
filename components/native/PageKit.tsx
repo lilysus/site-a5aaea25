@@ -1,4 +1,5 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
+import { SiteEvents } from "../SiteEvents";
 import { resolveHref } from "../../lib/content";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -165,6 +166,9 @@ export function PageShell({
 }): ReactNode {
   return (
     <>
+      {/* The measurement kit: page_view (+ entrance) per page, task_start/task_complete
+          from .ss-tool[data-state] frames, export, and the selling funnel's marks. */}
+      <SiteEvents />
       <SkipLink />
       <SiteHeader config={config} currentPath={currentPath} />
       <main id="main"><article>{children}</article></main>

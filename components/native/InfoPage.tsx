@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { FaqBlock, InlineText, PageHeader, PageShell, SectionBlock, containerStyle, ui } from "./PageKit";
 import ContactForm from "./ContactForm";
+import PriceView from "./PriceView";
 import type { NativeRouteProps } from "./registry";
 
 // The site's non-tool pages: legal documents, the pricing overview and the
@@ -65,6 +66,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps): React
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
+      <PriceView />
       <div className="section-grid" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)" })}>
         {plans ? (
           <section id={plans.id} className="section-grid" aria-label={plans.title}>
