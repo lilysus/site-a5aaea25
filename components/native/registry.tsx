@@ -16,6 +16,7 @@ import { PrivacyPage } from "./InfoPage";
 import { RefundPolicyPage } from "./InfoPage";
 import { SensoryTimerPage } from "./ToolPage";
 import { TermsPage } from "./InfoPage";
+import { ThemedTimerPage } from "./ToolPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund-policy/": RefundPolicyPage,
   "/sensory-timer/": SensoryTimerPage,
   "/terms/": TermsPage,
+  "/themed-classroom-timer/": ThemedTimerPage,
 };
 

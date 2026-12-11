@@ -12,6 +12,7 @@ type TimerProps = {
   initialMinutes?: number;
   initialSeconds?: number;
   showTheme?: boolean;
+  toolId?: string;
 };
 
 // One tool-page arc: header, headline + one sentence, the timer, the
@@ -34,7 +35,7 @@ export function ToolPage({
       <PageHeader content={content} />
       <div style={containerStyle({ paddingBlock: "var(--space-group)" })}>
         <section id="tool" aria-label={ui.start}>
-          <CountdownTimer ui={ui} toolId="countdown-timer" {...timer} />
+          <CountdownTimer ui={ui} {...timer} toolId={timer.toolId ?? "countdown-timer"} />
         </section>
         {relatedLinks?.length ? (
           <p style={{ margin: "var(--space-related) 0 0" }}>
@@ -78,7 +79,10 @@ export function FiveMinutePage(props: NativeRouteProps): ReactNode {
     <ToolPage
       {...props}
       timer={{ variant: "standard", initialMinutes: 5 }}
-      relatedLinks={[{ label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") }]}
+      relatedLinks={[
+        { label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") },
+        { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
+      ]}
     />
   );
 }
@@ -90,7 +94,18 @@ export function TenMinutePage({ route, content, config }: NativeRouteProps): Rea
     .filter((cta): cta is { label: string; href: string } =>
       Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
     .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
-  return <ToolPage route={route} content={content} config={config} timer={{ variant: "standard", initialMinutes: 10 }} relatedLinks={relatedLinks} />;
+  return (
+    <ToolPage
+      route={route}
+      content={content}
+      config={config}
+      timer={{ variant: "standard", initialMinutes: 10 }}
+      relatedLinks={[
+        ...relatedLinks,
+        { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
+      ]}
+    />
+  );
 }
 
 export function FifteenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
@@ -101,11 +116,47 @@ export function FifteenMinutePage({ route, content, config }: NativeRouteProps):
     .filter((cta): cta is { label: string; href: string } =>
       Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
     .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
-  return <ToolPage route={route} content={content} config={config} timer={{ variant: "standard", initialMinutes: 15 }} relatedLinks={relatedLinks} />;
+  return (
+    <ToolPage
+      route={route}
+      content={content}
+      config={config}
+      timer={{ variant: "standard", initialMinutes: 15 }}
+      relatedLinks={[
+        ...relatedLinks,
+        { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
+      ]}
+    />
+  );
 }
 
 export function ExamTimerPage(props: NativeRouteProps): ReactNode {
-  return <ToolPage {...props} timer={{ variant: "exam", initialMinutes: 15, showTheme: false }} />;
+  return (
+    <ToolPage
+      {...props}
+      timer={{ variant: "exam", initialMinutes: 15, showTheme: false }}
+      relatedLinks={[{ label: "Teaching younger classes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") }]}
+    />
+  );
+}
+
+export function ThemedTimerPage({ route, content, config }: NativeRouteProps): ReactNode {
+  // The themed page's frozen CTAs render as the quiet links under the timer;
+  // the self-anchoring one ("Run the themed timer") is dropped so the page
+  // does not link to itself, the sibling preset it names stays.
+  const relatedLinks = (content.ctas ?? [])
+    .filter((cta): cta is { label: string; href: string } =>
+      Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/") && String((cta as { href?: unknown }).href) !== route.path)
+    .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+  return (
+    <ToolPage
+      route={route}
+      content={content}
+      config={config}
+      timer={{ variant: "standard", initialMinutes: 10, toolId: "countdown-themed" }}
+      relatedLinks={relatedLinks}
+    />
+  );
 }
 
 export function SensoryTimerPage(props: NativeRouteProps): ReactNode {
