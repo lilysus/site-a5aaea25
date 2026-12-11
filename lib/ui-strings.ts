@@ -39,6 +39,8 @@ const primary = {
   labelOptional: "Label (optional)",
   labelPlaceholder: "e.g. Tidy-up time",
   endNote: "Time's up — the alarm played and the screen flashed.",
+  copyLink: "Copy link to this timer",
+  linkCopied: "Link copied",
   idleHint: "Set the length, press Start — it fills the screen for the projector with one click.",
   runHint: "Controls fade for the class; press and hold Stop to end early.",
   holdHint: "Keep holding to end early…",
