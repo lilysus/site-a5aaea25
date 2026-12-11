@@ -78,14 +78,24 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
       ) : null}
 
       {section.items ? (
-        <div className="ss-cards" style={{ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))" }}>
-          {section.items.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <Body body={item.body} />
-            </div>
-          ))}
-        </div>
+        section.items.every((item) => typeof item === "string") ? (
+          <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--space-related)", maxWidth: "72ch" }}>
+            {(section.items as string[]).map((item, index) => (
+              <li key={index}><InlineText text={item} /></li>
+            ))}
+          </ul>
+        ) : (
+          <div className="ss-cards" style={{ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))" }}>
+            {section.items.map((item, index) =>
+              typeof item === "string" ? null : (
+                <div key={item.title || index}>
+                  <h3>{item.title}</h3>
+                  <Body body={item.body} />
+                </div>
+              ),
+            )}
+          </div>
+        )
       ) : null}
 
       {section.image ? (
