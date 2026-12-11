@@ -51,7 +51,46 @@
     {
       "id": "free-no-signup",
       "title": "Free, no sign-up, straight from the browser",
-      "body": "There is no account to make and nothing to download. The page loads in any browser, on the laptop plugged into the projector or on a phone propped on the desk, and the countdown runs the same way on both. Book marking this page means fifteen minutes is ready every time you open it."
+      "body": "There is no account to make and nothing to download. The page loads in any browser, on the laptop plugged into the projector or on a phone propped on the desk, and the countdown runs the same way on both. Book marking this page means fifteen minutes is ready every time you open it. It is the same [classroom timer](/) that powers the home page, so presets and themes work identically."
+    },
+    {
+      "id": "writing-and-reading",
+      "title": "What 15 minutes does in the classroom: writing sprints and silent reading",
+      "body": "Fifteen minutes is the block for work that needs settling-in time. This 15 minute classroom timer opens already set to 15:00, so the block starts the moment you press Start, and the ring empties visibly from every seat in the room.",
+      "items": [
+        {
+          "title": "Writing sprints",
+          "body": "Fifteen minutes is enough for a draft paragraph with time to read it back — long enough for real writing, short enough that the deadline stays urgent."
+        },
+        {
+          "title": "Silent reading",
+          "body": "Long enough to get into a chapter, short enough to hold attention to the last page. The ring's steady emptying keeps the segment calm: no ticking, no calling out the minutes."
+        },
+        {
+          "title": "Station rotations",
+          "body": "Set each station to fifteen minutes and every group moves at the same pace without an announcement."
+        }
+      ]
+    },
+    {
+      "id": "test-buffer",
+      "title": "Timing the 15-minute buffer before a test",
+      "body": "A 15 minute timer for classroom test days covers the buffer before the papers open: a final review, settling in, reading the instructions aloud. Set 15:00, label it \"Final review\", and the countdown ends exactly when you hand the papers out. For the exam itself, the exam timer page is the same countdown started silent, with the volume at zero from the moment it opens."
+    },
+    {
+      "id": "presets-quiet-fullscreen",
+      "title": "Presets, quiet mode and fullscreen settings",
+      "body": "Fifteen sits on the preset row, one tap from ready; the minutes and seconds steppers adjust it from there. Quiet mode mutes the end chime for rooms that share a wall, while every visual signal — the emptying ring, the digits turning coral at zero, the time mirrored in the browser tab — still runs. Fullscreen hides everything but the countdown for the projector.",
+      "items": [
+        "Tap 15 on the preset row, or set minutes and seconds exactly.",
+        "Turn Quiet mode on in settings for a silent room.",
+        "Press Fullscreen so the countdown is the only thing the class sees."
+      ]
+    },
+    {
+      "id": "task-types",
+      "title": "Which tasks suit fifteen minutes?",
+      "body": "A 15 minute timer school rooms keep ready fits the mid-length tasks: small-group work, a full writing sprint, silent reading, a revision block before a quiz, one complete round of stations. Shorter transitions — a tidy-up, a turn-and-talk — belong to 3–5 minutes, and long independent work runs 20–30. Fifteen minutes is the middle of the school day: long enough for real work, short enough that a visible countdown still matters."
     },
     {
       "id": "start",

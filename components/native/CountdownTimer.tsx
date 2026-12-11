@@ -111,6 +111,11 @@ export default function CountdownTimer({
   // explains what is beyond it, without blocking the timer.
   const onThemeChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
     if (e.target.value === LOCKED_THEME) {
+      // The conversion funnel reads the gate hit and the prompt view as two
+      // steps (strat-2026-12-11-c317d5d0), so picking the locked option fires
+      // limit_hit here and paywall_shown fires from the effect below once the
+      // upgrade note is actually on screen.
+      trackEvent("limit_hit", { limit: "themes", surface: "theme-select", tier: "free" });
       setShowUpgrade(true);
       return;
     }
