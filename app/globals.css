@@ -76,6 +76,7 @@ h3 { font-size: var(--type-heading); margin: 0; }
 }
 p { margin: 0; }
 p.lead { font-size: var(--type-lead); color: var(--dim); max-width: 62ch; }
+.updated-note { color: var(--dim); font-size: 0.9rem; margin: 0; }
 
 a { color: var(--secondary); }
 a:hover { color: var(--text); }
@@ -220,6 +221,9 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 @media (max-width: 899px) {
   .site-nav { display: none; }
   .menu-toggle { display: inline-flex; }
+  /* one short header row on phones: never wrap the bar onto a second line */
+  .site-header .bar { flex-wrap: nowrap; min-height: 56px; gap: 10px; padding-block: 6px; }
+  .header-cta { padding-block: 8px; }
   .phone-menu { width: 100%; border-top: 1px solid var(--line); padding-block: 8px; }
   .phone-menu a {
     display: block;
@@ -526,19 +530,27 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 @media (min-width: 1000px) {
   .home-hero { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 }
+/* phone: tighten the hero so the tool's controls reach the first screen */
+@media (max-width: 599px) {
+  .home-hero { gap: var(--space-related); }
+  .home-hero .lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
 
 /* phone: dial first, Start right under it, then set/presets/example */
 @media (max-width: 999px) {
   .tool[data-timer-panel]:not(.fake-fs) { gap: 16px; }
   .tool[data-timer-panel]:not(.fake-fs) .dial { width: min(100%, 240px); }
   .tool[data-timer-panel]:not(.fake-fs) .digits { font-size: clamp(2.6rem, 11vw, 3.6rem); }
-  .tool[data-timer-panel]:not(.fake-fs) > .dial { order: 0; }
   .tool[data-timer-panel]:not(.fake-fs) > .run-row,
   .tool[data-timer-panel]:not(.fake-fs) > .tool-actions { order: 1; }
   .tool[data-timer-panel]:not(.fake-fs) > .set { order: 2; }
   .tool[data-timer-panel]:not(.fake-fs) > .presets { order: 3; }
   .tool[data-timer-panel]:not(.fake-fs) > .example-row { order: 4; }
   .tool[data-timer-panel]:not(.fake-fs) > .tool-notes { order: 5; }
+}
+/* phone: a smaller dial keeps the tool's controls inside the first screen */
+@media (max-width: 599px) {
+  .tool[data-timer-panel]:not(.fake-fs) .dial { width: min(100%, 204px); }
 }
 
 /* ---------- themed stage ---------- */
@@ -620,6 +632,11 @@ article.prose > * { }
 .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .data-table th { color: var(--dim); font-size: 0.92rem; }
+/* phones: keep the label column wide enough for its words ("2 minutes"
+   must not break over two lines); the wrapper scrolls the rest */
+@media (max-width: 599px) {
+  .data-table th:first-child, .data-table td:first-child { min-width: 8em; }
+}
 
 /* ---------- pricing ---------- */
 

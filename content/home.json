@@ -128,7 +128,7 @@
         "@type": "SoftwareApplication",
         "name": "Classroom Timer",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Web", "dateModified": "2026-12-11",
         "url": "https://classroomtimertool.com/",
         "offers": [
           {

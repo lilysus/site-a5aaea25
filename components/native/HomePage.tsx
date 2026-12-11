@@ -15,9 +15,12 @@ import type { NativeRouteProps } from "./registry";
 export default function HomePage({ route, content, config }: NativeRouteProps): ReactNode {
   const primaryCta = content.ctas[0];
   const secondaryCta = content.ctas[1];
+  // The page's own freshness marker, rendered where the visitor reads the
+  // hero: the static export stamps it at build time.
+  const lastUpdated = new Date().toISOString().slice(0, 10);
   return (
     <PageShell config={config} currentPath={route.path}>
-      <div className="ss-container home-hero" style={containerStyle({ paddingBlock: "var(--space-group) min(40px, var(--space-section))" })}>
+      <div className="ss-container home-hero" style={containerStyle({ paddingBlock: "min(20px, var(--space-group)) min(40px, var(--space-section))" })}>
         <div style={{ display: "grid", gap: "var(--space-group)", alignContent: "start", minWidth: 0 }}>
           <div style={{ display: "grid", gap: "var(--space-related)" }}>
             <h1 style={{ textWrap: "balance" }}>{content.h1}</h1>
@@ -34,6 +37,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps): 
                 </a>
               ) : null}
             </div>
+            <p className="updated-note">
+              Last updated:{" "}
+              <time dateTime={lastUpdated}>
+                {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
           </div>
         </div>
         <section id="tool" aria-label={ui.start} className="narrow-tool">
