@@ -2,7 +2,7 @@
   "title": "Classroom Timer – 5 Minute Timer, Free Online Countdown",
   "description": "A free 5 minute classroom timer with a large fullscreen countdown and an audible alert at zero. No sign-up, nothing to install, works on any projector or screen.",
   "h1": "5 Minute Classroom Timer",
-  "heroText": "This page gives you a 5 minute classroom timer already set up: press start and the countdown runs on a large animated display the whole class can read from their seats, and an audible alert with a visual flash fires the moment it reaches zero. It runs in your browser, so there is nothing to install and no sign-up for everyday use.",
+  "heroText": "This free 5 minute classroom timer opens already set up: press start and the countdown runs on a large animated display the whole class can read from their seats, and an audible alert with a visual flash fires the moment it reaches zero. Use this 5 minute timer for classroom transitions and school routines all day — it runs in your browser, so there is nothing to install and no sign-up.",
   "ctas": [
     {
       "label": "Open the fullscreen countdown",
@@ -73,7 +73,7 @@
         "Giant tabular digits sit inside a ring that visibly empties as time runs out, so a student at the back can see how much is left without reading the numbers.",
         "The remaining time is mirrored live in the browser tab title, visible even when the window is not.",
         "A label above the digits — \"Tidy-up time\", \"Pack away\" — says what the five minutes are for.",
-        "Fullscreen fills the projector so the countdown competes with nothing else on the screen."
+        "Fullscreen fills the projector so the countdown competes with nothing else on the screen — how to set it up is on the [fullscreen classroom timer](/fullscreen/) page."
       ],
       "title": "A transition the whole class can see ending"
     },
@@ -88,7 +88,7 @@
       "title": "What happens at zero"
     },
     {
-      "body": "The same timer covers the moments five minutes fits best:",
+      "body": "The same 5 minute timer for classroom routines covers the moments five minutes fits best in the school day:",
       "id": "ways-teachers-use-it",
       "items": [
         "Turn-and-talk pairs with a clear end to the discussion.",
@@ -97,7 +97,7 @@
         "A short brain break with a hard, visible end.",
         "Silent reading warm-ups before the main lesson starts."
       ],
-      "title": "Where five minutes earns its keep"
+      "title": "Where a 5 minute timer fits the school day"
     },
     {
       "body": "Set five minutes, add a label, and press Start — the countdown is running on this page, ready for the projector.",
@@ -121,6 +121,10 @@
     {
       "answer": "Yes. Set it to five minutes and bookmark the page: the address keeps your minutes, label and settings, so tomorrow the timer opens ready to start.",
       "question": "Can I bookmark the timer with five minutes already set?"
+    },
+    {
+      "answer": "Yes. The countdown, the fullscreen display, the label and the alarm at zero are all free, with no account, no watermark and no limit on how often you use it. Every 5 minute timer for classroom and school use runs in your browser, on your own device.",
+      "question": "Is this 5 minute classroom timer free?"
     }
   ],
   "schema": {

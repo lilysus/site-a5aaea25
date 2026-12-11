@@ -1,6 +1,6 @@
 {
-  "title": "Classroom Timer – Free Online Countdown Timer for Teachers",
-  "description": "Project a countdown timer on your classroom screen in seconds. Free fullscreen countdowns, a loud alarm sound and themed timers for kids. No sign up needed.",
+  "title": "Online Classroom Timer – Free Classroom Countdown Timer for Teachers",
+  "description": "Project a free online classroom timer on your screen in seconds: a big classroom countdown timer with a loud alarm, fullscreen mode and themed timers for kids.",
   "h1": "Classroom Timer",
   "heroText": "Set a time limit, put it on the big screen, and the whole class paces itself — the countdown runs right in your browser, and a clear alarm tells everyone when time is up.",
   "ctas": [
@@ -66,6 +66,33 @@
           "body": "It runs entirely on your classroom computer: nothing is uploaded and no student data is ever collected."
         }
       ]
+    },
+    {
+      "id": "how-teachers-use",
+      "title": "How teachers use a classroom timer",
+      "body": "A classroom timer is a countdown you project where the whole class can see it. Instead of counting minutes aloud, students watch the display empty and pace themselves — the screen ends the activity, not the teacher. Because an online classroom timer like this one runs in the browser, it works on the projector computer, a Chromebook cart or an interactive whiteboard with nothing to install and no sign-up.",
+      "items": [
+        {
+          "title": "Transitions",
+          "body": "Tidy-up, packing away and moving between activities are the classic jobs for a classroom countdown timer. The [5 minute classroom timer](/5-minute-timer/) page opens with five minutes already set — press start and the room knows exactly how long it has."
+        },
+        {
+          "title": "Warm-ups and silent reading",
+          "body": "A ten-minute block suits a do-now task, a writing sprint or a silent reading stretch. The [10 minute classroom timer](/10-minute-timer/) page opens pre-set the same way, with the same fullscreen display and alarm."
+        },
+        {
+          "title": "Group work and stations",
+          "body": "Small groups need one shared, visible deadline. Fifteen minutes covers most group tasks and a full station rotation round — the [15 minute classroom timer](/15-minute-timer/) page has it ready to start."
+        },
+        {
+          "title": "Project it fullscreen",
+          "body": "Whatever duration you choose, the Fullscreen button fills the projector or whiteboard so only the countdown remains on screen. The [fullscreen classroom timer](/fullscreen/) page shows how it works on a projector setup."
+        },
+        {
+          "title": "Younger and sensory-sensitive classes",
+          "body": "For kindergarten and special-education rooms, animated themes give the countdown a calm, watchable story instead of bare digits. The [sensory timer](/sensory-timer/) page collects them."
+        }
+      ]
     }
   ],
   "faq": [
@@ -84,6 +111,14 @@
     {
       "question": "Is my students' data collected?",
       "answer": "No. The timer runs entirely on your device. No sign up, no uploads, no tracking of what you time — the privacy policy explains exactly what the site does and does not record."
+    },
+    {
+      "question": "What is a classroom countdown timer?",
+      "answer": "It is a countdown projected where the class can see it, so students manage their own pace instead of the teacher counting minutes aloud. This online classroom timer pairs the large display with an alarm at zero, so the end of the activity is announced once, to everyone, at the same moment."
+    },
+    {
+      "question": "How do I display a timer in my classroom?",
+      "answer": "Open this page in the browser on the computer connected to your projector or interactive whiteboard, set the duration, and press Fullscreen — the countdown fills the screen and nothing else is visible. It works on Chromebooks, desktop PCs and interactive panels, with nothing to install."
     }
   ],
   "schema": {
