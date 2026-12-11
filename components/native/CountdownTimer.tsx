@@ -63,12 +63,17 @@ export default function CountdownTimer({
   const [quiet, setQuiet] = useState(variant === "exam");
   const [kidSafe, setKidSafe] = useState(false);
   const [hideDigits, setHideDigits] = useState(false);
+  // The live display is the tool's result: working only while the run arms
+  // (the kit reports task_start on that move), success once the countdown
+  // shows. A 2:30 run must not hold working for its whole length.
+  const [live, setLive] = useState(false);
   const [fakeFs, setFakeFs] = useState(false);
   const [fsReal, setFsReal] = useState(false);
   const [holdHint, setHoldHint] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
   const toolRef = useRef<HTMLDivElement | null>(null);
+  const liveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endAtRef = useRef(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -132,6 +137,24 @@ export default function CountdownTimer({
     }
   }, []);
 
+  // One short working phase per run: the frame goes idle -> working on start
+  // (the kit's task_start) and working -> success once the live countdown is
+  // on screen (the kit's task_complete). Pause, resume and the alarm change
+  // nothing after that, so one run counts once.
+  const armLive = useCallback(() => {
+    if (liveTimerRef.current) clearTimeout(liveTimerRef.current);
+    setLive(false);
+    liveTimerRef.current = setTimeout(() => setLive(true), 800);
+  }, []);
+
+  const clearLive = useCallback(() => {
+    if (liveTimerRef.current) {
+      clearTimeout(liveTimerRef.current);
+      liveTimerRef.current = null;
+    }
+    setLive(false);
+  }, []);
+
   const playChime = useCallback(() => {
     if (muted || quiet || volume <= 0) return;
     try {
@@ -159,6 +182,10 @@ export default function CountdownTimer({
 
   const endRun = useCallback(() => {
     clearTick();
+    if (liveTimerRef.current) {
+      clearTimeout(liveTimerRef.current);
+      liveTimerRef.current = null;
+    }
     setRemaining(0);
     setStatus("ended");
     if (baseTitleRef.current) document.title = baseTitleRef.current;
@@ -181,9 +208,10 @@ export default function CountdownTimer({
     setRemaining(dur);
     endAtRef.current = Date.now() + dur * 1000;
     setStatus("running");
+    armLive();
     if (audioRef.current?.state === "suspended") void audioRef.current.resume();
     startTick();
-  }, [minutes, seconds, startTick]);
+  }, [armLive, minutes, seconds, startTick]);
 
   const togglePause = useCallback(() => {
     if (status === "running") {
@@ -201,12 +229,13 @@ export default function CountdownTimer({
   }, [clearTick, remaining, start, startTick, status]);
 
   const reset = useCallback(() => {
+    clearLive();
     clearTick();
     setStatus("ready");
     setRemaining(total);
     setHoldHint(false);
     if (baseTitleRef.current) document.title = baseTitleRef.current;
-  }, [clearTick, total]);
+  }, [clearLive, clearTick, total]);
 
   // Hold-to-stop: the focus lock keeps one tap from ending the class timer.
   const holdMs = kidSafe ? 1500 : 600;
@@ -356,13 +385,16 @@ export default function CountdownTimer({
   return (
     <div
       ref={toolRef}
-      className={"tool" + (fakeFs ? " fake-fs" : "")}
+      className={"tool ss-tool" + (fakeFs ? " fake-fs" : "")}
       data-timer
       data-timer-panel
       data-capability={toolId}
       data-operation="start"
       data-tool={toolId}
-      data-state={status === "ready" ? "idle" : "success"}
+      // The measurement kit's tool frame (lib/shipsite-steps.ts): idle -> working
+      // reports task_start when the visitor starts the timer, working -> success
+      // reports task_complete when it ends. Never reported on page load.
+      data-state={status === "ready" ? "idle" : status === "running" && !live ? "working" : "success"}
       data-theme={theme}
       data-running={status === "running" ? "true" : undefined}
       aria-label={toolId === "theme-timer" ? "Themed classroom countdown timer" : "Classroom countdown timer"}
@@ -457,7 +489,7 @@ export default function CountdownTimer({
                 <strong className="upgrade-title">{ui.upgradeTitle}</strong>
                 <span className="upgrade-body">{ui.upgradeBody}</span>
                 <span className="upgrade-actions">
-                  <Link className="btn btn-secondary" href="/pricing/">{ui.upgradeCta}</Link>
+                  <Link className="btn btn-secondary" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="teacher">{ui.upgradeCta}</Link>
                   <button type="button" className="quiet-link" onClick={() => setShowUpgrade(false)}>
                     {ui.upgradeDismiss}
                   </button>

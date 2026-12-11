@@ -35,10 +35,31 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
   const [running, setRunning] = useState(false);
   const [ended, setEnded] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [live, setLive] = useState(false);
   const deadlineRef = useRef<number | null>(null);
+  const liveTimerRef = useRef<number | null>(null);
   const audioRef = useRef<AudioContext | null>(null);
 
   const total = minutes * 60 + seconds;
+
+  // The live countdown display is the tool's result: the frame holds "working"
+  // only while the run arms, then turns "success" once the live display is up.
+  // Pause/resume and the end alert change nothing after, so one run counts once.
+  function clearLive() {
+    if (liveTimerRef.current) {
+      window.clearTimeout(liveTimerRef.current);
+      liveTimerRef.current = null;
+    }
+    setLive(false);
+  }
+
+  function armLive() {
+    clearLive();
+    liveTimerRef.current = window.setTimeout(() => {
+      liveTimerRef.current = null;
+      setLive(true);
+    }, 800);
+  }
 
   // Keep the display on the set duration until the run starts.
   useEffect(() => {
@@ -55,6 +76,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       const left = Math.max(0, Math.ceil(((deadlineRef.current ?? 0) - Date.now()) / 1000));
       setRemaining(left);
       if (left <= 0) {
+        clearLive();
         setRunning(false);
         setEnded(true);
         deadlineRef.current = null;
@@ -107,6 +129,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
     deadlineRef.current = Date.now() + total * 1000;
     setRemaining(total);
     setRunning(true);
+    armLive();
   }
 
   function togglePause() {
@@ -121,6 +144,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
   }
 
   function stop() {
+    clearLive();
     setRunning(false);
     setPaused(false);
     setEnded(false);
@@ -137,7 +161,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       : ui.statusReady;
 
   return (
-    <div className="tool" data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"} data-state={running || ended ? "success" : "idle"}>
+    <div className="tool ss-tool" data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"} data-state={ended ? "success" : running && !paused && !live ? "working" : running ? "success" : "idle"}>
       <div className="flash" aria-hidden="true" />
       <div className="field">
         <label htmlFor="tt-theme">{ui.theme}</label>
