@@ -34,6 +34,8 @@ const primary = {
   statusRunning: "Running… hold Stop to end early",
   statusPaused: "Paused",
   statusEnded: "Time's up",
+  rangeNoteEmpty: "At 0:00 there is nothing to count down: Start has no length to run, so pressing it will do nothing. Set the minutes or seconds above — even 1 minute suits a quick tidy-up — or tap a preset.",
+  rangeNoteShort: "Only {n} seconds: the alarm will sound almost at once and the display will barely get going before time is up. For most classroom moments 1–5 minutes fits better — Start still runs exactly the length you set.",
   labelOptional: "Label (optional)",
   labelPlaceholder: "e.g. Tidy-up time",
   endNote: "Time's up — the alarm played and the screen flashed.",
