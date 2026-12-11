@@ -1,8 +1,8 @@
 {
-  "title": "Classroom Timers for Kids – Calm Visual Timer | Classroom Timer",
-  "description": "Free classroom timers for kids: calm visual countdowns with themes, quiet mode and kid-safe controls, built for young and special-education classes. Set it, project it.",
-  "h1": "Classroom Timer for Kids — Calm Visual Countdown",
-  "heroText": "A free classroom timer for kids that counts down as a calm picture instead of a stark clock: young children and special-education classes see time pass without the pressure of watching numbers. It is free, needs no sign-up, and runs entirely in your browser — nothing about your class is uploaded.",
+  "title": "Sensory Timer – Calm Visual Countdown for Kids | Classroom Timer",
+  "description": "A free sensory timer with calm animated scenes for young and special-education classes. Set it, project it, and let the visual countdown do the quiet work.",
+  "h1": "Sensory Timer for Calm Classrooms",
+  "heroText": "This sensory timer counts down with a calm animated scene instead of a stark clock, so young children and special-education classes feel time pass without the pressure of watching numbers. It is free, needs no sign-up, and runs entirely in your browser: nothing about your class is uploaded.",
   "ctas": [
     {
       "label": "Start a calm countdown",
@@ -17,76 +17,118 @@
   ],
   "sections": [
     {
-      "body": "Many children cannot read a clock face, but everyone can see a ring running out. This visual classroom timer turns time into a picture: a circle that empties around giant digits, with no ticking, no flashing and no surprise.",
       "id": "why-visual",
+      "title": "Why a visual timer works",
+      "body": "A visual timer shows time shrinking as a picture rather than as digits, which is how young children first learn to feel duration. Teachers use classroom timers for kids this way every day: the display carries the schedule, so the adult stops repeating it.",
       "items": [
-        "The ring depletes steadily, so “how long left?” is visible at a glance without reading a number.",
-        "The digits are large and change only when they must — no flicker, no spinning animations.",
-        "Quiet mode removes the sound at zero entirely; the picture alone says time is up.",
-        "Nothing to install: it runs in the browser on the room's screen or tablet."
-      ],
-      "title": "A visual classroom timer kids can read at a glance"
+        {
+          "title": "Less nagging",
+          "body": "When the countdown is on the wall, the timer answers 'how long left?' instead of you. Transitions start on their own."
+        },
+        {
+          "title": "Predictable endings",
+          "body": "Children who struggle with sudden change can see the end coming. That warning alone prevents many meltdowns."
+        },
+        {
+          "title": "One task at a time",
+          "body": "Set a short countdown per activity. The visual ending marks the switch without a spoken instruction."
+        }
+      ]
     },
     {
-      "body": "The countdown can run inside calm animated scenes drawn locally in the browser — nothing is uploaded and no external asset loads at run time. The same themes work as fun classroom timers for kids in any subject.",
       "id": "sensory-modes",
+      "title": "Calm scenes, not countdown pressure",
+      "body": "On this page the timer renders inside quiet, slow animated scenes: drifting space, gentle ocean motion, and seasonal and holiday themes. The countdown stays visible as colour and motion filling and emptying, and the same clear alert fires the moment it reaches zero.",
       "items": [
-        "Space: a slow starfield behind the digits.",
-        "Ocean: gentle waves and drifting light.",
-        "Seasons: leaves and weather that change with the ring.",
-        "Holidays: festive scenes for the days that need them most.",
-        "Plain: the neutral display for a no-frills lesson."
-      ],
-      "title": "Calm, kid-friendly scenes drawn locally"
+        {
+          "title": "Space",
+          "body": "A slow drifting scene that holds attention without demanding it. Good for reading time and rest time."
+        },
+        {
+          "title": "Ocean",
+          "body": "Soft rolling water movement. Often the pick for sensory breaks and calm-down corners."
+        },
+        {
+          "title": "Seasons and holidays",
+          "body": "Familiar seasonal scenes give the routine a little occasion without turning it into a game."
+        },
+        {
+          "title": "Plain and fullscreen",
+          "body": "Prefer no scene at all? The [fullscreen timer](/fullscreen/) shows a plain large countdown on the projector."
+        }
+      ]
     },
     {
-      "body": "Set the duration, choose a scene if the child has a favourite, and start. Kid-safe controls keep young hands in charge of nothing they shouldn't be: the stop button needs a long press, and the digits can be hidden so only the picture remains.",
       "id": "how-to",
+      "title": "How to run it",
+      "body": "Three steps, and the timer is on your classroom screen. Everything happens in the browser on the device you already have.",
       "steps": [
-        "Set the minutes and seconds with the steppers, or tap a preset from 1 to 30 minutes.",
-        "Pick a theme — Space, Ocean, Seasons or Holidays — or keep the plain display.",
-        "Turn on Kid-safe stop and Calm display (hide the digits) in settings for the youngest groups.",
-        "Press Start. The ring empties around the digits; at zero they turn coral and, unless Quiet mode is on, one soft chime plays."
-      ],
-      "title": "Set it up once, use it every day"
+        {
+          "title": "Set the duration",
+          "body": "Choose how long the activity should run. Anything from a two-minute tidy-up to a full lesson segment."
+        },
+        {
+          "title": "Open it big",
+          "body": "Show the animated scene on your projector or interactive board so every child can see the time draining away."
+        },
+        {
+          "title": "Let it run",
+          "body": "Teach. The scene moves, the time passes, and children check it themselves instead of asking you."
+        },
+        {
+          "title": "Hear the gentle end",
+          "body": "At zero the timer gives a clear sound and a visual signal, so the transition starts even across a noisy room."
+        }
+      ]
     },
     {
-      "body": "Visual timers earn their place in the routines where a spoken countdown does not work for children:",
       "id": "use-it-for",
+      "title": "Where teachers use it",
+      "body": "The calm countdown fits any moment with a fixed end. A few that come up every week.",
       "items": [
-        "Turn-taking games, with one child timing the group.",
-        "Clean-up time: five minutes of tidy-up music ends when the ring is empty.",
-        "Reading blocks and quiet time, where a silent picture of remaining time beats a ticking clock.",
-        "Brain breaks and transitions: “when the ring is empty, we line up.”",
-        "Waiting rooms and therapy sessions, projected or on a tablet."
-      ],
-      "title": "Where it earns its place"
+        {
+          "title": "Station rotation",
+          "body": "Time each station rotation so groups move together. The same visual signal ends every station, and children learn to watch for it."
+        },
+        {
+          "title": "Transitions",
+          "body": "Packing up, lining up, moving to lunch: a visible countdown makes the boundary plain."
+        },
+        {
+          "title": "Sensory breaks",
+          "body": "A set minute or two of calm time with a scene that matches the mood, ending on cue."
+        },
+        {
+          "title": "Turn-taking",
+          "body": "Short, equal turns for sharing materials, shown so nobody has to take your word for it."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "answer": "A visual classroom timer shows time running out as a picture — here, a ring that depletes around giant digits — so a child who cannot yet read a clock or wait for a spoken warning can still see how much time is left.",
-      "question": "What is a visual classroom timer, and why does it help?"
+      "question": "What is a sensory timer?",
+      "answer": "A sensory timer is a countdown that shows time passing as motion and colour instead of numbers, so it informs without alarming. Teachers use one to mark the ends of activities for young children and students who find sudden transitions hard."
     },
     {
-      "answer": "Yes. Quiet mode mutes the chime at zero completely; the ring, the digits and the tab title still show the countdown is over.",
-      "question": "Can I use it with no sound at all?"
+      "question": "Does it make a loud noise at the end?",
+      "answer": "It fires a clear audible alert together with a visual signal the moment the countdown reaches zero, so the end is unmistakable across a classroom. It is a signal, not a siren."
     },
     {
-      "answer": "The countdown can run inside calm animated scenes — Space, Ocean, Seasons and Holidays — which hold attention and give the timer a familiar, non-alarming feel. The plain display is there for lessons that need no scene.",
-      "question": "Which themes does this classroom timer for kids include?"
+      "question": "Can I show it on my projector or smart board?",
+      "answer": "Yes. Open the timer fullscreen and the animated scene fills the display, sized to read from the back of the room. It works in any modern browser on the computer connected to your board."
     },
     {
-      "answer": "Yes. The timer is free, runs entirely in your browser, and nothing is uploaded: no account is needed, and no sound plays unless you turn it on.",
-      "question": "Are classroom timers for kids free here, with no account or data collected?"
+      "question": "Is it free?",
+      "answer": "Yes, the sensory timer on this page is free and needs no account. The paid Teacher plan adds themed timers, saved presets and exam mode for the whole school year."
     },
     {
-      "answer": "At zero the digits turn coral and, unless Quiet mode is on, a single soft chime plays once. There is no flashing and no repeated alarm.",
-      "question": "What happens when the time runs out?"
+      "question": "Do you collect data about my students?",
+      "answer": "No. The timer runs in your browser and nothing about your class is entered or uploaded. The FTC's children's privacy guidance is the standard we follow by simply not collecting anything: [Children's Privacy, Federal Trade Commission](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy)."
     },
     {
-      "answer": "Start with longer durations and Quiet mode on, and let the child watch the ring empty a few times before the timer is used to end an activity. The predictable picture — less ring, less time — is what builds the routine.",
-      "question": "How do I introduce a visual timer to a child who finds transitions hard?"
+      "question": "Where do I go for a normal countdown?",
+      "answer": "The home page has the plain [Classroom Timer](/) with a standard large countdown. For short activities, the [5 minute timer](/5-minute-timer/) comes preset to five minutes."
     }
   ],
   "schema": {
@@ -95,10 +137,10 @@
       {
         "@type": "SoftwareApplication",
         "@id": "https://classroomtimertool.com/sensory-timer/#app",
-        "name": "Classroom Timer – Classroom Timers for Kids (Visual Classroom Timer)",
+        "name": "Classroom Timer – Sensory Timer",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any modern web browser",
-        "description": "Free classroom timers for kids: calm visual countdowns with themes, quiet mode and kid-safe controls, built for young and special-education classes.",
+        "description": "A free sensory timer with calm animated scenes for young and special-education classes.",
         "offers": [
           {
             "@type": "Offer",
@@ -124,50 +166,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is a visual classroom timer, and why does it help?",
+            "name": "What is a sensory timer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A visual classroom timer shows time running out as a picture — here, a ring that depletes around giant digits — so a child who cannot yet read a clock or wait for a spoken warning can still see how much time is left."
+              "text": "A sensory timer is a countdown that shows time passing as motion and colour instead of numbers, so it informs without alarming."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use it with no sound at all?",
+            "name": "Does it make a loud noise at the end?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Quiet mode mutes the chime at zero completely; the ring, the digits and the tab title still show the countdown is over."
+              "text": "It fires a clear audible alert together with a visual signal the moment the countdown reaches zero."
             }
           },
           {
             "@type": "Question",
-            "name": "Which themes does this classroom timer for kids include?",
+            "name": "Can I show it on my projector or smart board?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The countdown can run inside calm animated scenes — Space, Ocean, Seasons and Holidays — which hold attention and give the timer a familiar, non-alarming feel. The plain display is there for lessons that need no scene."
+              "text": "Yes. Open the timer fullscreen and the animated scene fills the display in any modern browser."
             }
           },
           {
             "@type": "Question",
-            "name": "Are classroom timers for kids free here, with no account or data collected?",
+            "name": "Is it free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The timer is free, runs entirely in your browser, and nothing is uploaded: no account is needed, and no sound plays unless you turn it on."
+              "text": "Yes, the sensory timer on this page is free and needs no account."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens when the time runs out?",
+            "name": "Do you collect data about my students?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At zero the digits turn coral and, unless Quiet mode is on, a single soft chime plays once. There is no flashing and no repeated alarm."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I introduce a visual timer to a child who finds transitions hard?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Start with longer durations and Quiet mode on, and let the child watch the ring empty a few times before the timer is used to end an activity. The predictable picture — less ring, less time — is what builds the routine."
+              "text": "No. The timer runs in your browser and nothing about your class is entered or uploaded."
             }
           }
         ]

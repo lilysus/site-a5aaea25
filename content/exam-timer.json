@@ -17,63 +17,93 @@
   ],
   "sections": [
     {
-      "body": "Exam mode is the same countdown tuned for a quiet room: it starts silent, with the volume at zero and the chime muted from the moment the page opens.",
       "id": "exam-mode",
+      "title": "Formal warnings without interrupting the room",
+      "body": "Exam mode is built for tests rather than general timing: instead of you announcing the time left every few minutes, the timer marks the fixed points a formal assessment expects. It is part of the [Teacher plan](/pricing/), which costs $3 a month or $30 a year, and it runs on the same countdown every student can already see on the free plan.",
       "items": [
-        "No sound by default — nothing plays in an exam room unless you turn it on.",
-        "The countdown shows as giant digits inside a depleting ring, projected or on the room's main screen.",
-        "A label above the countdown names the section or paper, so students always know what they are timing.",
-        "Fullscreen hides the browser entirely, leaving only the countdown on the screen."
-      ],
-      "title": "A countdown tuned for exam rooms"
+        {
+          "title": "Warnings at the marks that matter",
+          "body": "The timer calls out the time left at the points you set before the test begins, typically five minutes and one minute before a section closes, so the warning schedule is the same for every class sitting the paper."
+        },
+        {
+          "title": "A calm visual countdown",
+          "body": "The display shows time remaining at a glance, so students who check the clock often can stop watching the wall clock and read one large number; this is the same idea behind the [sensory timer](/sensory-timer/) for younger classes."
+        },
+        {
+          "title": "One alert at zero",
+          "body": "When the section ends, the alarm sound and a visual flash mark it once, and the display holds until you start the next section."
+        }
+      ]
     },
     {
-      "body": "Open the page, set the paper's length with the presets or steppers, name the section, and press Start when you hand it out.",
       "id": "how-to",
+      "title": "How to time a test",
+      "body": "Two steps, all from one screen on this page.",
       "steps": [
-        "Choose the duration — presets from 1 to 30 minutes, or set minutes and seconds exactly.",
-        "Type a label such as “Section B — 25 minutes” so the screen states what students are working on.",
-        "Press Start. The digits count down in silence; at zero they turn coral so the end is visible across the room without a sound."
-      ],
-      "title": "Run a paper in three steps"
+        {
+          "title": "Set the section length",
+          "body": "Enter the minutes the section allows, for example 20 for a multiple-choice block, and the countdown is ready before students turn the page."
+        },
+        {
+          "title": "Decide the warning marks",
+          "body": "On the Teacher plan, exam mode announces the time left at the marks you choose, so a 20 minute section warns at 5 minutes and 1 minute remaining without a word from you."
+        },
+        {
+          "title": "Start it fullscreen",
+          "body": "Open the [fullscreen timer](/fullscreen/) display so the countdown is legible from every desk, then start it when the section officially begins."
+        },
+        {
+          "title": "Let zero close the section",
+          "body": "The alert at zero marks the cutoff. Clear it, reset the length for the next section, and start again; nothing between sections is recorded."
+        }
+      ]
     },
     {
-      "body": "For papers with timed sections, run the timer once per section and change the label as you go. The depleting ring gives students a visual sense of the section's remaining time at a glance, which is calmer than a teacher calling out the minutes.",
       "id": "section-timing",
+      "title": "Timing a full paper",
+      "body": "Most papers are a sequence of timed sections, and the timer handles them one at a time.",
       "items": [
-        "Time each section separately and announce the change by starting the timer again with the new label.",
-        "The last-minute warning is visual: the ring's final arc and the tab title mirror, so a glance at the taskbar is enough.",
-        "Keep the browser tab open between sections — the timer's state survives tab switches as long as the page stays open."
-      ],
-      "title": "Timing separate sections"
+        {
+          "title": "Worked example",
+          "body": "A reading paper of 10 minutes for the passage, 20 for multiple choice and 30 for written responses is three starts and three alerts, each visible to the room."
+        },
+        {
+          "title": "Keep the schedule consistent",
+          "body": "Using the same lengths and warning marks for every sitting makes accommodations and catch-up sessions comparable."
+        },
+        {
+          "title": "Practice runs count too",
+          "body": "Run a practice paper with the same countdown so students learn how long they personally need for each section."
+        }
+      ]
     },
     {
-      "body": "Exam timings never leave the room's device. The timer runs entirely in the browser: no account, no upload, no record of what you timed. Closing the tab ends the session.",
       "id": "privacy",
-      "title": "Nothing leaves the room"
+      "title": "Nothing to collect during a test",
+      "body": "The timer runs in your browser and asks nothing about the students in the room: no names, no roster, no data entered at all. In an exam setting that matters, and a countdown that stores nothing sidesteps the question entirely. Open the [classroom timer](/) on the projector before the exam starts and the countdown is on the wall in one tap."
     },
     {
-      "body": "Set the paper's length, name the section, press Start.",
       "id": "start",
-      "title": "Time the paper"
+      "title": "Time your first section",
+      "body": "Set the minutes above, put the display fullscreen, and start when the papers turn over."
     }
   ],
   "faq": [
     {
-      "answer": "Exam mode starts silent: the chime is off and the volume is at zero from the moment the page opens. You can turn sound on, but nothing plays by accident.",
-      "question": "How is exam mode different from the normal timer?"
+      "question": "Is the exam timer free to use?",
+      "answer": "Everyday timing is free with no account: set a length, start the countdown, and get the alert at zero. Exam mode, with its fixed warning marks, is part of the paid Teacher plan — the pricing page lists what it costs and what it adds."
     },
     {
-      "answer": "Yes. The countdown is mirrored in the browser tab title, so the remaining time stays visible no matter which tab or window is frontmost.",
-      "question": "Will the timer show through when I present slides in another window?"
+      "question": "Can I time several exam sections in one sitting?",
+      "answer": "Yes. Time each section separately: when one alert fires, clear it, set the next section's length, and start again. Nothing is recorded between sections, so each paper runs exactly as you schedule it."
     },
     {
-      "answer": "Nothing is uploaded. The timer runs entirely in your browser, so exam timings never leave the room's device.",
-      "question": "Does the exam timer send anything to a server?"
+      "question": "Will students hear the warnings?",
+      "answer": "The audible alert plays through the speakers the display is connected to, and the visual flash marks the same moment on screen. In a silent exam room the flash alone is enough; in a normal room the sound carries on a projector's speakers."
     },
     {
-      "answer": "Yes — set each section's duration and label, then start the timer when you hand out that section. The label shows above the countdown so students know which section they are in.",
-      "question": "Can I time separate sections of one exam?"
+      "question": "Does it work with a projector?",
+      "answer": "That is the intended setup. Open the fullscreen timer view and the countdown uses large digits made for projection, legible from the back row of a normal classroom."
     }
   ],
   "schema": {

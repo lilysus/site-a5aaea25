@@ -2,7 +2,7 @@
   "title": "Classroom Timer – 5 Minute Timer, Free Online Countdown",
   "description": "A free 5 minute classroom timer with a large fullscreen countdown and an audible alert at zero. No sign-up, nothing to install, works on any projector or screen.",
   "h1": "5 Minute Classroom Timer",
-  "heroText": "This free 5 minute classroom timer opens already set up: press start and the countdown runs on a large animated display the whole class can read from their seats, and an audible alert with a visual flash fires the moment it reaches zero. Use this 5 minute timer for classroom transitions and school routines all day — it runs in your browser, so there is nothing to install and no sign-up.",
+  "heroText": "This page gives you a 5 minute classroom timer already set up: press start and the countdown runs on a large animated display the whole class can read from their seats, and an audible alert with a visual flash fires the moment it reaches zero. It runs in your browser, so there is nothing to install and no sign-up for everyday use.",
   "ctas": [
     {
       "label": "Open the fullscreen countdown",
@@ -17,8 +17,9 @@
   ],
   "sections": [
     {
-      "body": "Five minutes opens already set, but the timer takes any length you need. For a longer work block, the [10 minute classroom timer](/10-minute-timer/) page opens pre-set the same way, and a full station round fits the [15 minute classroom timer](/15-minute-timer/) page. Tap 5 on the preset row, or step the minutes and seconds yourself:",
       "id": "duration-presets",
+      "title": "Pick a length in seconds",
+      "body": "Five minutes covers many classroom moments, but not all of them. The full [classroom timer](/) on the home page takes any duration you set, and these are the lengths teachers reach for most often.",
       "table": {
         "caption": "Common countdown lengths and what they are used for",
         "columns": [
@@ -63,49 +64,84 @@
             ]
           }
         ]
-      },
-      "title": "The preset row covers the lengths you actually use"
+      }
     },
     {
-      "body": "The hardest part of transition time is not the countdown — it is getting every student to notice it. This timer gives the class one unmissable signal:",
       "id": "transition-time",
+      "title": "Make transition time count",
+      "body": "The minutes lost moving between activities add up across a school day. A visible countdown turns transition time into a race the class can see, so students pace themselves instead of waiting for you to repeat the warning. Many teachers pair it with a simple classroom management routine: the timer starts when the instruction is given, and the expectation is seats and materials ready at zero. The [fullscreen timer](/fullscreen/) display makes the expectation visible from the back row, and the same countdown powers the [sensory timer](/sensory-timer/) for classes that need a calmer pace.",
       "items": [
-        "Giant tabular digits sit inside a ring that visibly empties as time runs out, so a student at the back can see how much is left without reading the numbers.",
-        "The remaining time is mirrored live in the browser tab title, visible even when the window is not.",
-        "A label above the digits — \"Tidy-up time\", \"Pack away\" — says what the five minutes are for.",
-        "Fullscreen fills the projector so the countdown competes with nothing else on the screen — how to set it up is on the [fullscreen classroom timer](/fullscreen/) page."
-      ],
-      "title": "A transition the whole class can see ending"
+        {
+          "title": "One instruction, one clock",
+          "body": "State the task, start the countdown, and let the display carry the reminders instead of your voice."
+        },
+        {
+          "title": "Predictable endings",
+          "body": "Students who can see the time left argue less about stopping, because the clock made the decision, not the teacher."
+        }
+      ]
     },
     {
-      "body": "At zero the digits turn coral and a soft chime plays once at the volume you set. The signals around it:",
       "id": "how-the-alert-works",
+      "title": "What happens at zero",
+      "body": "The countdown shows the time left as large digits with an animated ring, so a glance tells the class how long remains. At zero the alarm sound plays through whatever speakers the screen is connected to, and the display flashes so students at the front or back notice even with the volume low. The alert fires once and stays visible until you clear it, so it does not interrupt a lesson twice.",
       "items": [
-        "The ring empties to nothing and the display holds at 00:00 until you reset it — no result vanishes the moment it matters.",
-        "Quiet mode mutes the chime but keeps every visual signal, for rooms that share a wall or a corridor.",
-        "The volume slider is beside the countdown, so you can raise or lower it mid-run without hunting for a menu."
-      ],
-      "title": "What happens at zero"
+        {
+          "title": "Audible alert",
+          "body": "A clear alarm that cuts over classroom noise; fine on laptop speakers, better on a room's speakers."
+        },
+        {
+          "title": "Visual alert",
+          "body": "The whole display signals at zero, which also works in a quiet room or a hall where sound would carry."
+        }
+      ]
     },
     {
-      "body": "The same 5 minute timer for classroom routines covers the moments five minutes fits best in the school day:",
       "id": "ways-teachers-use-it",
+      "title": "Where five minutes fits a lesson",
+      "body": "These are the moments teachers most often time in short, fixed blocks.",
       "items": [
-        "Turn-and-talk pairs with a clear end to the discussion.",
-        "Exit tickets: five minutes to write, then the chime collects the room's attention.",
-        "Packing up one subject and laying out the next.",
-        "A short brain break with a hard, visible end.",
-        "Silent reading warm-ups before the main lesson starts."
-      ],
-      "title": "Where a 5 minute timer fits the school day"
+        {
+          "title": "Turn-and-talk",
+          "body": "Give pairs two prompts and a fixed window; the countdown keeps both halves honest."
+        },
+        {
+          "title": "Exit tickets",
+          "body": "Five minutes at the end of a lesson is the standard window for a written exit ticket."
+        },
+        {
+          "title": "Station rotation",
+          "body": "Keep each station to an equal, visible round so no group runs long."
+        },
+        {
+          "title": "Warm-ups and do-nows",
+          "body": "Start the countdown as students enter; the room settles itself while it runs."
+        }
+      ]
     },
     {
-      "body": "Set five minutes, add a label, and press Start — the countdown is running on this page, ready for the projector.",
       "id": "start",
-      "title": "Set it once and start"
+      "title": "Start your five minutes",
+      "body": "The timer is ready above, already set to the length this page is named for."
     }
   ],
   "faq": [
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No sign-up is needed for everyday timing: open the page, press start, and the countdown runs in your browser. An account is only for the Teacher plan, which adds themed scenes, saved presets, and exam mode."
+    },
+    {
+      "question": "Will the alarm reach the back of the room?",
+      "answer": "The audible alert plays through whatever speakers the screen is connected to. On a laptop it covers a small room; on a classroom projector's speakers it fills a normal classroom. The visual flash at zero is the backup for noisy moments."
+    },
+    {
+      "question": "Can students read the countdown from their seats?",
+      "answer": "Yes. The fullscreen timer uses very large digits designed for projection, so the time left is legible from the back row on a standard projector or TV."
+    },
+    {
+      "question": "What if my activity runs longer than five minutes?",
+      "answer": "Use the [classroom timer](/) on the home page and set any duration you need, or restart this [5 minute timer](/5-minute-timer/) for a second block. Both run on the same free page, with no sign-up. When a block needs more room, the [15 minute timer](/15-minute-timer/) carries the same display with a longer count."
+    },
     {
       "answer": "Five minutes is the classic transition length: long enough for a real tidy-up or pack-away, short enough that the class feels the urgency. The preset row on the timer has it one tap away.",
       "question": "Why is five minutes the most common classroom timer length?"

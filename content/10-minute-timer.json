@@ -51,7 +51,49 @@
     {
       "id": "free-in-the-browser",
       "title": "Free, with nothing standing in the way",
-      "body": "This timer runs in the browser, free and with no sign-up, the same as every preset on Classroom Timer — open the home timer and any of its themed and preset lengths work the same way. Nothing to install, nothing to create an account for, ready the moment the page loads."
+      "body": "This timer runs in the browser, free and with no sign-up, the same as every preset on Classroom Timer — open the [classroom timer](/) and any of its themed and preset lengths work the same way. Nothing to install, nothing to create an account for, ready the moment the page loads."
+    },
+    {
+      "id": "classroom-group-tasks",
+      "title": "What 10 minutes does in the classroom: group tasks and practice",
+      "body": "A 10 minute timer for classroom routines is the length group tasks and practice sets settle into: one rotation at a station, a paired problem set, a revision sprint. This 10 minute classroom timer opens on this page already set to 10:00, so the countdown starts with one press and the emptying ring keeps every group moving at the same pace.",
+      "items": [
+        "Station rotations: one round per station, and the ring tells every group when to move without an announcement.",
+        "Guided practice: one problem set, worked while the teaching point is still fresh.",
+        "Partner tasks: each pair gets a visible, equal share of the time.",
+        "Quick-fire drills: question sets with a hard, visible stop the whole room hears."
+      ]
+    },
+    {
+      "id": "two-real-examples",
+      "title": "Two real examples: vocabulary review and a mental-math sprint",
+      "body": "Both examples run on the timer above with nothing changed but the label — set ten minutes, name the task, press Start.",
+      "items": [
+        {
+          "title": "Vocabulary review",
+          "body": "Put ten words on the board, start the countdown, and let pairs write a sentence for each. Half the ring gone means half the words done, so the class paces itself; at zero the chime collects the room and you review the sentences together."
+        },
+        {
+          "title": "Mental-math sprint",
+          "body": "Project twenty calculations and have students answer on mini whiteboards before the ring empties. A visible limit works here because students who finish early learn to check their work instead of handing it in after one glance."
+        }
+      ]
+    },
+    {
+      "id": "presets-fullscreen-alert",
+      "title": "Presets, fullscreen and the end alert: how to set them",
+      "body": "Ten sits on the preset row, so one tap loads it; the minutes and seconds steppers set any length around it. Fullscreen fills the projector so the ring is the only thing on the screen, and the end alert — a chime with a visual flash — fires the moment the countdown reaches zero.",
+      "items": [
+        "Tap 10 on the preset row, or step minutes and seconds by hand.",
+        "Type a label (\"Reading time\") so the screen says what the ten minutes are for.",
+        "Press Fullscreen for the projector — the controls fade and the countdown fills the display.",
+        "Turn Quiet mode on for a silent room: the flash and the tab title still mark the end."
+      ]
+    },
+    {
+      "id": "which-grades",
+      "title": "Which grades is a 10 minute timer right for?",
+      "body": "A 10 minute timer school classrooms reach for most fits grades 2–8: reading blocks, writing sprints and station rotations all sit at that length. Younger classes manage 3–5 minutes better — the 5 minute timer page is pre-set for those — while older students take 15–25 minute blocks, which the 15 minute timer page covers. Whatever the grade, the preset row and steppers set any length the timetable asks for, free and without an account."
     },
     {
       "id": "start",
