@@ -374,6 +374,11 @@ export default function CountdownTimer({
   };
 
   const dur = minutes * 60 + seconds;
+  // P17 warn-only: a length the timer can read is never refused. Below the
+  // recommended range (or nothing set at all) the note says plainly what may
+  // look off, what the timer will do and a better length to set, while Start
+  // stays enabled — the visitor decides.
+  const rangeWarn = status === "ready" ? (dur <= 0 ? "empty" : dur < 10 ? "short" : null) : null;
   const fraction = total > 0 ? remaining / total : 1;
   const digits = fmt(remaining);
   const soon = status === "running" && remaining <= 60 && remaining > 0;
@@ -534,6 +539,12 @@ export default function CountdownTimer({
         <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
       </p>
 
+      {rangeWarn ? (
+        <p className="range-note" role="status" data-tool-note>
+          {rangeWarn === "empty" ? ui.rangeNoteEmpty : formatMessage(ui.rangeNoteShort, { n: dur })}
+        </p>
+      ) : null}
+
       <div className="run-row capability-actions">
         <button
           type="button"
@@ -542,7 +553,6 @@ export default function CountdownTimer({
           data-jtbd-action="primary"
           data-live={status !== "ready" ? "true" : undefined}
           onClick={togglePause}
-          aria-disabled={status === "ready" && dur <= 0 ? "true" : "false"}
         >
           <span className="start-label">{ui.start}</span>
           <span className="pause-label">{primaryLabel}</span>

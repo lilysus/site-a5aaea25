@@ -431,6 +431,18 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .btn-primary[data-live="true"] .pause-label { display: inline; }
 .tool-hint { color: var(--dim); text-align: center; font-size: 0.95rem; max-width: 60ch; }
 
+/* P17 warn-only note: a length below the recommended range (or none set)
+   warns in the accent colour beside Start, in the controls column, without
+   ever disabling or greying the button — the visitor decides. */
+.range-note {
+  color: var(--accent);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
 /* fake fullscreen (iPhone Safari) */
 .tool.fake-fs {
   position: fixed;
