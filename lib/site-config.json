@@ -318,6 +318,17 @@
       "navLabel": "15 minute timer",
       "lastModified": "2026-12-09",
       "canonical": "/15-minute-timer/"
+    },
+    {
+      "path": "/themed-classroom-timer/",
+      "contentKey": "themed-classroom-timer",
+      "role": "tool_variant",
+      "title": "Themed Classroom Timer – Fun Visual Countdown Scenes",
+      "description": "Pick a themed scene and run a fullscreen classroom countdown kids want to watch — no app, no sign-up, projects straight from the browser.",
+      "index": true,
+      "navLabel": "Themed Timer",
+      "lastModified": "2026-12-11",
+      "canonical": "/themed-classroom-timer/"
     }
   ],
   "nav": [
@@ -349,6 +360,10 @@
         {
           "label": "15-Minute Timer",
           "href": "/15-minute-timer/"
+        },
+        {
+          "label": "Themed Timer",
+          "href": "/themed-classroom-timer/"
         },
         {
           "label": "Exam Timer",
@@ -1829,6 +1844,10 @@
         {
           "label": "Exam Timer",
           "href": "/exam-timer/"
+        },
+        {
+          "label": "Themed Timer",
+          "href": "/themed-classroom-timer/"
         },
         {
           "label": "Sensory Timer",
