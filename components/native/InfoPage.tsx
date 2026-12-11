@@ -77,7 +77,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps): React
               </p>
             ) : null}
             <div className="ss-cards" style={{ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-              {(plans.items ?? []).map((item, index) => (
+              {(plans.items ?? [])
+                .filter((item): item is { title: string; body: string } => typeof item !== "string")
+                .map((item, index) => (
                 <div
                   key={item.title}
                   className="ss-cards-item"

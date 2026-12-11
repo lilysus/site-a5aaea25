@@ -96,6 +96,54 @@
       "body": "A 10 minute timer school classrooms reach for most fits grades 2–8: reading blocks, writing sprints and station rotations all sit at that length. Younger classes manage 3–5 minutes better — the 5 minute timer page is pre-set for those, and the [themed classroom timer](/themed-classroom-timer/) holds their attention with a scene behind the countdown — while older students take 15–25 minute blocks, which the 15 minute timer page covers. Whatever the grade, the preset row and steppers set any length the timetable asks for, free and without an account."
     },
     {
+      "id": "ten-minute-classroom-uses",
+      "title": "10-minute classroom uses: group work, silent reading and writing",
+      "body": "A ten-minute block has a shape teachers recognise: long enough for students to get into the task, short enough that a visible finish line still pulls them through it. The three routines it fits best are group tasks, quiet reading and a timed writing push — and each one runs differently against the same countdown.",
+      "items": [
+        {
+          "title": "Group work with a hard stop",
+          "body": "Give each group one product for the block — a completed diagram, a sorted card set, a decision written in one sentence. Ten minutes stops the group that would otherwise talk in circles: with the ring on the wall, they can see the conversation has to end in an answer."
+        },
+        {
+          "title": "Silent reading with a target",
+          "body": "Set the block, tell the class how many pages or which section to reach by zero, and let the countdown do the pacing. Students who read fast learn to slow down and reread; students who drift have the emptying ring pulling them back to the page. No ticking, no calling out — the display carries the whole segment."
+        },
+        {
+          "title": "A writing push with a visible middle",
+          "body": "Ten minutes is enough for a first draft of one paragraph or a short response. Announce the midpoint once — when the ring is half gone, you should be past your opening line — and students start checking their own pace against the screen instead of waiting for you."
+        }
+      ]
+    },
+    {
+      "id": "projector-preset",
+      "title": "Project it and go: the 10-minute preset on this page",
+      "body": "The timer at the top of this page opens already loaded with 10:00, so getting it on the classroom screen takes under a minute: open this page on the computer plugged into the projector or whiteboard, press Fullscreen so the countdown is the only thing on the display, and press Start when the class is ready. There is nothing to install, nothing to sign into and no settings to walk through first — the preset is the whole setup. Bookmark the page and tomorrow's lesson starts from the same ready-to-run 10:00, with the label field there if you want the screen to say what the block is for.",
+      "items": [
+        "Open the page on the projector computer — 10:00 is already on the display.",
+        "Press Fullscreen: controls fade, digits and ring fill the screen.",
+        "Press Start when the task is announced; adjust by ±1 minute mid-run if the block needs it."
+      ]
+    },
+    {
+      "id": "mid-run-reminders",
+      "title": "Mid-run reminders: showing the class how much time is left",
+      "body": "You rarely need to announce the minutes yourself — the display already does it. The digits count down and the ring around them empties, so a glance from any seat answers how long is left. What helps mid-run is tying your instructions to the display rather than to clock time you keep in your head.",
+      "items": [
+        {
+          "title": "Anchor instructions to the ring",
+          "body": "Say \"when the ring passes half, move to question four\" or \"at one quarter left, start your closing sentence.\" The class then checks progress against something they can all see, and you stop being the human clock."
+        },
+        {
+          "title": "Stretch or trim without breaking the projection",
+          "body": "If the block genuinely needs more or less time, the ±1 minute controls beside the countdown adjust it mid-run. The display updates in place — the class sees the new finish line move rather than hearing an argument about it."
+        },
+        {
+          "title": "Quiet rooms still get the signal",
+          "body": "Turn Quiet mode on and the end chime drops out, but the flash at zero and the countdown mirrored in the browser tab still mark the finish — useful for shared-wall rooms, tests and reading blocks where any sound breaks the calm."
+        }
+      ]
+    },
+    {
       "id": "start",
       "title": "Press start",
       "body": "The countdown is set to 10:00 on this page. Press Start and the ring is running for your class."

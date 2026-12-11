@@ -93,6 +93,54 @@
       "body": "A 15 minute timer school rooms keep ready fits the mid-length tasks: small-group work, a full writing sprint, silent reading, a revision block before a quiz, one complete round of stations. Shorter transitions — a tidy-up, a turn-and-talk — belong to 3–5 minutes, and long independent work runs 20–30. Fifteen minutes is the middle of the school day: long enough for real work, short enough that a visible countdown still matters."
     },
     {
+      "id": "fifteen-minute-classroom-uses",
+      "title": "15-minute classroom uses: reading, quizzes and independent practice",
+      "body": "Fifteen minutes sits in the middle of the timetable: it gives work enough room to develop properly while a visible countdown still shapes the block. Three classroom routines land naturally on it, and each uses the display differently.",
+      "items": [
+        {
+          "title": "Reading with real progress",
+          "body": "A quarter of an hour takes a class into a chapter and back out with something to discuss — a passage found, a prediction made. Set the block, name the target on the label field, and let the steady emptying ring hold the room in the book instead of on the clock."
+        },
+        {
+          "title": "A short quiz with checking time",
+          "body": "Split the block out loud once: roughly ten minutes to answer, five to read back and fix. Students who finish at minute eight learn to spend the remainder checking rather than handing in a first pass, because the display shows exactly how much checking time is left."
+        },
+        {
+          "title": "Independent practice that runs itself",
+          "body": "A maths problem set, grammar practice, early-finisher work — fifteen minutes is enough for a meaningful chunk, and the countdown removes the constant \"how long have we got?\". You spend the block working with a group instead of policing the clock."
+        }
+      ]
+    },
+    {
+      "id": "projector-preset-15",
+      "title": "Project it and go: the 15-minute preset on this page",
+      "body": "The timer at the top of this page opens with 15:00 already loaded, so the whole setup is the page itself. Open it on the computer connected to the projector or whiteboard, press Fullscreen so nothing but the countdown remains on screen, and press Start when the block begins — no account, no download, no settings to configure first. The label field lets the screen announce the block for you (\"Silent reading\", \"Quiz\"), and bookmarking the page means every lesson starts from the same ready 15:00. If a class needs a different length, the minutes and seconds steppers adjust it from the preset without leaving fullscreen.",
+      "items": [
+        "Open this page on the projector computer — 15:00 is already set.",
+        "Add a label so the screen says what the block is for.",
+        "Press Fullscreen, then Start; adjust by ±1 minute mid-run if the block needs it."
+      ]
+    },
+    {
+      "id": "five-minutes-left",
+      "title": "Stage reminders: cueing the class at five minutes left",
+      "body": "A fifteen-minute block runs best when it is announced in stages, and the display makes the stages visible without you watching the clock. At two-thirds gone — ten minutes used, five left — the ring is clearly into its last third, and that is the moment for the wrap-up cue.",
+      "items": [
+        {
+          "title": "Give the five-minute instruction once, tied to the ring",
+          "body": "At the last third, say it once: \"five minutes left — finish your current question, then check your answers.\" Because the ring is already visibly one-third from empty, the cue lands as a fact on the wall rather than a warning from the front."
+        },
+        {
+          "title": "What the last five minutes are for",
+          "body": "Reading: reach the agreed stopping point and mark it. Quizzes: read back and fix. Practice: complete one final clean example and put pens down at zero. Building the stage into the block means the ending is work students expect, not a cut-off they resist."
+        },
+        {
+          "title": "The finish itself stays automatic",
+          "body": "At zero the chime plays and the display flashes, collecting the room without a call from you. In quiet rooms, Quiet mode keeps the flash and the tab-title countdown while dropping the sound — the five-minute stage and the finish both stay visible either way."
+        }
+      ]
+    },
+    {
       "id": "start",
       "title": "Start your fifteen minutes",
       "body": "The countdown is set to fifteen minutes on this page — scroll up, press Start, and open fullscreen for the projector."
