@@ -17,19 +17,24 @@ type TimerProps = {
 
 // One tool-page arc: header, headline + one sentence, the timer, the
 // sections in the approved copy's order, the FAQ, and a last action back
-// at the tool. Each page passes its own timer preset.
+// at the tool. Each page passes its own timer preset. `freshness` renders
+// the route's committed last-updated date (an honest build-time stamp from
+// lib/site-config.json), where the page's strategy commits show_last_updated.
 export function ToolPage({
   route,
   content,
   config,
   timer,
   relatedLinks,
+  freshness,
 }: NativeRouteProps & {
   timer: TimerProps;
   // Quiet related-page links rendered just under the tool (a tool_variant
   // page links to the sibling preset the frozen copy names).
   relatedLinks?: { label: string; href: string }[];
+  freshness?: boolean;
 }): ReactNode {
+  const lastUpdated = route.lastModified ?? new Date().toISOString().slice(0, 10);
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
@@ -44,6 +49,14 @@ export function ToolPage({
                 {link.label}
               </a>
             ))}
+          </p>
+        ) : null}
+        {freshness ? (
+          <p className="updated-note" style={{ margin: "var(--space-related) 0 0" }}>
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>
+              {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+            </time>
           </p>
         ) : null}
       </div>
@@ -69,6 +82,7 @@ export function FullscreenPage(props: NativeRouteProps): ReactNode {
     <ToolPage
       {...props}
       timer={{ variant: "fullscreen", initialMinutes: 10 }}
+      freshness
       relatedLinks={[{ label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") }]}
     />
   );

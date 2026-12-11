@@ -71,6 +71,7 @@ export default function CountdownTimer({
   const [fsReal, setFsReal] = useState(false);
   const [holdHint, setHoldHint] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const toolRef = useRef<HTMLDivElement | null>(null);
   const liveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -605,6 +606,38 @@ export default function CountdownTimer({
           {muted ? ui.unmute : ui.mute}
         </button>
       </div>
+
+      {/* The take-away artifact (PRD feature 9: export = the visitor copies
+          the timer link): a link that restores this timer's minutes, seconds
+          and theme. Reported to the site's own event record by trackEvent;
+          the measurement kit's data-shipsite-export mark sees the same press
+          and drops its own copy, so the step counts once. */}
+      <p className="vol share-row">
+        <button
+          type="button"
+          className="quiet-link"
+          data-shipsite-export="link"
+          onClick={() => {
+            const params = new URLSearchParams();
+            const m = Math.floor(total / 60);
+            const s = total % 60;
+            if (m) params.set("m", String(m));
+            if (s) params.set("s", String(s));
+            if (FREE_THEMES.some((t) => t.value === theme) && theme !== "plain") params.set("theme", theme);
+            const qs = params.toString();
+            const url = `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
+            trackEvent("export", { format: "link", minutes: m, seconds: s });
+            try {
+              void navigator.clipboard.writeText(url).then(() => {
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 2000);
+              }, () => undefined);
+            } catch { /* private mode: the link is in the address bar anyway */ }
+          }}
+        >
+          {copied ? ui.linkCopied : ui.copyLink}
+        </button>
+      </p>
 
       <details className="settings" open={showSettings}>
         <summary onClick={(e) => { e.preventDefault(); setShowSettings((s) => !s); }}>{ui.settings}</summary>
