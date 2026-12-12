@@ -346,7 +346,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .set { display: flex; flex-wrap: wrap; gap: var(--space-group); justify-content: center; }
 .field { display: grid; gap: 6px; justify-items: center; }
-.field > label { color: var(--dim); font-size: 0.9rem; font-weight: 600; }
+.field > label { color: var(--dim); font-size: 0.9rem; font-weight: 600; min-width: max-content; }
 /* narrow screens: the wrapping set-row can squeeze a field below its content
    width, wrapping its label ("Label (optional)") onto two lines — give each
    field the full row instead */
