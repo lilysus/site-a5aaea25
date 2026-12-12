@@ -347,6 +347,12 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .set { display: flex; flex-wrap: wrap; gap: var(--space-group); justify-content: center; }
 .field { display: grid; gap: 6px; justify-items: center; }
 .field > label { color: var(--dim); font-size: 0.9rem; font-weight: 600; }
+/* narrow screens: the wrapping set-row can squeeze a field below its content
+   width, wrapping its label ("Label (optional)") onto two lines — give each
+   field the full row instead */
+@media (max-width: 599px) {
+  .set .field { flex: 1 1 100%; }
+}
 .field select {
   appearance: none;
   background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9BAC6' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
