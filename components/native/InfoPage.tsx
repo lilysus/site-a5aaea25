@@ -16,14 +16,16 @@ function ReadingPage({ route, content, config }: NativeRouteProps): ReactNode {
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
-      <div
-        className="section-grid"
-        style={{ ...containerStyle({ paddingBlock: "var(--space-group) var(--space-section)" }), maxWidth: "72ch" }}
-      >
+      <div style={{ paddingBlock: "var(--space-group) var(--space-section)" }}>
+        <div
+          className="section-grid"
+          style={{ ...containerStyle(), maxWidth: "72ch" }}
+        >
         {content.sections.map((section) => (
           <SectionBlock key={section.id} section={section} />
         ))}
-        <FaqBlock faq={content.faq} />
+          <FaqBlock faq={content.faq} />
+        </div>
       </div>
     </PageShell>
   );
@@ -57,7 +59,8 @@ export function ContactPage({ route, content, config }: NativeRouteProps): React
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
-      <div className="contact-row" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)", width: "100%" })}>
+      <div style={{ paddingBlock: "var(--space-group) var(--space-section)" }}>
+        <div className="contact-row" style={{ ...containerStyle(), width: "100%" }}>
         <ContactForm ui={ui} />
         {whatToWrite ? (
           <div className="contact-aside" id={whatToWrite.id}>
@@ -83,6 +86,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps): React
             </ul>
           </div>
         ) : null}
+        </div>
       </div>
       {rest.map((section) => (
         <SectionBlock key={section.id} section={section} />
@@ -155,9 +159,9 @@ function ComparisonSection({ section }: { section: PageContent["sections"][numbe
 }
 
 export function PricingPage({ route, content, config }: NativeRouteProps): ReactNode {
-  // The content's own section order: plans (billing toggle + cards, each paid
-  // tier's CTA straight to its checkout), the comparison table, the trust row
-  // with the classroom photo, then the FAQ.
+  // The content's own section order: plans (billing toggle + cards; the paid
+  // tier shows a "Coming soon" marker while the site launches free first),
+  // the comparison table, the trust row with the classroom photo, the FAQ.
   const plans = content.sections.find((section) => section.id === "plans");
   const planImage = plans?.image;
   const rest = content.sections.filter((section) => section.id !== "plans");
@@ -165,7 +169,8 @@ export function PricingPage({ route, content, config }: NativeRouteProps): React
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
       <PriceView />
-      <div className="section-grid" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)" })}>
+      <div style={{ paddingBlock: "var(--space-group) var(--space-section)" }}>
+        <div className="section-grid">
         {plans ? (
           <section id={plans.id} className="section-grid" aria-label={plans.title} style={containerStyle({ width: "100%" })}>
             <h2 style={{ textWrap: "balance" }}>{plans.title}</h2>
@@ -215,7 +220,8 @@ export function PricingPage({ route, content, config }: NativeRouteProps): React
             <SectionBlock key={section.id} section={section} />
           ),
         )}
-        <FaqBlock faq={content.faq} />
+          <FaqBlock faq={content.faq} />
+        </div>
       </div>
     </PageShell>
   );

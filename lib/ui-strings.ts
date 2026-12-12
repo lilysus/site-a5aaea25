@@ -88,6 +88,7 @@ const primary = {
   planPopular: "Most popular",
   planCtaTeacher: "Get the Teacher plan",
   planCtaFree: "Start free on the homepage",
+  planComingSoon: "Coming soon",
   planCtaSchool: "Contact us",
   themeUnit: "themes",
   planFreeLabel: "Free",

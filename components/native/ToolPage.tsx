@@ -42,10 +42,13 @@ export function ToolPage({
   const lastUpdated = route.lastModified ?? new Date().toISOString().slice(0, 10);
   return (
     <PageShell config={config} currentPath={route.path}>
-      <div className="tool-head" style={containerStyle({ textAlign: "center" })}>
-        <h1 style={{ textWrap: "balance", margin: "0 auto" }}>{content.h1}</h1>
+      <div className="tool-head">
+        <div style={{ ...containerStyle(), textAlign: "center" }}>
+          <h1 style={{ textWrap: "balance", margin: "0 auto" }}>{content.h1}</h1>
+        </div>
       </div>
-      <div className="tool-wrap" style={containerStyle({})}>
+      <div className="tool-wrap">
+        <div style={containerStyle()}>
         <section id="tool" aria-label={ui.start} className="narrow-tool">
           {toolNode ?? <CountdownTimer ui={ui} {...(timer ?? {})} toolId={timer?.toolId ?? "countdown-timer"} />}
         </section>
@@ -72,6 +75,7 @@ export function ToolPage({
               </time>
             </p>
           ) : null}
+          </div>
         </div>
       </div>
       <div className="section-grid" style={{ gap: "var(--space-section)", paddingBlock: "var(--space-section) 0" }}>

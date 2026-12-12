@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/track";
@@ -9,7 +9,6 @@ export type TimerVariant = "standard" | "exam" | "sensory" | "fullscreen";
 
 const PRESETS = [1, 5, 10, 20];
 const RING_C = 754; // 2π × r 120
-import { LimitCard, type PaywallOffer } from "@/components/Paywall";
 
 const FREE_THEMES = [
   { value: "classic", label: "Plain" },
@@ -19,11 +18,10 @@ const FREE_THEMES = [
   { value: "holidays", label: "Holidays" },
 ] as const;
 
-// The five themes above are the whole free allowance (pricing contract: free
-// gets 5 starter themes; the other 19 themes, exam mode and preset saving are
-// the Teacher plan). This pseudo-value stands for everything beyond it in the
-// theme select; picking it is the moment the free visitor reaches the limit.
-const LOCKED_THEME = "more-themes";
+// The site launches free first (owner-accounts: no sign-in, no checkout, no
+// paywall anywhere on the free product), so these five themes are simply the
+// tool's themes — the select carries exactly the frozen spec's options, with
+// no locked pseudo-value beyond them.
 
 function fmt(totalSeconds: number): string {
   const s = Math.max(0, Math.ceil(totalSeconds));
@@ -60,10 +58,6 @@ export default function CountdownTimer({
   const [theme, setTheme] = useState<string>("classic");
   const [volume, setVolume] = useState(variant === "exam" ? 0 : 65);
   const [muted, setMuted] = useState(variant === "exam");
-  // The free-allowance upgrade note: shown when the visitor reaches past the
-  // free themes (selects the locked option), closable, never a modal.
-  const [showUpgrade, setShowUpgrade] = useState(false);
-  const upgradeVisibleRef = useRef(false);
   const [quiet, setQuiet] = useState(variant === "exam");
   const [kidSafe, setKidSafe] = useState(false);
   const [hideDigits, setHideDigits] = useState(false);
@@ -142,47 +136,6 @@ export default function CountdownTimer({
       /* private mode: nothing to store */
     }
   }, [minutes, seconds, rememberDuration]);
-
-  // The pricing contract's entry offer: the Teacher monthly plan is the
-  // cheapest paid way in and the card's button goes straight to its checkout.
-  // Its words live in ui-strings; the ids and href are the contract's own.
-  const teacherOffer: PaywallOffer = {
-    id: "teacher",
-    tierId: "teacher",
-    button: ui.limitOfferButton,
-    terms: ui.limitOfferTerms,
-    href: "/api/pay/checkout?plan=teacher",
-  };
-
-  // Picking the locked option is the moment the free visitor reaches the free
-  // allowance limit (pricing contract: free gets 5 starter themes). The select
-  // is controlled, so it snaps back to the current theme; the limit card
-  // explains what is beyond it, without blocking the timer.
-  const onThemeChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
-    if (e.target.value === LOCKED_THEME) {
-      // The conversion funnel reads the gate hit and the prompt view as two
-      // steps (strat-2026-12-11-c317d5d0), so picking the locked option fires
-      // limit_hit here and paywall_shown fires from the effect below once the
-      // upgrade note is actually on screen.
-      trackEvent("limit_hit", { limit: "themes", surface: "theme-select", tier: "free" });
-      setShowUpgrade(true);
-      return;
-    }
-    setTheme(e.target.value);
-    setShowUpgrade(false);
-  }, []);
-
-  // paywall_shown fires exactly once per time the note becomes visible, so the
-  // funnel step counts prompts a visitor actually saw, not renders.
-  useEffect(() => {
-    if (!showUpgrade) {
-      upgradeVisibleRef.current = false;
-      return;
-    }
-    if (upgradeVisibleRef.current) return;
-    upgradeVisibleRef.current = true;
-    trackEvent("paywall_shown", { where: "limit", surface: "theme-limit", tier: "teacher" });
-  }, [showUpgrade]);
 
   const clearTick = useCallback(() => {
     if (intervalRef.current) {
@@ -669,23 +622,16 @@ export default function CountdownTimer({
           {showTheme && (
             <div className="field">
               <label htmlFor="ct-theme">{ui.theme}</label>
-              <select id="ct-theme" data-tool-input="theme" value={theme} onChange={onThemeChange}>
+              <select
+                id="ct-theme"
+                data-tool-input="theme"
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+              >
                 {FREE_THEMES.map((t) => (
                   <option key={t.value} value={t.value}>{t.label}</option>
                 ))}
-                <option value={LOCKED_THEME}>{ui.themeLockedOption}</option>
               </select>
-              {showUpgrade && (
-                <LimitCard
-                  offer={teacherOffer}
-                  title={ui.upgradeTitle}
-                  limit={{ free: 5, paid: 24, unit: ui.themeUnit }}
-                  freeLabel={ui.planFreeLabel}
-                  paidLabel={ui.planTeacherName}
-                  workaround={ui.upgradeFreeNote}
-                  id="theme-limit-card"
-                />
-              )}
             </div>
           )}
           <label>

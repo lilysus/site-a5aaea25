@@ -7,15 +7,7 @@
     {
       "label": "Start free on the homepage",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get the Teacher plan",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "teacher",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
@@ -124,7 +116,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout by Stripe. Cancel anytime."
+      "body": "The Teacher plan is coming soon. When subscriptions open, checkout runs through Stripe and a plan can be cancelled anytime."
     }
   ],
   "faq": [

@@ -49,7 +49,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const allLinks = [...config.nav, ...(config.navGroups ?? []).flatMap((group) => group.items)];
   return (
     <header className="site-header">
-      <div className="ss-container bar">
+      <div className="bar">
         <a className="brand" href={resolveHref("/", [])}>
           {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -86,7 +86,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="site-footer">
-      <div className="ss-container" style={{ display: "grid", gap: "var(--space-group)" }}>
+      <div className="footer-inner" style={{ display: "grid", gap: "var(--space-group)" }}>
         <div className="footer-grid">
           {(config.footerGroups ?? []).map((group) => (
             <div key={group.title}>

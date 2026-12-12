@@ -16,9 +16,10 @@ export type PlanItem = {
 
 // The pricing page's plan cards. The billing toggle switches which Teacher
 // card shows (yearly by default, the contract's default billing); both stay
-// in the HTML, one hidden, so either set is reachable. Every paid card's call
-// to action goes straight to that tier's own checkout, never to a pricing
-// page, and the school plan quotes by email on the contact page.
+// in the HTML, one hidden, so either set is reachable. The site launches
+// free first (owner-accounts free_first_entry_points): the Teacher plan
+// carries a "Coming soon" marker, not a buy control, and the school plan
+// quotes by email on the contact page.
 export default function PricingCards({ items, ui }: { items: PlanItem[]; ui: UiStrings }): ReactNode {
   const [billing, setBilling] = useState<"year" | "month">("year");
   const free = items.find((item) => item.title === "Free");
@@ -59,14 +60,7 @@ export default function PricingCards({ items, ui }: { items: PlanItem[]; ui: UiS
             </p>
             <p className="price-terms">{monthly.terms}</p>
             <p className="plan-body">{monthly.body}</p>
-            <a
-              className="btn btn-primary plan-cta"
-              href="/api/pay/checkout?plan=teacher"
-              data-shipsite-checkout
-              data-product="teacher"
-            >
-              {ui.planCtaTeacher}
-            </a>
+            <p className="plan-soon">{ui.planComingSoon}</p>
           </article>
         ) : null}
         {yearly ? (
@@ -79,14 +73,7 @@ export default function PricingCards({ items, ui }: { items: PlanItem[]; ui: UiS
             </p>
             <p className="price-terms">{yearly.terms}</p>
             <p className="plan-body">{yearly.body}</p>
-            <a
-              className="btn btn-primary plan-cta"
-              href="/api/pay/checkout?plan=teacher-annual"
-              data-shipsite-checkout
-              data-product="teacher-annual"
-            >
-              {ui.planCtaTeacher}
-            </a>
+            <p className="plan-soon">{ui.planComingSoon}</p>
           </article>
         ) : null}
       </div>
