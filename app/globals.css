@@ -524,11 +524,22 @@ input[type="range"] { accent-color: var(--accent); width: min(220px, 100%); }
      the row fits one line */
   .tool[data-timer-panel]:not(.fake-fs) > .tool-actions { order: 3; }
   .tool[data-timer-panel]:not(.fake-fs) > .example-row { justify-content: center; }
+  /* the whole loop fits the first screen at 1440x900 (inputs, digits, start,
+     volume, share link above the fold): tighter rhythm, dial at 256 */
+  .tool[data-timer-panel]:not(.fake-fs) { gap: 16px; padding: 24px 28px; }
+  .tool[data-timer-panel]:not(.fake-fs) .dial { width: min(100%, 256px); }
+  .tool-head { padding-block: 18px 0; }
 }
 
 /* the tool's small print, volume and settings live in one compact block */
 .tool-notes { display: grid; gap: 10px var(--space-group); justify-items: center; }
 .tool-notes .tool-hint { max-width: 60ch; }
+
+/* volume: label, slider, value and mute on one compact line */
+.tool-notes .vol { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; }
+.tool-notes .vol > label { margin: 0; }
+.tool-notes .vol input[type="range"] { width: 170px; }
+.tool-notes .vol > output { min-width: 2.4em; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* home and every tool page centre the card exactly as the comp draws it */
 .narrow-tool { width: 100%; max-width: 760px; margin: 0 auto; }

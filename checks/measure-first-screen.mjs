@@ -4,7 +4,7 @@
 import { chromium } from "playwright";
 
 const URL = process.env.SHIPSITE_URL || "http://localhost:4173";
-const ROUTES = ["/", "/fullscreen/", "/5-minute-timer/", "/exam-timer/", "/sensory-timer/"];
+const ROUTES = ["/", "/fullscreen/", "/5-minute-timer/", "/10-minute-timer/", "/15-minute-timer/", "/exam-timer/", "/sensory-timer/", "/themed-classroom-timer/"];
 const browser = await chromium.launch();
 const results = [];
 let allOk = true;
@@ -22,7 +22,7 @@ for (const width of [1440, 390]) {
       const outB = out ? out.getBoundingClientRect() : null;
       const btn = panel.querySelector("button.btn-primary");
       const btnB = btn ? btn.getBoundingClientRect() : null;
-      const input = document.querySelector('[data-tool-input="m"]');
+      const input = document.querySelector('[data-tool-input="minutes"]');
       const inputB = input ? input.getBoundingClientRect() : null;
       const share = (b.height * b.width) / (window.innerWidth * window.innerHeight);
       return {
@@ -43,5 +43,5 @@ for (const width of [1440, 390]) {
 await browser.close();
 const bad = results.filter((r) => !r.ok).map((r) => `${r.route}@${r.width} share=${r.toolShare}`).join("; ");
 const minShare = Math.min(...results.map((r) => r.toolShare));
-console.log("MEASURE", JSON.stringify({ name: "tool dominates first screen", ok: allOk, unit: "ratio", value: minShare, detail: `10 route/width checks; min toolShare ${minShare}` + (bad ? `; failed: ${bad}` : "") }));
+console.log("MEASURE", JSON.stringify({ name: "tool dominates first screen", ok: allOk, unit: "ratio", value: minShare, detail: `16 route/width checks; min toolShare ${minShare}` + (bad ? `; failed: ${bad}` : "") }));
 process.exit(allOk ? 0 : 1);

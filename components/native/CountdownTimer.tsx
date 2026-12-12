@@ -337,6 +337,24 @@ export default function CountdownTimer({
     };
   }, [fakeFs]);
 
+  // One atomic set for the example button: minutes and seconds must come from
+  // the same moment. Two setPart calls in one handler would compute the second
+  // call's duration from the first render's stale closure and push a wrong
+  // total into reset() and the share link.
+  const setBoth = (m: number, s: number) => {
+    if (status === "running" || status === "paused") return;
+    const mm = Math.max(0, Math.min(180, Math.floor(Number.isFinite(m) ? m : 0)));
+    const ss = Math.max(0, Math.min(59, Math.floor(Number.isFinite(s) ? s : 0)));
+    setMinutes(mm);
+    setSeconds(ss);
+    const d = mm * 60 + ss;
+    if (d > 0) {
+      setTotal(d);
+      setRemaining(d);
+      setStatus("ready");
+    }
+  };
+
   const setPart = (which: "m" | "s", raw: number) => {
     if (status === "running" || status === "paused") return;
     const max = which === "m" ? 180 : 59;
@@ -408,7 +426,7 @@ export default function CountdownTimer({
       // reports task_complete when it ends. Never reported on page load.
       data-state={status === "ready" ? "idle" : status === "running" && !live ? "working" : "success"}
       data-theme={theme}
-      data-running={status === "running" ? "true" : undefined}
+      data-running={status === "running" ? "true" : "false"}
       aria-label={toolId === "theme-timer" ? "Themed classroom countdown timer" : "Classroom countdown timer"}
       role="region"
     >
@@ -432,7 +450,7 @@ export default function CountdownTimer({
           type="button"
           className="example-link"
           data-shipsite-example
-          onClick={() => { setPart("m", 5); setPart("s", 0); setLabel("Reading circle"); }}
+          onClick={() => { setBoth(5, 0); setLabel("Reading circle"); }}
         >
           {ui.loadExample}
         </button>
@@ -643,7 +661,13 @@ export default function CountdownTimer({
           </label>
           {variant === "exam" && (
             <label>
-              <input type="checkbox" checked={quiet} onChange={(e) => setQuiet(e.target.checked)} />
+              <input type="checkbox" checked={quiet} onChange={(e) => {
+                // quiet mode is "no chime": checking it mutes, unchecking it
+                // hands the alarm (and its volume control) back
+                const q = e.target.checked;
+                setQuiet(q);
+                setMuted(q);
+              }} />
               {ui.quietMode}
             </label>
           )}

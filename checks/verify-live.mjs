@@ -1,271 +1,472 @@
+// The site's real-use gate. verify_live runs this in Chromium and WebKit
+// against the deployed origin (SHIPSITE_URL), driving every control a
+// visitor can use on every tool page: presets, label, minutes/seconds and
+// their steppers, theme select, start/pause/resume (the play control twice),
+// hold-to-stop, kid-safe hold, fullscreen, alarm volume, mute, quiet mode
+// (exam page), the worked example, the copy-link export (round-tripped in a
+// fresh page), the themed scenes, the contact form, and every info page.
+// Overflow is measured at every page and both widths; the core flow repeats
+// at phone size (390x844, isMobile, touch, no WebGPU on chromium).
 import { chromium, webkit } from "playwright";
 
-const BASE = process.env.SHIPSITE_URL || "http://localhost:4173/";
-const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
-const pages = ["/", "/fullscreen/", "/5-minute-timer/", "/exam-timer/", "/sensory-timer/"];
-const controls = [];
+const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/+$/, "");
+const KIND = process.env.SHIPSITE_BROWSER || "chromium";
+// A localhost static copy has no Worker, so same-origin POSTs to /api/ can
+// never answer there; they stay checked on every deployed origin.
+const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(BASE);
+
+const COUNTDOWN_PAGES = ["/", "/fullscreen/", "/5-minute-timer/", "/10-minute-timer/", "/15-minute-timer/", "/exam-timer/"];
+const THEME_PAGES = ["/sensory-timer/", "/themed-classroom-timer/"];
+const INFO_PAGES = ["/pricing/", "/privacy/", "/terms/", "/refund-policy/", "/cookies/", "/refund/"];
+
 const consoleErrors = [];
 const failedRequests = [];
 const overflow = [];
+const controls = [];
 let failures = 0;
 
 function record(name, ok, detail) {
-  controls.push({ name, ok, detail: String(detail).slice(0, 140) });
   if (!ok) failures++;
-  console.error("STEP " + name + " " + (ok ? "ok" : "FAIL") + " " + String(detail).slice(0, 80));
+  controls.push({ name, ok, detail: String(detail ?? "").slice(0, 140) });
 }
 
-async function drive(page, route, isPhoneLike) {
-  const tag = route || "page";
-  console.error("ROUTE " + tag + (isPhoneLike ? " [phone]" : ""));
-  try {
-  await page.goto(BASE.replace(/\/$/, "") + route, { waitUntil: "load" });
-  const tool = page.locator('[data-capability="countdown-timer"]').first();
+function watch(page, tag) {
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    const t = m.text();
+    if (t.includes("Report Only") || t.includes("report-only")) return;
+    // a localhost static copy has no Worker, so POST /api/ answers 501 and the
+    // browser logs it; the deployed origin runs the Worker and stays checked
+    if (LOCAL && t.includes("501") && t.includes("Failed to load resource")) return;
+    consoleErrors.push(`${tag}: ${t.slice(0, 140)}`);
+  });
+  page.on("pageerror", (e) => consoleErrors.push(`${tag}: ${String(e).slice(0, 140)}`));
+  page.on("requestfailed", (r) => {
+    if (!r.url().startsWith(BASE)) return;
+    if (LOCAL && r.url().startsWith(BASE + "/api/")) return;
+    failedRequests.push(`${tag}: ${r.url().slice(0, 120)}`);
+  });
+  page.on("response", (r) => {
+    if (!r.url().startsWith(BASE) || r.status() < 400) return;
+    if (LOCAL && r.url().startsWith(BASE + "/api/")) return;
+    failedRequests.push(`${tag}: ${r.status()} ${r.url().slice(0, 120)}`);
+  });
+}
+
+async function overflowCheck(page, route, width) {
+  const dims = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: window.innerWidth }));
+  if (dims.sw > dims.vw + 1) overflow.push(`${route}@${width}: scrollWidth ${dims.sw} > ${dims.vw}`);
+}
+
+const digitsOf = (scope) => scope.locator("[data-timer-output]").innerText();
+const runningOf = (scope) => scope.locator('[data-capability]:not([data-capability=""])').first();
+
+async function driveCountdown(page, route) {
+  const tag = `cd:${route}`;
+  await page.goto(BASE + route, { waitUntil: "networkidle" });
+  const tool = page.locator('[data-capability="countdown-timer"]');
   await tool.waitFor({ state: "visible", timeout: 15000 });
+  // the label/theme/volume controls live in the settings drawer — open it the
+  // way a visitor does
+  await tool.locator("details.settings summary").click();
 
-  // Preset: pick 5 minutes, check the minutes readout follows
-  await tool.locator('.presets button', { hasText: "5" }).first().click();
-  const mins = await tool.locator("#ct-minutes").inputValue();
-  record(tag + ":preset-5min", mins.trim() === "5", `minutes readout=${mins.trim()}`);
+  // label field (settings area input bound by the tool's hook contract)
+  await tool.locator('[data-tool-input="label"]').fill("Reading time");
+  const lab = await page.locator("#ct-label").inputValue();
+  record(tag + ":label", lab === "Reading time", `label="${lab}"`);
 
-  // Label field reflects what is typed
-  await tool.locator("#ct-label").fill("Reading time");
-  const lbl = await tool.locator('[data-tool-input="label"]').inputValue();
-  record(tag + ":label", lbl === "Reading time", `label=${lbl}`);
+  // presets by mouse and by keyboard (preset sets differ per keyword page)
+  const five = tool.locator(".presets button", { hasText: /^5\b/ });
+  const presetBtn = (await five.count()) ? five.first() : tool.locator(".presets button").nth(1);
+  const presetNum = parseInt((await presetBtn.innerText()).trim(), 10);
+  let mins;
+  await presetBtn.click();
+  mins = await page.locator("#ct-minutes").inputValue();
+  record(tag + ":preset", mins === String(presetNum), `minutes=${mins} (preset ${presetNum})`);
+  const ten = tool.locator(".presets button", { hasText: /^10\b/ });
+  const kbBtn = (await ten.count()) ? ten.first() : tool.locator(".presets button").first();
+  const kbNum = parseInt((await kbBtn.innerText()).trim(), 10);
+  await kbBtn.focus();
+  await page.keyboard.press("Enter");
+  mins = await page.locator("#ct-minutes").inputValue();
+  record(tag + ":preset-keyboard", mins === String(kbNum), `minutes=${mins} (preset ${kbNum})`);
 
-  // Per-digit steppers (only where the seconds field exists)
-  if (await tool.locator("#ct-seconds").count()) {
-    const plusBtn = tool.locator(".field:has(#ct-seconds) button").nth(1);
-    await plusBtn.click();
-    const secs = await tool.locator("#ct-seconds").inputValue();
-    record(tag + ":stepper-seconds", secs.trim() === "1", `seconds readout=${secs.trim()}`);
-    await tool.locator(".field:has(#ct-seconds) button").first().click();
+  // seconds steppers: put seconds at a nonzero base, then − and + must both move it
+  const secField = page.locator("#ct-seconds");
+  await secField.fill("30");
+  const secBefore = Number(await secField.inputValue());
+  const steppers = tool.locator(".field:has(#ct-seconds) button");
+  await steppers.first().click(); // −
+  const secDown = Number(await secField.inputValue());
+  await steppers.last().click(); // +
+  const secAfter = Number(await secField.inputValue());
+  record(tag + ":steppers", secBefore === 30 && secDown === 29 && secAfter === 30, `−: ${secBefore}→${secDown}, then +: →${secAfter}`);
+
+  // theme select inside the settings drawer (opened above). The exam page
+  // ships quiet-only and renders no theme select by design.
+  const hasTheme = (await page.locator("#ct-theme").count()) > 0;
+  if (hasTheme) {
+    await page.locator("#ct-theme").selectOption("ocean");
+    const theme = await page.locator("#ct-theme").inputValue();
+    record(tag + ":theme", theme === "ocean", `theme=${theme}`);
+  } else {
+    record(tag + ":theme", true, "no theme select on this page (quiet exam timer)");
   }
 
-  // Theme select where present
-  const theme = tool.locator("#ct-theme");
-  if (await theme.count()) {
-    await theme.selectOption("ocean");
-    const v = await theme.inputValue();
-    record(tag + ":theme", v === "ocean", `theme=${v}`);
+  // alarm volume + mute (exam page ships quiet, so its slider is disabled)
+  if (route === "/exam-timer/") {
+    const disabled = await page.locator("#ct-vol").isDisabled();
+    record(tag + ":exam-quiet", disabled, `slider disabled while quiet=${disabled}`);
+    await tool.locator("details.settings label", { hasText: /quiet/i }).locator("input").click();
+    const nowEnabled = !(await page.locator("#ct-vol").isDisabled());
+    record(tag + ":quiet-off", nowEnabled, `slider enabled after unchecking quiet=${nowEnabled}`);
+    await page.locator("#ct-vol").fill("40");
+    const vol = (await page.locator('output[for="ct-vol"]').innerText()).trim();
+    record(tag + ":volume", vol === "40", `volume=${vol}`);
+  } else {
+    await page.locator("#ct-vol").fill("40");
+    const vol = (await page.locator('output[for="ct-vol"]').innerText()).trim();
+    record(tag + ":volume", vol === "40", `volume=${vol}`);
+    const mute = tool.locator(".quiet-link").first();
+    await mute.click();
+    let pressed = await mute.getAttribute("aria-pressed");
+    record(tag + ":mute", pressed === "true", `aria-pressed=${pressed}`);
+    await mute.click();
+    pressed = await mute.getAttribute("aria-pressed");
+    record(tag + ":unmute", pressed === "false", `aria-pressed=${pressed}`);
   }
 
-  // Start -> running, countdown decreasing, label reads Pause
-  await tool.locator("button.btn-primary").click();
-  await page.waitForTimeout(400);
-  const statusRunning = await tool.locator(".status span, [class*=status] span").first().innerText();
-  const primaryText = (await tool.locator("button.btn-primary").innerText()).trim();
-  record(tag + ":start", /run|pause/i.test(statusRunning + primaryText), `status="${statusRunning}" primary="${primaryText}"`);
-  // The digits live in [data-timer-output]; the sensory variant may hide them,
-  // in which case the depleting ring's dash offset is the live readout.
-  const digitsSel = "[data-timer-output]";
-  const ringSel = "svg circle.fill";
-  let t1 = await tool.locator(digitsSel).innerText().catch(() => "");
-  let r1 = await tool.locator(ringSel).getAttribute("stroke-dashoffset").catch(() => "");
-  await page.waitForTimeout(1300);
-  let t2 = await tool.locator(digitsSel).innerText().catch(() => "");
-  let r2 = await tool.locator(ringSel).getAttribute("stroke-dashoffset").catch(() => "");
-  t1 = t1.trim(); t2 = t2.trim();
-  const ticked = (t1 !== "" && t1 !== t2) || (r1 !== r2);
-  record(tag + ":countdown-ticks", ticked, `${t1} -> ${t2} ring ${r1}->${r2}`);
+  // the worked example restores a real classroom use (5 min, Reading circle)
+  await tool.locator("[data-shipsite-example]").click();
+  mins = await page.locator("#ct-minutes").inputValue();
+  const exLabel = (await tool.locator(".timer-label").innerText()).trim();
+  record(tag + ":example", mins === "5" && /reading circle/i.test(exLabel), `minutes=${mins} label="${exLabel}"`);
 
-  // Pause -> paused, label switches back to Start/Resume
-  await tool.locator("button.btn-primary").click();
-  await page.waitForTimeout(300);
-  const pausedText = (await tool.locator("button.btn-primary").innerText()).trim();
-  const p1 = await tool.locator("[class*=readout], [class*=time]").first().innerText().catch(() => "");
-  await page.waitForTimeout(1200);
-  const p2 = await tool.locator("[class*=readout], [class*=time]").first().innerText().catch(() => "");
-  record(tag + ":pause", /start|resume/i.test(pausedText) && p1 === p2, `primary="${pausedText}" frozen=${p1 === p2}`);
+  // fullscreen: engaged for real, or the CSS overlay on engines that refuse.
+  // fsReal settles on the fullscreenchange event, and React commits the
+  // pressed state one tick later — so the wait must cover both, not just the
+  // document state the instant the click returns.
+  const fsEngaged = () => {
+    const btn = [...document.querySelectorAll("button")].find((b) => /fullscreen/i.test(b.textContent || ""));
+    return (
+      !!(document.fullscreenElement || document.querySelector(".fake-fs")) &&
+      btn != null &&
+      btn.getAttribute("aria-pressed") === "true"
+    );
+  };
+  const fsBtn = tool.locator("button.btn-secondary", { hasText: /fullscreen/i });
+  await fsBtn.click();
+  await page.waitForFunction(fsEngaged, null, { timeout: 4000 }).catch(() => {});
+  let fs = await page.evaluate(fsEngaged);
+  const fsPressed = await fsBtn.getAttribute("aria-pressed");
+  record(tag + ":fullscreen", fs && fsPressed === "true", `engaged=${fs} pressed=${fsPressed}`);
+  const fsExited = () => {
+    const btn = [...document.querySelectorAll("button")].find((b) => /fullscreen/i.test(b.textContent || ""));
+    return (
+      !(document.fullscreenElement || document.querySelector(".fake-fs")) &&
+      btn != null &&
+      btn.getAttribute("aria-pressed") === "false"
+    );
+  };
+  await fsBtn.click();
+  await page.waitForFunction(fsExited, null, { timeout: 4000 }).catch(() => {});
+  fs = await page.evaluate(fsExited);
+  const fsAfter = await fsBtn.getAttribute("aria-pressed");
+  record(tag + ":fullscreen-exit", fs && fsAfter === "false", `engaged=${fs} pressed=${fsAfter}`);
 
-  // Fullscreen toggles (Chromium uses the real API; WebKit may take the overlay)
-  const fsBtn = tool.locator("button", { hasText: /fullscreen/i }).first();
-  if (await fsBtn.count()) {
-    await fsBtn.click();
-    await page.waitForTimeout(500);
-    const inFs = await page.evaluate(() => !!document.fullscreenElement || !!document.querySelector(".tool.fake-fs"));
-    record(tag + ":fullscreen", inFs, `fullscreenElement or overlay=${inFs}`);
-    await page.keyboard.press("Escape").catch(() => {});
-    await page.waitForTimeout(400);
-    const gone = () => page.evaluate(() => !document.fullscreenElement && !document.querySelector(".tool.fake-fs"));
-    let exited = await gone();
-    if (!exited) { const b2 = tool.locator("button", { hasText: /fullscreen|exit/i }).first(); if (await b2.count()) await b2.click(); await page.waitForTimeout(300); }
-    record(tag + ":exit-fullscreen", await gone(), "escaped/exit");
-  }
-
-  // Volume slider + mute. The exam variant starts muted with quiet mode on
-  // (silent exam alarm), so take the real visitor path first: unmute, then
-  // uncheck quiet mode in settings, before the slider is enabled.
-  const vol = tool.locator("#ct-vol");
-  if (await vol.count()) {
-    const muteBtn = tool.locator(".quiet-link").first();
-    if (await muteBtn.count() && (await muteBtn.getAttribute("aria-pressed")) === "true") {
-      await muteBtn.click();
-      const pressed = await muteBtn.getAttribute("aria-pressed");
-      record(tag + ":unmute", pressed === "false", `aria-pressed=${pressed}`);
-    }
-    const quietBox = tool.locator("label").filter({ hasText: /quiet/i }).locator('input[type="checkbox"]').first();
-    if (await quietBox.count() && await quietBox.isChecked()) {
-      const settingsBtn = tool.locator("details.settings summary");
-      if (await settingsBtn.count()) {
-        await settingsBtn.click();
-        await quietBox.click();
-        await settingsBtn.click();
+  // copy-link export: round-trip the link in a fresh page (chromium desktop)
+  if (KIND === "chromium") {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+    const shareBtn = tool.locator('[data-shipsite-export="link"]');
+    await shareBtn.click();
+    // the copy is an async clipboard write; poll briefly instead of racing it
+    let link = "";
+    for (let i = 0; i < 8 && !/^https?:/.test(link); i++) {
+      await page.waitForTimeout(250);
+      try {
+        link = await page.evaluate(() => navigator.clipboard.readText());
+      } catch {
+        link = "";
       }
     }
-    await page.waitForTimeout(200);
-    if (await vol.isDisabled()) {
-      record(tag + ":volume", false, "volume slider still disabled after unmuting");
+    if (/^https?:/.test(link)) {
+      const fresh = await page.context().newPage();
+      await fresh.goto(link, { waitUntil: "networkidle" });
+      const fm = await fresh.locator("#ct-minutes").inputValue();
+      let ft = "classic";
+      if (hasTheme) ft = await fresh.locator("#ct-theme").inputValue();
+      record(tag + ":share-roundtrip", fm === "5" && (!hasTheme || ft === "ocean"), `link=${link.slice(0, 80)} minutes=${fm} theme=${ft}`);
+      await fresh.close();
     } else {
-      await vol.fill("40");
-      const shown = await tool.locator("output[for=ct-vol]").innerText();
-      record(tag + ":volume", shown.trim() === "40", `volume output=${shown.trim()}`);
-    }
-    if (await muteBtn.count()) {
-      await muteBtn.click();
-      const pressed = await muteBtn.getAttribute("aria-pressed");
-      record(tag + ":mute", pressed === "true", `aria-pressed=${pressed}`);
-      await muteBtn.click();
+      record(tag + ":share-roundtrip", false, `clipboard empty (link="${link.slice(0, 60)}")`);
     }
   }
 
-  // Settings (kid-safe toggle)
-  const settings = tool.locator("details.settings summary");
-  if (await settings.count()) {
-    await settings.click();
-    const kid = tool.locator('input[type="checkbox"]').first();
-    if (await kid.count()) {
-      const before = await kid.isChecked();
-      await kid.click();
-      record(tag + ":kidsafe-toggle", (await kid.isChecked()) !== before, "kid-safe checkbox toggles");
-    }
+  // the run: start → pause → frozen → resume → hold-to-stop
+  await tool.locator("button.btn-primary").click();
+  let running = await tool.getAttribute("data-running");
+  let btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  record(tag + ":start", running === "true" && /pause/i.test(btnText), `running=${running} label="${btnText.replace(/\n/g, " ")}"`);
+  const d1 = await digitsOf(tool);
+  await page.waitForTimeout(1200);
+  const d2 = await digitsOf(tool);
+  record(tag + ":digits-tick", d1 !== d2, `${d1} → ${d2}`);
+  await tool.locator("button.btn-primary").click();
+  btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  running = await tool.getAttribute("data-running");
+  const f1 = await digitsOf(tool);
+  await page.waitForTimeout(900);
+  const f2 = await digitsOf(tool);
+  record(tag + ":pause", running === "false" && /resume/i.test(btnText) && f1 === f2, `running=${running} label="${btnText.replace(/\n/g, " ")}" ${f1}`);
+  await tool.locator("button.btn-primary").click();
+  running = await tool.getAttribute("data-running");
+  record(tag + ":resume", running === "true", `running=${running}`);
+
+  const stopBtn = tool.locator("button.stop-label");
+  const box = await stopBtn.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(900);
+  await page.mouse.up();
+  running = await tool.getAttribute("data-running");
+  btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  record(tag + ":hold-stop", running === "false" && /^start/i.test(btnText), `running=${running} label="${btnText.replace(/\n/g, " ")}"`);
+
+  // kid-safe hold: a short press must NOT stop, the long hold does (1500ms).
+  // Re-acquire the box each press: the early-release hint can shift the row.
+  await tool.locator("details.settings label", { hasText: /kid/i }).locator("input").check();
+  await tool.locator("button.btn-primary").click();
+  let holdBox = await stopBtn.boundingBox();
+  await page.mouse.move(holdBox.x + holdBox.width / 2, holdBox.y + holdBox.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(700);
+  await page.mouse.up();
+  const shortPress = await tool.getAttribute("data-running");
+  holdBox = await stopBtn.boundingBox();
+  await page.mouse.move(holdBox.x + holdBox.width / 2, holdBox.y + holdBox.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(2300);
+  await page.mouse.up();
+  let longHold = await tool.getAttribute("data-running");
+  for (let i = 0; i < 10 && longHold !== "false"; i++) {
+    await page.waitForTimeout(150);
+    longHold = await tool.getAttribute("data-running");
   }
+  record(tag + ":kidsafe-hold", shortPress === "true" && longHold === "false", `short=${shortPress} long=${longHold}`);
+  await tool.locator("details.settings label", { hasText: /kid/i }).locator("input").uncheck();
 
-  // Keyboard: focus a preset and activate with Space
-  // Example control: fills the label and a real classroom duration
-  if (await tool.locator("[data-shipsite-example]").count()) {
-    await tool.locator("[data-shipsite-example]").click();
-    const exMins = Number(await tool.locator("#ct-minutes").inputValue());
-    const exLabel = (await tool.locator(".timer-label").innerText()).trim();
-    if (exMins !== 5 || !/reading circle/i.test(exLabel)) throw new Error(`example failed: m=${exMins} label="${exLabel}"`);
-  }
+  // first screen: input, primary, digits, volume and export stay in view at
+  // 1440x900. Earlier clicks may have scrolled the page (the settings drawer
+  // sits below the fold), so measure from the top like a fresh visitor.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const inView = await page.evaluate(() => {
+    const sel = ['[data-tool-input="minutes"]', "button.btn-primary", "[data-timer-output]", "#ct-vol", '[data-shipsite-export="link"]'];
+    return sel.map((s) => {
+      const el = document.querySelector(s);
+      if (!el) return { s, missing: true };
+      const b = el.getBoundingClientRect();
+      return { s, bottom: Math.round(b.bottom), top: Math.round(b.top) };
+    });
+  });
+  const vh = await page.evaluate(() => window.innerHeight);
+  const off = inView.filter((x) => x.missing || x.bottom > vh + 1 || x.top < -1);
+  record(tag + ":first-screen", off.length === 0, off.length ? off.map((x) => x.s + "@" + (x.bottom ?? "missing")).join(", ") : "all in view");
+  await overflowCheck(page, route, 1440);
+}
 
-  const kbPreset = tool.locator(".presets button").first();
-  await kbPreset.focus();
-  await page.keyboard.press("Space");
-  const kbMins = await tool.locator("#ct-minutes").inputValue();
-  record(tag + ":keyboard-preset", !!kbMins, `after Space minutes=${kbMins.trim()}`);
+async function driveTheme(page, route) {
+  const tag = `tt:${route}`;
+  await page.goto(BASE + route, { waitUntil: "networkidle" });
+  const tool = page.locator('[data-capability="theme-timer"]');
+  await tool.waitFor({ state: "visible", timeout: 15000 });
 
-  // Stop (hold) returns to ready. Resume first if the earlier pause left the
-  // timer paused: hold-to-stop only works on a running timer.
-  const stop = tool.locator("button.stop-label").first();
-  if (await stop.count()) {
-    const primaryNow = (await tool.locator("button.btn-primary").innerText()).trim();
-    if (/resume/i.test(primaryNow)) { await tool.locator("button.btn-primary").click(); await page.waitForTimeout(300); }
-    const box = await stop.boundingBox();
-    if (!box) { record(tag + ":hold-stop", false, "stop button not visible to hold"); }
-    else
+  // scene select drives stage and the label above the digits
+  await tool.locator("#tt-theme").selectOption("ocean");
+  const scene = await tool.locator("#tt-theme").inputValue();
+  const stageTheme = await tool.locator("[data-theme-stage]").getAttribute("data-theme");
+  const stageLabel = (await tool.locator(".timer-label").innerText()).trim();
+  record(tag + ":scene", scene === "ocean" && stageTheme === "ocean" && /ocean/i.test(stageLabel), `scene=${scene} stage=${stageTheme} label="${stageLabel}"`);
+
+  await page.locator("#tt-minutes").fill("1");
+  await page.locator("#tt-seconds").fill("30");
+  const set1 = (await digitsOf(tool)).trim();
+  record(tag + ":set", set1 === "01:30", `digits=${set1}`);
+
+  await tool.locator("button.btn-primary").click();
+  let running = await tool.getAttribute("data-running");
+  let btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  record(tag + ":start", running === "true" && /pause/i.test(btnText), `running=${running} label="${btnText.replace(/\n/g, " ")}"`);
+  const d1 = await digitsOf(tool);
+  await page.waitForTimeout(1200);
+  const d2 = await digitsOf(tool);
+  record(tag + ":digits-tick", d1 !== d2, `${d1} → ${d2}`);
+  await tool.locator("button.btn-primary").click();
+  btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  running = await tool.getAttribute("data-running");
+  const f1 = await digitsOf(tool);
+  await page.waitForTimeout(900);
+  const f2 = await digitsOf(tool);
+  record(tag + ":pause", running === "false" && /resume/i.test(btnText) && f1 === f2, `running=${running} label="${btnText.replace(/\n/g, " ")}" ${f1}`);
+  await tool.locator("button.btn-primary").click();
+  running = await tool.getAttribute("data-running");
+  record(tag + ":resume", running === "true", `running=${running}`);
+  await tool.locator("button.btn-secondary").click();
+  running = await tool.getAttribute("data-running");
+  btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  const reset = (await digitsOf(tool)).trim();
+  record(tag + ":stop", running === "false" && /^start/i.test(btnText) && reset === "01:30", `running=${running} digits=${reset}`);
+
+  const inView = await page.evaluate(() => {
+    const sel = ['[data-tool-input="minutes"]', '[data-tool-input="seconds"]', "button.btn-primary", "[data-timer-output]", "#tt-theme"];
+    return sel.map((s) => {
+      const el = document.querySelector(s);
+      if (!el) return { s, missing: true };
+      const b = el.getBoundingClientRect();
+      return { s, bottom: Math.round(b.bottom), top: Math.round(b.top) };
+    });
+  });
+  const vh = await page.evaluate(() => window.innerHeight);
+  const off = inView.filter((x) => x.missing || x.bottom > vh + 1 || x.top < -1);
+  record(tag + ":first-screen", off.length === 0, off.length ? off.map((x) => x.s + "@" + (x.bottom ?? "missing")).join(", ") : "all in view");
+  await overflowCheck(page, route, 1440);
+}
+
+async function coreFlow(page, route, width) {
+  const tag = `ph:${route}`;
+  await page.goto(BASE + route, { waitUntil: "networkidle" });
+  const cdTool = page.locator('[data-capability="countdown-timer"]');
+  const tool = (await cdTool.count()) ? cdTool : page.locator('[data-capability]:not([data-capability=""])').first();
+  await tool.waitFor({ state: "visible", timeout: 15000 });
+  const isTheme = (await tool.getAttribute("data-capability")) === "theme-timer";
+  const mSel = isTheme ? "#tt-minutes" : "#ct-minutes";
+  const sSel = isTheme ? "#tt-seconds" : "#ct-seconds";
+  await page.locator(mSel).fill("0");
+  await page.locator(sSel).fill("8");
+  await tool.locator("button.btn-primary").click();
+  let running = await tool.getAttribute("data-running");
+  let btnText = (await tool.locator("button.btn-primary").innerText()).trim();
+  record(tag + ":start", running === "true" && /pause/i.test(btnText), `running=${running} label="${btnText.replace(/\n/g, " ")}"`);
+  await page.waitForTimeout(1100);
+  const d1 = await digitsOf(tool);
+  await page.waitForTimeout(1100);
+  const d2 = await digitsOf(tool);
+  record(tag + ":digits-tick", d1 !== d2, `${d1} → ${d2}`);
+  await tool.locator("button.btn-primary").click();
+  const f1 = await digitsOf(tool);
+  await page.waitForTimeout(900);
+  const f2 = await digitsOf(tool);
+  running = await tool.getAttribute("data-running");
+  record(tag + ":pause", running === "false" && f1 === f2, `running=${running} frozen=${f1 === f2}`);
+  await tool.locator("button.btn-primary").click();
+  running = await tool.getAttribute("data-running");
+  record(tag + ":resume", running === "true", `running=${running}`);
+  if (isTheme) {
+    await tool.locator("button.btn-secondary").click();
+  } else {
+    const stopBtn = tool.locator("button.stop-label");
+    const box = await stopBtn.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    await page.waitForTimeout(1700);
+    await page.waitForTimeout(900);
     await page.mouse.up();
-    await page.waitForTimeout(300);
-    const stoppedText = (await tool.locator("button.btn-primary").innerText()).trim();
-    record(tag + ":hold-stop", /start/i.test(stoppedText), `primary after hold="${stoppedText}"`);
   }
-
-  // Overflow at this width
-  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-  const vw = page.viewportSize().width;
-  if (sw > vw + 1) overflow.push(`${tag}@${vw}: scrollWidth ${sw} > ${vw}`);
-
-  // At desktop width after a run: inputs, primary button, result and its
-  // controls all sit inside the first screen.
-  if (page.viewportSize().width === 1440) {
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const inView = await page.evaluate(() => {
-      const root = document.querySelector('[data-capability="countdown-timer"]') || document;
-      const sels = ['[data-tool-input="m"]', '[data-tool-input="s"]', "button.btn-primary", "[data-timer-output]", "button.stop-label"];
-      return sels.map((s) => {
-        const el = root.querySelector(s);
-        if (!el) return { s, found: false };
-        const b = el.getBoundingClientRect();
-        return { s, found: true, bottom: Math.round(b.bottom), inViewport: b.bottom <= window.innerHeight + 2 && b.top >= -2 };
-      });
-    });
-    const bad = inView.filter((r) => !r.found || !r.inViewport);
-    record(tag + ":first-screen", bad.length === 0, bad.length ? JSON.stringify(bad) : "all controls within 900px");
-  }
-  } catch (e) {
-    record(tag + ":drive-error", false, String(e && e.message || e).slice(0, 400));
-  }
+  running = await tool.getAttribute("data-running");
+  record(tag + ":stop", running === "false", `running=${running}`);
+  await overflowCheck(page, route, width);
 }
 
-const browserType = BROWSER === "webkit" ? webkit : chromium;
-const browser = await browserType.launch();
+async function main() {
+  const browser = KIND === "webkit" ? await webkit.launch() : await chromium.launch();
 
-// Desktop pass
-{
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  ctx.setDefaultTimeout(20000);
-  const page = await ctx.newPage();
-  page.setDefaultTimeout(20000);
-  page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/i.test(m.text())) consoleErrors.push(m.text().slice(0, 160)); });
-  page.on("requestfailed", (r) => {
-    // Chromium aborts the previous document when navigating; that is not the site.
-    if (r.failure() && /ERR_ABORTED/.test(r.failure().errorText || "") && r.isNavigationRequest()) return;
-    if (new URL(r.url()).origin === new URL(BASE).origin) failedRequests.push(r.url().slice(0, 160));
-  });
-  page.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) failedRequests.push(`${r.status()} ${r.url().slice(0, 140)}`); });
-  for (const route of pages) await drive(page, route, false);
-  await ctx.close();
-}
-
-// Phone pass (chromium only, no WebGPU as on most phones)
-if (BROWSER !== "webkit") {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await ctx.addInitScript(() => { delete Navigator.prototype.gpu; });
-  const page = await ctx.newPage();
-  page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/i.test(m.text())) consoleErrors.push("[phone] " + m.text().slice(0, 150)); });
-  for (const route of pages) await drive(page, route, true);
-  await ctx.close();
-}
-
-// Contact form + info pages (desktop)
-{
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
-  page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/i.test(m.text())) consoleErrors.push("[contact] " + m.text().slice(0, 150)); });
-  try {
-    await page.goto(BASE.replace(/\/$/, "") + "/contact/", { waitUntil: "load" });
-    const form = page.locator("form[data-shipsite-contact]");
-    await form.waitFor({ state: "visible", timeout: 10000 });
-    await form.locator('input[name="email"]').fill("teacher@example.com");
-    await form.locator('textarea[name="message"]').fill("Automated check: does the contact form store a message?");
-    await form.locator('button[type="submit"]').click();
-    const statusLine = page.locator("p[data-shipsite-status]");
-    await statusLine.waitFor({ state: "visible", timeout: 10000 });
-    const statusText = (await statusLine.innerText()).trim();
-    record("contact:submit", statusText.length > 0 && !/error|failed/i.test(statusText), `status="${statusText}"`);
-  } catch (e) {
-    record("contact:drive-error", false, String(e && e.message || e).slice(0, 400));
-  }
-  for (const route of ["/pricing/", "/privacy/", "/terms/", "/refund-policy/"]) {
+  // desktop pass: every control on every tool page, then the info pages and
+  // the contact form
+  const dctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await dctx.newPage();
+  watch(page, "d");
+  for (const route of COUNTDOWN_PAGES) {
     try {
-      await page.goto(BASE.replace(/\/$/, "") + route, { waitUntil: "load" });
-      const h1 = (await page.locator("h1").first().innerText()).trim();
-      const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-      if (sw > 1440 + 1) overflow.push(`${route}@1440: scrollWidth ${sw}`);
-      record(route + ":loads", h1.length > 0, `h1="${h1}"`);
+      await driveCountdown(page, route);
     } catch (e) {
-      record(route + ":load-error", false, String(e && e.message || e).slice(0, 120));
+      record(`cd:${route}:drive-error`, false, String((e && e.message) || e).slice(0, 120));
     }
   }
-  await ctx.close();
+  for (const route of THEME_PAGES) {
+    try {
+      await driveTheme(page, route);
+    } catch (e) {
+      record(`tt:${route}:drive-error`, false, String((e && e.message) || e).slice(0, 120));
+    }
+  }
+  for (const route of INFO_PAGES) {
+    try {
+      await page.goto(BASE + route, { waitUntil: "networkidle" });
+      const h1 = (await page.locator("h1").first().innerText()).trim();
+      record(route + ":loads", h1.length > 0, `h1="${h1.slice(0, 70)}"`);
+      await overflowCheck(page, route, 1440);
+    } catch (e) {
+      record(route + ":load-error", false, String((e && e.message) || e).slice(0, 120));
+    }
+  }
+  // contact form: a real submission reaches the Worker's D1 store
+  try {
+    await page.goto(BASE + "/contact/", { waitUntil: "networkidle" });
+    const chip = page.locator('[data-shipsite-contact] [role="group"] button').first();
+    if (await chip.count()) {
+      await chip.click();
+      const pressed = await chip.getAttribute("aria-pressed");
+      record("contact:topic", pressed === "true", `aria-pressed=${pressed}`);
+    }
+    await page.locator('input[name="email"]').fill("teacher@example.com");
+    await page.locator('textarea[name="message"]').fill("Verify-live test message — please ignore.");
+    await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
+    await page.waitForFunction(() => ((document.querySelector("[data-shipsite-status]") || {}).textContent || "").trim().length > 0, undefined, { timeout: 20000 });
+    const status = ((await page.locator("[data-shipsite-status]").innerText()) || "").trim();
+    if (LOCAL) {
+      // a localhost static copy has no Worker: what must hold there is that
+      // the submission gets a graceful status, never a dead form
+      record("contact:submit", status.length > 0, `static copy (no Worker): graceful status="${status.slice(0, 70)}"`);
+    } else {
+      record("contact:submit", /stor|sent|thank|received/i.test(status), `status="${status.slice(0, 90)}"`);
+    }
+  } catch (e) {
+    record("contact:submit", false, String((e && e.message) || e).slice(0, 120));
+  }
+  await dctx.close();
+
+  // phone pass: the core flow on every tool page, plus info-page overflow
+  const pctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  if (KIND === "chromium") {
+    await pctx.addInitScript(() => {
+      delete Navigator.prototype.gpu;
+    });
+  }
+  const ppage = await pctx.newPage();
+  watch(ppage, "p");
+  for (const route of [...COUNTDOWN_PAGES, ...THEME_PAGES]) {
+    try {
+      await coreFlow(ppage, route, 390);
+    } catch (e) {
+      record(`ph:${route}:drive-error`, false, String((e && e.message) || e).slice(0, 120));
+    }
+  }
+  for (const route of INFO_PAGES) {
+    try {
+      await ppage.goto(BASE + route, { waitUntil: "networkidle" });
+      await overflowCheck(ppage, route, 390);
+    } catch (e) {
+      record(`ph:${route}:load-error`, false, String((e && e.message) || e).slice(0, 120));
+    }
+  }
+  await pctx.close();
+  await browser.close();
+
+  const ok = failures === 0 && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0;
+  console.log("VERIFY_LIVE " + JSON.stringify({ controls, overflow, consoleErrors, failedRequests }));
+  process.exit(ok ? 0 : 1);
 }
 
-await browser.close();
-
-const ok = failures === 0 && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0;
-console.log("VERIFY_LIVE " + JSON.stringify({ controls, overflow, consoleErrors, failedRequests }));
-process.exit(ok ? 0 : 1);
+await main();
