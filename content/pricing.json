@@ -21,7 +21,7 @@
           "price": "$0",
           "unit": "",
           "terms": "no account, no sign-up",
-          "body": "The everyday countdown for any classroom: the full countdown timer, the large fullscreen display, the audible and visual alert at zero, and themed scenes to try. No account, no sign-up."
+          "body": "The everyday countdown for any classroom: the full countdown timer, the large fullscreen display, the audible and visual alert at zero, and themed scenes to try."
         },
         {
           "title": "Teacher — monthly",
@@ -36,7 +36,7 @@
           "unit": "/month",
           "terms": "billed $30 yearly · save 17% against monthly",
           "popular": true,
-          "body": "The same plan as the monthly Teacher tier: all 24 themed scenes, 100 saved presets, exam mode for tests, and sync across every device you teach from."
+          "body": "The same plan as the monthly Teacher tier, billed once a year."
         },
         {
           "title": "School",
@@ -109,8 +109,7 @@
             "observedAt": "2026-12-06",
             "sourceUrl": "https://classroomtimertool.com/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-06"
+        ]
       }
     },
     {

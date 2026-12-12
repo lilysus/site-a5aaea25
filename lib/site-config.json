@@ -2014,13 +2014,13 @@
     }
   ],
   "footerNote": "Classroom Timer is an independent site, not affiliated with any school platform or timer service. The countdown runs free in your browser; the Teacher plan adds scenes, presets and exam mode.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-DHTE77SRVE",
     "clarity": "zp50n2jig1",

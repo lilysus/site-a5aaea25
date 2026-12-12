@@ -419,9 +419,10 @@ input[type="range"] { accent-color: var(--accent); width: min(220px, 100%); }
 }
 
 .presets { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
-/* Preset lengths read as the comp's chalk ticks: filled chips with an
-   aria-pressed state. Start stays the only accent-filled control that acts;
-   the pressed preset carries the accent while it is the chosen length. */
+/* Preset lengths read as the comp's chalk ticks: chips with an
+   aria-pressed state. Start stays the only accent-filled control on the
+   card at any width; the pressed preset marks the chosen length with an
+   accent outline instead, so two solid buttons never compete on a phone. */
 .presets button {
   flex: 0 1 auto;
   min-width: 96px;
@@ -440,9 +441,9 @@ input[type="range"] { accent-color: var(--accent); width: min(220px, 100%); }
 .presets button:hover { background: #33506A; border-color: var(--accent); color: var(--text); }
 .presets button:active { background: var(--section); border-color: var(--accent-press); }
 .presets button[aria-pressed="true"], .presets button[data-active="true"] {
-  background: var(--accent);
+  background: var(--raised);
   border-color: var(--accent);
-  color: var(--ink-on-accent);
+  color: var(--accent);
   font-weight: 600;
 }
 
