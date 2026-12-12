@@ -1,162 +1,165 @@
 {
   "title": "10 Minute Classroom Timer – Free Online Countdown",
-  "description": "A ready 10-minute countdown for work blocks, reading time and group rotations. Fullscreen projector mode, quick +/- adjustments and a clear end signal.",
+  "description": "Set a 10 minute countdown in one click. Large display, audible and visual alert at zero, runs free in your browser with no sign-up.",
   "h1": "10 Minute Classroom Timer",
-  "heroText": "The timer below is already set to 10:00 — press start and a large countdown ring begins draining on the screen the whole class is watching. Ten minutes is the length for independent work blocks, group rotations, reading time and short quizzes: long enough for real work, short enough that the ring's steady emptying keeps the room aware of it.",
+  "heroText": "A free 10 minute countdown, already set. Press start and the timer counts down on a large display, then plays an audible and visual alert at zero. No sign-up, nothing to install, and it runs entirely in your browser.",
   "ctas": [
     {
-      "label": "Open it fullscreen",
-      "href": "/fullscreen/"
+      "label": "Start the 10 minute countdown",
+      "href": "/10-minute-timer/",
+      "primary": true
+    },
+    {
+      "label": "Project it fullscreen",
+      "href": "/fullscreen/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "ten-minute-tasks",
-      "title": "What ten minutes is the right length for",
-      "body": "Ten minutes is the work-block length: the tasks students settle into rather than finish in a burst. The timer opens on this page ready for them:",
+      "id": "ten-minute-routines",
+      "title": "Where ten minutes fits a lesson",
+      "body": "Ten minutes is the block most teachers reach for when a lesson needs a clean edge on an activity.",
       "items": [
         {
-          "title": "Independent work blocks",
-          "body": "A writing sprint or maths practice set with a visible finish line, so students pace themselves instead of asking how long is left."
+          "title": "Transition time",
+          "body": "Give the class ten minutes to pack up, switch rooms or line up. The visible countdown keeps the pace without you repeating yourself."
         },
         {
-          "title": "Group rotations",
-          "body": "Three or four stations at ten minutes each fill a 30 to 40 minute block, so one setup covers a whole lesson period without a mid-class reset."
+          "title": "Station rotation",
+          "body": "Run each station on a ten minute block. The big display tells every group when to move before you have to say a word."
         },
         {
-          "title": "Reading time",
-          "body": "Silent or paired reading with a calm countdown that holds attention on the book, not the clock."
+          "title": "Warm-up or bell work",
+          "body": "A short starter task on the board while you take attendance. The countdown ends with an alert, so the class settles to work on its own."
         },
         {
-          "title": "Short quizzes",
-          "body": "A firm limit the class can see, ending with a signal everyone hears at once."
+          "title": "Quick exit quiz",
+          "body": "Three or four questions at the end of a lesson. Ten minutes is enough, and the alarm sound closes the activity cleanly."
+        }
+      ],
+      "image": {
+        "src": "/images/classroom-line-up.png",
+        "alt": "Young students lining up in a classroom corridor during a transition",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/kids-gorming-a-line-in-scholl-8363732/"
+      }
+    },
+    {
+      "id": "at-zero",
+      "title": "What happens at zero",
+      "body": "The moment the countdown reaches 00:00 the timer fires an audible alert and a visual flash on the display. Everyone hears it, even the back row.",
+      "items": [
+        {
+          "title": "Audible alert",
+          "body": "A clear alarm sound plays once the countdown ends. Turn your device volume up before you start and test it once."
+        },
+        {
+          "title": "Visual flash",
+          "body": "The display flashes at zero as well, so the end of the block is visible even in a noisy room where the sound is hard to hear."
+        },
+        {
+          "title": "Back to the lesson",
+          "body": "Close or reset the timer and carry on. The page is ready for the next countdown immediately."
         }
       ]
     },
     {
-      "id": "adjust-mid-run",
-      "title": "Change the time without breaking the projection",
-      "body": "If the quiz runs long or the rotation finishes early, the +1 and −1 minute controls sit beside the countdown. Adjust mid-run without leaving fullscreen, so the projection never breaks and the class never sees you fumble through settings. One tap adds or removes a minute and the ring carries on from the new time."
-    },
-    {
-      "id": "readable-from-the-back",
-      "title": "Built to be read from the back row",
-      "body": "The countdown digits are large and the ring around them empties as time runs out, so a student at the back reads how much is left without squinting at the numbers. Fullscreen projector mode fills the whole screen with nothing else on it — no sidebar, no clutter, just the countdown. The fullscreen page shows the same timer with the display options laid out for the projector."
-    },
-    {
-      "id": "when-time-is-up",
-      "title": "The end signal the whole class notices",
-      "body": "At zero the timer plays a clear chime and the display flashes gently — sound and sight together, so heads come up from work no matter where eyes were pointing. The signals fire the moment the countdown ends, and you collect the room's attention immediately instead of losing class time checking whether the clock has run out."
-    },
-    {
-      "id": "free-in-the-browser",
-      "title": "Free, with nothing standing in the way",
-      "body": "This timer runs in the browser, free and with no sign-up, the same as every preset on Classroom Timer — open the [classroom timer](/) and any of its themed and preset lengths work the same way. Nothing to install, nothing to create an account for, ready the moment the page loads."
-    },
-    {
-      "id": "classroom-group-tasks",
-      "title": "What 10 minutes does in the classroom: group tasks and practice",
-      "body": "A 10 minute timer for classroom routines is the length group tasks and practice sets settle into: one rotation at a station, a paired problem set, a revision sprint. This 10 minute classroom timer opens on this page already set to 10:00, so the countdown starts with one press and the emptying ring keeps every group moving at the same pace.",
-      "items": [
-        "Station rotations: one round per station, and the ring tells every group when to move without an announcement.",
-        "Guided practice: one problem set, worked while the teaching point is still fresh.",
-        "Partner tasks: each pair gets a visible, equal share of the time.",
-        "Quick-fire drills: question sets with a hard, visible stop the whole room hears."
-      ]
-    },
-    {
-      "id": "two-real-examples",
-      "title": "Two real examples: vocabulary review and a mental-math sprint",
-      "body": "Both examples run on the timer above with nothing changed but the label — set ten minutes, name the task, press Start.",
+      "id": "other-durations",
+      "title": "Other durations on this site",
+      "body": "The same timer runs with any preset you need.",
       "items": [
         {
-          "title": "Vocabulary review",
-          "body": "Put ten words on the board, start the countdown, and let pairs write a sentence for each. Half the ring gone means half the words done, so the class paces itself; at zero the chime collects the room and you review the sentences together."
+          "title": "Five minutes",
+          "body": "For tidy-up sprints and short pair work, use the [5 minute classroom timer](/5-minute-timer/)."
         },
         {
-          "title": "Mental-math sprint",
-          "body": "Project twenty calculations and have students answer on mini whiteboards before the ring empties. A visible limit works here because students who finish early learn to check their work instead of handing it in after one glance."
+          "title": "Fifteen minutes",
+          "body": "For longer independent work, open the [15 minute countdown](/15-minute-timer/)."
+        },
+        {
+          "title": "Any duration",
+          "body": "The [classroom timer home](/) lets you set the countdown to any length before you start."
         }
-      ]
-    },
-    {
-      "id": "presets-fullscreen-alert",
-      "title": "Presets, fullscreen and the end alert: how to set them",
-      "body": "Ten sits on the preset row, so one tap loads it; the minutes and seconds steppers set any length around it. Fullscreen fills the projector so the ring is the only thing on the screen, and the end alert — a chime with a visual flash — fires the moment the countdown reaches zero.",
-      "items": [
-        "Tap 10 on the preset row, or step minutes and seconds by hand.",
-        "Type a label (\"Reading time\") so the screen says what the ten minutes are for.",
-        "Press Fullscreen for the projector — the controls fade and the countdown fills the display.",
-        "Turn Quiet mode on for a silent room: the flash and the tab title still mark the end."
-      ]
-    },
-    {
-      "id": "which-grades",
-      "title": "Which grades is a 10 minute timer right for?",
-      "body": "A 10 minute timer school classrooms reach for most fits grades 2–8: reading blocks, writing sprints and station rotations all sit at that length. Younger classes manage 3–5 minutes better — the 5 minute timer page is pre-set for those, and the [themed classroom timer](/themed-classroom-timer/) holds their attention with a scene behind the countdown — while older students take 15–25 minute blocks, which the 15 minute timer page covers. Whatever the grade, the preset row and steppers set any length the timetable asks for, free and without an account."
-    },
-    {
-      "id": "ten-minute-classroom-uses",
-      "title": "10-minute classroom uses: group work, silent reading and writing",
-      "body": "A ten-minute block has a shape teachers recognise: long enough for students to get into the task, short enough that a visible finish line still pulls them through it. The three routines it fits best are group tasks, quiet reading and a timed writing push — and each one runs differently against the same countdown.",
-      "items": [
-        {
-          "title": "Group work with a hard stop",
-          "body": "Give each group one product for the block — a completed diagram, a sorted card set, a decision written in one sentence. Ten minutes stops the group that would otherwise talk in circles: with the ring on the wall, they can see the conversation has to end in an answer."
-        },
-        {
-          "title": "Silent reading with a target",
-          "body": "Set the block, tell the class how many pages or which section to reach by zero, and let the countdown do the pacing. Students who read fast learn to slow down and reread; students who drift have the emptying ring pulling them back to the page. No ticking, no calling out — the display carries the whole segment."
-        },
-        {
-          "title": "A writing push with a visible middle",
-          "body": "Ten minutes is enough for a first draft of one paragraph or a short response. Announce the midpoint once — when the ring is half gone, you should be past your opening line — and students start checking their own pace against the screen instead of waiting for you."
-        }
-      ]
-    },
-    {
-      "id": "projector-preset",
-      "title": "Project it and go: the 10-minute preset on this page",
-      "body": "The timer at the top of this page opens already loaded with 10:00, so getting it on the classroom screen takes under a minute: open this page on the computer plugged into the projector or whiteboard, press Fullscreen so the countdown is the only thing on the display, and press Start when the class is ready. There is nothing to install, nothing to sign into and no settings to walk through first — the preset is the whole setup. Bookmark the page and tomorrow's lesson starts from the same ready-to-run 10:00, with the label field there if you want the screen to say what the block is for.",
-      "items": [
-        "Open the page on the projector computer — 10:00 is already on the display.",
-        "Press Fullscreen: controls fade, digits and ring fill the screen.",
-        "Press Start when the task is announced; adjust by ±1 minute mid-run if the block needs it."
-      ]
-    },
-    {
-      "id": "mid-run-reminders",
-      "title": "Mid-run reminders: showing the class how much time is left",
-      "body": "You rarely need to announce the minutes yourself — the display already does it. The digits count down and the ring around them empties, so a glance from any seat answers how long is left. What helps mid-run is tying your instructions to the display rather than to clock time you keep in your head.",
-      "items": [
-        {
-          "title": "Anchor instructions to the ring",
-          "body": "Say \"when the ring passes half, move to question four\" or \"at one quarter left, start your closing sentence.\" The class then checks progress against something they can all see, and you stop being the human clock."
-        },
-        {
-          "title": "Stretch or trim without breaking the projection",
-          "body": "If the block genuinely needs more or less time, the ±1 minute controls beside the countdown adjust it mid-run. The display updates in place — the class sees the new finish line move rather than hearing an argument about it."
-        },
-        {
-          "title": "Quiet rooms still get the signal",
-          "body": "Turn Quiet mode on and the end chime drops out, but the flash at zero and the countdown mirrored in the browser tab still mark the finish — useful for shared-wall rooms, tests and reading blocks where any sound breaks the calm."
-        }
-      ]
-    },
-    {
-      "id": "start",
-      "title": "Press start",
-      "body": "The countdown is set to 10:00 on this page. Press Start and the ring is running for your class."
+      ],
+      "image": {
+        "src": "/images/teacher-desk-planning.png",
+        "alt": "Teacher planning lesson timings at her desk with a notebook",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-with-black-framed-eyeglasses-holding-white-notebook-7012270/"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Can I bookmark the timer with ten minutes already set?",
-      "answer": "Yes. Set it to ten minutes and bookmark the page: the address keeps your minutes, label and settings, so tomorrow the timer opens ready to start."
+      "question": "Is the 10 minute timer free to use?",
+      "answer": "Yes. The countdown, the large display and the alert at zero are free, with no account and no sign-up. The paid Teacher plan exists for classrooms that want saved presets, exam mode and the full set of themed scenes."
     },
     {
-      "question": "What if my room needs the countdown silent?",
-      "answer": "Lower or mute the chime with the volume control beside the countdown. Every visual signal — the emptying ring, the flash at zero — still runs, so the class still sees the end clearly."
+      "question": "Will the alarm sound play through a projector or classroom speakers?",
+      "answer": "The alert plays through whatever audio output your device is connected to. If your projector or speakers take sound from the computer, the alarm sound plays there. Turn the volume up before you start."
+    },
+    {
+      "question": "Can I show the countdown on the classroom screen?",
+      "answer": "Yes. Open the fullscreen display and project it, so the whole class can read the remaining time from their seats. The fullscreen page explains how."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. The timer runs in the browser on a laptop, desktop or interactive whiteboard. Open the page, press start, and the countdown begins."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Classroom Timer",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://classroomtimertool.com/10-minute-timer/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the 10 minute timer free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The countdown, the large display and the alert at zero are free, with no account and no sign-up. The paid Teacher plan exists for classrooms that want saved presets, exam mode and the full set of themed scenes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the alarm sound play through a projector or classroom speakers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The alert plays through whatever audio output your device is connected to. If your projector or speakers take sound from the computer, the alarm sound plays there. Turn the volume up before you start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I show the countdown on the classroom screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the fullscreen display and project it, so the whole class can read the remaining time from their seats. The fullscreen page explains how."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The timer runs in the browser on a laptop, desktop or interactive whiteboard. Open the page, press start, and the countdown begins."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

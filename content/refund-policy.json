@@ -1,47 +1,40 @@
 {
-  "title": "Refund Policy – Classroom Timer",
-  "description": "How cancellations and refund requests work for the paid Teacher plan on Classroom Timer. Cancel anytime; requests go through the contact page.",
-  "h1": "Refund policy",
+  "title": "Refund & Cancellation Policy – Classroom Timer",
+  "description": "Classroom Timer's refund and cancellation terms for the Teacher plan: cancel anytime, what happens to your access, and how to ask for a refund.",
+  "h1": "Refund & Cancellation Policy",
   "heroText": "",
-  "ctas": [
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": true
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
-      "id": "what-this-covers",
-      "title": "What this page covers",
-      "body": "This policy explains cancellations and refunds for the paid Teacher plan on Classroom Timer. Prices and what each plan includes are on the [pricing page](/pricing/); the free countdown timer needs no account and nothing to cancel."
+      "id": "free-plan",
+      "title": "The free plan needs no refund",
+      "body": "Classroom Timer's countdown tools, including the fullscreen timer and the exam timer, cost nothing and ask for no account. There is nothing to cancel on the free plan, and no charge can be made against it. This policy covers only the paid Teacher plan. Prices and what each plan includes are on the [pricing page](/pricing/)."
     },
     {
       "id": "cancelling",
-      "title": "Cancelling your plan",
-      "body": "You can cancel at any time. When you cancel, billing stops and your plan stays active until the end of the period you already paid for. After that, the timer returns to the free version: the same countdown, fullscreen display and audible alert at zero, without the paid extras such as the 24 themed scenes, saved presets and exam mode."
+      "title": "Cancelling your subscription",
+      "body": "You can cancel your Teacher plan at any time from your account settings, without writing to us first. Cancelling stops the next charge. You keep full access to your paid features — the 24 themed scenes, 100 saved presets, exam mode and sync — until the end of the period you have already paid for. After that, your account returns to the free plan and your saved presets stop syncing."
     },
     {
-      "id": "asking-for-a-refund",
-      "title": "Asking for a refund",
-      "body": "Refund requests are handled by the site's owner, one teacher or classroom at a time. Write through the form on the [contact page](/contact/) with the email address on the account and what went wrong, and the request is answered directly. If a payment was taken by mistake or the plan never worked for your classroom management routine, say so plainly; honest requests are not refused over wording."
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "If a charge went out in error, or the paid plan did not work for you, write to us within 14 days of the charge and we will refund it in full. Refunds go back to the card or payment method used, and it can take a few days for your bank to show them. Yearly plans refunded inside the first 14 days are refunded whole; after that we refund the unused whole months."
     },
     {
-      "id": "not-refundable",
-      "title": "What refunds do not cover",
-      "body": "Time already used on the plan is not refunded after the period has run, and the free plan costs nothing, so there is nothing to refund on it. Sensory timer and themed scenes that a class simply outgrew are not grounds for a refund either, though a cancellation request is always welcome."
+      "id": "how-to-request",
+      "title": "How to ask for a refund",
+      "body": "Send your request through the message form on our [contact page](/contact/). Include the email address on the account, the date and amount of the charge, and one line on what went wrong. We answer refund requests first and reply within two working days."
     },
     {
-      "id": "other-policies",
-      "title": "Other policies",
-      "body": "Use of the site is governed by the [Terms of Use](/terms/), and how visitor data is handled is described in the [Privacy Policy](/privacy/). If this policy and the terms ever disagree, the terms govern."
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If we change these terms, the new version is dated on this page and applies to charges made after that date. A charge you already made is governed by the terms as they stood when you paid."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy – Classroom Timer",
-    "url": "https://classroomtimertool.com/refund-policy/",
+    "name": "Refund & Cancellation Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Classroom Timer",

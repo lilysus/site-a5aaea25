@@ -1,0 +1,133 @@
+{
+  "title": "Classroom Timer 5 Minutes – Free Online Countdown",
+  "description": "Classroom Timer 5 minutes: a free online countdown with a big display and an audible alert at zero. No sign-up, runs in your browser, works on any projector.",
+  "h1": "5 Minute Classroom Timer",
+  "heroText": "Set a 5 minute classroom timer and press start. The countdown runs free in your browser with no sign-up, shows large digits the whole class can read from the back row, and fires an audible alert the moment it reaches zero.",
+  "ctas": [
+    {
+      "label": "Start the 5 minute countdown",
+      "href": "/5-minute-timer/",
+      "primary": true
+    },
+    {
+      "label": "See the Teacher plan",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "duration-presets",
+      "title": "Duration presets",
+      "body": "The page opens with five minutes already set, so the routine starts with one press. Other lengths are one click away when the lesson calls for a longer run.",
+      "items": [
+        {
+          "title": "Change it mid-lesson",
+          "body": "Set any duration in seconds if five minutes does not match the task in front of you."
+        }
+      ],
+      "table": {
+        "caption": "Preset countdown lengths and where each fits in a school day",
+        "columns": [
+          "Preset",
+          "Typical classroom use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "3 minutes",
+              "Line-up, handing out papers, a quick pair-share"
+            ]
+          },
+          {
+            "cells": [
+              "5 minutes",
+              "Tidy-up, exit tickets, a turn for each student in a small group"
+            ]
+          },
+          {
+            "cells": [
+              "10 minutes",
+              "Independent reading, a writing sprint, one full station rotation"
+            ]
+          },
+          {
+            "cells": [
+              "15 minutes",
+              "Group work, a quiz section, quiet practice"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "classroom-routines",
+      "title": "Where five minutes works",
+      "body": "Short, repeated blocks are the backbone of classroom management, and five minutes is the length most of them need.",
+      "items": [
+        {
+          "title": "Transition time",
+          "body": "Packing up, moving to the carpet or swapping stations stays quick when the whole class watches the same clock instead of asking how long is left."
+        },
+        {
+          "title": "Timed for kids",
+          "body": "Classroom timers for kids work best when the display is visual and public: students pace themselves against the numbers, and the teacher stops being the timekeeper."
+        },
+        {
+          "title": "Brain breaks",
+          "body": "Give a movement or calm-down break a hard edge so it ends on time and the lesson keeps its shape."
+        },
+        {
+          "title": "Turn-taking",
+          "body": "In small groups or pairs, five minutes per speaker is enough for everyone to contribute before the switch."
+        }
+      ]
+    },
+    {
+      "id": "display-and-alert",
+      "title": "Big display, loud finish",
+      "body": "Project the [fullscreen timer](/fullscreen/) on the board or share it on a screen the class already watches: the digits scale to fill the display, so the time is readable from anywhere in the room.",
+      "items": [
+        {
+          "title": "Audible alert",
+          "body": "A clear audible alert sounds at zero, so the end registers even for students who are looking away. A visual alert flashes on screen at the same moment."
+        },
+        {
+          "title": "Works on your setup",
+          "body": "It runs in the browser on the laptop, desktop or tablet already connected to your projector. Nothing to install."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this 5 minute timer free to use?",
+      "answer": "Yes. The 5 minute countdown is free, with no sign-up and no account. The paid Teacher plan exists for extras such as saved presets and sync, but every countdown on this page runs free."
+    },
+    {
+      "question": "Can my class hear it when it ends?",
+      "answer": "The alert at zero is audible through your device's speakers. On a classroom projector or speaker system, turn the device volume up before you start the countdown and it carries across the room."
+    },
+    {
+      "question": "How do I show it to the whole class?",
+      "answer": "Open the page on the computer connected to your projector and switch to the fullscreen display. The digits grow to fill the screen, so students at the back read the time as easily as the front."
+    },
+    {
+      "question": "What if I need longer than five minutes?",
+      "answer": "Type any duration into the timer, or use a preset page built for it: the [10 minute timer](/10-minute-timer/) and [15 minute timer](/15-minute-timer/) pages open with those lengths already set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Classroom Timer",
+    "url": "https://classroomtimertool.com/5-minute-timer/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

@@ -7,16 +7,22 @@
     "/images/pricing-teacher-laptop.png",
     "/images/teacher-desk-planning.png",
     "/images/vision-manifest.json",
-    "/images/entities/1-minute.svg",
-    "/images/entities/2-minutes.svg",
+    "/images/entities/use-transition.svg",
+    "/images/entities/use-quick.svg",
+    "/images/entities/use-work.svg",
+    "/images/entities/use-long.svg",
     "/images/entities/3-minutes.svg",
     "/images/entities/5-minutes.svg",
     "/images/entities/10-minutes.svg",
     "/images/entities/15-minutes.svg",
-    "/images/entities/price.svg",
-    "/images/entities/themes.svg",
-    "/images/entities/presets.svg",
-    "/images/entities/exam-mode.svg"
+    "/images/entities/theme-space.svg",
+    "/images/entities/theme-ocean.svg",
+    "/images/entities/theme-seasons.svg",
+    "/images/entities/theme-holidays.svg",
+    "/images/entities/cmp-scenes.svg",
+    "/images/entities/cmp-presets.svg",
+    "/images/entities/cmp-exam.svg",
+    "/images/entities/cmp-sync.svg"
   ],
   "missing": []
 }

@@ -1,0 +1,34 @@
+{
+  "title": "Request a Refund – Classroom Timer",
+  "description": "Paid for a Classroom Timer plan and want your money back? Start here: check the refund terms, then send your request through the contact form.",
+  "h1": "Request a Refund",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "start-here",
+      "title": "Start here",
+      "body": "If you paid for the Teacher plan and want your money back, you are in the right place. The full terms — when a refund is due and what cancelling does to your access — are on the [refund and cancellation policy page](/refund-policy/). In short: a charge made in error, or within 14 days of payment, is refunded in full."
+    },
+    {
+      "id": "send-request",
+      "title": "Send your request",
+      "body": "Use the message form on our [contact page](/contact/). Give the email address on the account, the charge date and amount, and a line on what went wrong. We answer within two working days, and refunds go back to the card you paid with."
+    },
+    {
+      "id": "not-subscribed",
+      "title": "Not a subscriber?",
+      "body": "The countdown timers are free and need no account, so there is nothing to refund. If you are seeing a charge you cannot place, it may be from a different service; check your receipt for the merchant name, and write to us if it names Classroom Timer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Request a Refund",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Classroom Timer",
+      "url": "https://classroomtimertool.com/"
+    }
+  }
+}

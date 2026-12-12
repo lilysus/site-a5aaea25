@@ -1,78 +1,135 @@
 {
-  "title": "Fullscreen Classroom Timer – Free Projector Countdown",
-  "description": "A fullscreen classroom timer made for projectors and whiteboards. Set a countdown, make it fill the screen, and the alarm sound ends the task. Free, no sign up.",
+  "title": "Fullscreen Classroom Timer – Project a Big Countdown Free",
+  "description": "Project a fullscreen countdown on your classroom screen: huge digits every row can read, an audible and visual alert at zero, free with no sign-up or ads.",
   "h1": "Fullscreen Classroom Timer",
-  "heroText": "This fullscreen classroom timer turns any projector or interactive whiteboard into a countdown your whole room can read. Set the duration, press the fullscreen button, and the countdown timer fills the display until the alarm sound calls time. Free, no sign up, nothing to install.",
+  "heroText": "This fullscreen classroom timer fills the whole projector screen with the time remaining, so the deadline is visible from the back row. Set it, press Fullscreen, and teach while it runs. The alert at zero is both heard and seen, and the tool is free with no sign-up. Back to the [standard classroom timer](/).",
   "ctas": [
     {
-      "label": "Open the fullscreen timer",
+      "label": "Project the countdown",
       "href": "/fullscreen/",
       "primary": true
     },
     {
-      "label": "Back to the classroom timer",
-      "href": "/",
+      "label": "Set a 5 minute timer",
+      "href": "/5-minute-timer/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-to",
-      "title": "Project the countdown in three steps",
-      "body": "This page is the timer a projector needs: one clock, one start, and a fullscreen mode that hides everything else. Set the duration, press Fullscreen and the countdown fills the display — no tabs, no toolbars, no notifications. When time is up the alarm rings through the room's speakers and the clock flashes, so the class knows the task is over from the back row.",
+      "title": "Put the countdown on the big screen",
+      "body": "Your projector, interactive board or TV already shows whatever the computer shows, so going fullscreen is one click. Total setup is under a minute the first time and seconds after that.",
       "steps": [
         {
-          "body": "Enter the minutes your task gets. For a 5 minute timer, the [5 minute classroom timer](/5-minute-timer/) page opens pre-set. For a ten-minute block, the [10 minute timer](/10-minute-timer/) page opens pre-set too, and a whole independent-work block fits the [15 minute timer](/15-minute-timer/) page.",
-          "title": "Set your duration"
+          "title": "Connect the screen",
+          "body": "Plug the projector or board into the classroom computer the way you normally would for a lesson and mirror or extend the display as usual. Nothing about this tool changes your setup."
         },
         {
-          "body": "One press makes the countdown timer fill the whole display, with every control hidden so students see only the clock. Browsers switch out of fullscreen with the Escape key.",
-          "title": "Go fullscreen"
+          "title": "Set the duration and start",
+          "body": "Enter the minutes, or tap a saved preset, and press start. The countdown begins on the page immediately."
         },
         {
-          "body": "The alarm sound plays through your projector's speakers at zero, and the clock flashes so the room knows the task is over.",
-          "title": "Let it ring"
+          "title": "Press Fullscreen",
+          "body": "One click expands the display so only the time remains visible, sized to fill the screen. Press Esc, or tap the screen, to come back to the page and adjust anything mid-lesson."
+        },
+        {
+          "title": "Check the sound before class",
+          "body": "The end alert plays from the computer's audio output. Run a short test countdown once before students arrive so the room volume is already right when the real one ends."
         }
       ],
       "image": {
-        "src": "/images/classroom-front-row.png",
-        "alt": "Empty classroom desks and chairs facing the front of the room",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/desks-and-chairs-in-classroom-8500630/"
+        "src": "/images/classroom-projector-countdown.png",
+        "alt": "Teacher and students at the front of a classroom during a projected lesson",
+        "credit": "Katerina Holmes via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-woman-and-students-during-lesson-5905554/"
       }
     },
     {
-      "id": "projector-tips",
-      "title": "Made for the classroom screen",
-      "body": "Fullscreen countdowns are a daily habit in K-8 rooms, so this page keeps only what a projector needs: the same [classroom timer](/) as the home page, opened wide.",
+      "id": "big-display",
+      "title": "Built to be read from the back row",
+      "body": "A projected countdown only works if the last seat can read it. The fullscreen display is designed for distance, not decoration.",
       "items": [
         {
-          "body": "Digits are sized for a projected display and use high contrast, so students at the back read the remaining time without squinting.",
-          "title": "Readable from the last row"
+          "title": "Digits that fill the screen",
+          "body": "The time remaining takes up nearly the whole display, so a student at the back reads it at a glance without squinting or asking the front row."
         },
         {
-          "body": "Fullscreen hides tabs, toolbars and notifications, which matters when the display doubles as your lesson screen.",
-          "title": "Nothing else on screen"
+          "title": "Color that carries",
+          "body": "The remaining time shifts color as it runs low, which the whole class notices from their seats before the digits ever reach zero."
         },
         {
-          "body": "The fullscreen mode is the [standard one built into every modern browser](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API), so it works the same on a projector, a whiteboard or a laptop. The countdown never leaves the classroom computer, and no account is asked for.",
-          "title": "Stays in your browser"
+          "title": "One element on screen",
+          "body": "Fullscreen mode hides everything except the countdown: no ads, no sidebar, no browser chrome competing for attention during a timed activity."
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "title": "The moment it hits zero",
+      "body": "The alert at zero is deliberately hard to miss: a sound plays and the whole display flashes at once.",
+      "items": [
+        {
+          "title": "Audible and visual together",
+          "body": "A sound plays from the computer's speakers while the display flashes, so students working with heads down still register that time is up."
+        },
+        {
+          "title": "You control the volume",
+          "body": "Volume follows the computer's own settings. Test it before class and the end of a timed activity lands at exactly the loudness your room needs."
+        },
+        {
+          "title": "The count stays honest",
+          "body": "The alert fires on the second the duration reaches zero, judged by the browser's clock, not a rounded estimate."
+        }
+      ]
+    },
+    {
+      "id": "routines",
+      "title": "Classroom routines a projected countdown carries",
+      "body": "A big shared timer does more than count: it removes you as the clock-keeper and lets the screen hold the deadline. For younger classes, the [sensory timer](/sensory-timer/) shows time shrinking as a picture rather than digits, and themed scenes on the [themed classroom timers](/themed-classroom-timer/) page hold attention through any countdown.",
+      "steps": [
+        {
+          "title": "Transitions without call-outs",
+          "body": "Set two or three minutes for packing up or moving desks and the class self-manages against the screen instead of waiting for you to raise your voice."
+        },
+        {
+          "title": "Station rotation on schedule",
+          "body": "Run the countdown across centre work so every group sees when to swap. The projected time keeps all stations moving on the same beat without an announcement."
+        },
+        {
+          "title": "Quizzes and writing sprints",
+          "body": "For a test, the fullscreen display doubles as the exam clock; the dedicated [exam timer](/exam-timer/) page adds question-count timing for sections. Short writing sprints are what the [5 minute timer](/5-minute-timer/) preset is cut for."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Project your countdown now",
+      "body": "Set the minutes and press Fullscreen.",
+      "steps": [
+        {
+          "title": "Start the big countdown",
+          "body": "The timer is at the top of this page, free and ready."
         }
       ]
     }
   ],
   "faq": [
     {
-      "answer": "Yes. On desktop browsers and Chromebooks the button uses the browser's standard fullscreen mode, so the countdown takes over the whole display. On iPhone and iPad Safari, which does not offer that mode to web pages, the timer falls back to a full-screen overlay that covers the whole viewport — the clock still fills the screen either way.",
-      "question": "Does fullscreen work on iPads and iPhones?"
+      "question": "Will it work on a smartboard or interactive panel?",
+      "answer": "Yes. Anything the classroom computer displays, the timer fills: a connected projector, a smartboard, a wall-mounted TV or the laptop lid itself. There is no special hardware and nothing to install."
     },
     {
-      "answer": "Press the Fullscreen button on the timer. To leave, press Escape on a keyboard — the only control worth keeping within a student's reach is the clock itself.",
-      "question": "How do I get the timer onto the projector?"
+      "question": "What happens if the screen connection drops mid-countdown?",
+      "answer": "The countdown keeps accurate time in the browser on the computer even if the projector image is lost. Reconnect or re-mirror the display, press Fullscreen again, and the correct time remaining is back on the screen."
     },
     {
-      "answer": "Yes. The alarm sound plays through whatever speakers the computer is connected to, including the projector's or a classroom speaker, and the clock flashes at zero so the room sees the task is over even if the audio is quiet.",
-      "question": "Will the alarm play through the projector speakers?"
+      "question": "Does it still work if the internet drops after the page loads?",
+      "answer": "Yes. Once the page is loaded, the countdown, the fullscreen display and the alert all run locally in the browser. A lost connection during a lesson does not stop a running timer."
+    },
+    {
+      "question": "Is there a cost to use the fullscreen display?",
+      "answer": "No. The fullscreen countdown is part of the free tool: no sign-up, no ads, no time limit on use. An optional Teacher plan adds more themed scenes, synced presets and exam mode, but the projected countdown itself is free."
     }
   ],
   "schema": {
@@ -80,17 +137,16 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Fullscreen Classroom Timer",
+        "name": "Classroom Timer — Fullscreen",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Any (web browser)",
         "url": "https://classroomtimertool.com/fullscreen/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        ]
+        "description": "Project a fullscreen countdown on the classroom screen with an audible and visual alert at zero. Free, no sign-up, runs in the browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }

@@ -1,55 +1,54 @@
 {
   "title": "Privacy Policy – Classroom Timer",
-  "description": "How Classroom Timer handles data: the timer runs in your browser, no account is needed for free use, and payments go through Stripe.",
+  "description": "How Classroom Timer handles data: the free timer needs no account, payments run through Stripe, and contact messages are kept only to reply.",
   "h1": "Privacy Policy",
-  "heroText": "Classroom Timer is built to need as little of your data as possible. The timer runs in your browser, free use needs no account, and this page explains the small number of cases where anything is stored at all.",
-  "ctas": [
-    {
-      "label": "Write to us",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This policy explains what data Classroom Timer collects, why, and what you can ask us to do about it.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "Using the free timer collects nothing about you: durations are set on your device and nothing about your class is uploaded. The site does not use advertising trackers.",
+      "body": "The free timer collects nothing from you: it runs in your browser and no personal data is required to use it.",
       "items": [
         {
-          "title": "Messages you send",
-          "body": "If you write through the contact form, we keep your message and reply address only as long as needed to answer it."
+          "title": "Contact messages",
+          "body": "When you write through the contact form, we keep your message and email address to reply, then only as long as the conversation needs."
         },
         {
           "title": "Payment data",
-          "body": "Teacher-plan payments are processed by Stripe. Card details go to Stripe, not to this site; we see only the billing status of a subscription."
+          "body": "Subscriptions are billed by our payment provider, Stripe. We never see or store your card details; Stripe handles them under its own privacy terms."
+        },
+        {
+          "title": "Account data",
+          "body": "A Teacher plan account holds your email address and the presets you save, so they can sync across your devices."
         }
       ]
     },
     {
-      "id": "childrens-privacy",
+      "id": "children",
       "title": "Children's privacy",
-      "body": "This site is built for use in classrooms, and it stays on the right side of children's privacy rules by design: no account is needed for the tool, and no personal data about students is collected. We follow the approach set out in the FTC's [children's privacy guidance](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy)."
+      "body": "The timer is built for classroom display and requires no account, so children can use it without giving any personal information. We do not knowingly collect data from children; if you believe a child has given us personal data, write to us and we will delete it.",
+      "image": {
+        "src": "/images/contact-classroom-door.png",
+        "alt": "A quiet school corridor outside a classroom door",
+        "credit": "Pixabay via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/white-wall-paint-hallway-373488/"
+      }
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the duration you set and whether it finished) so the page can show your own recent timings, and that summary never leaves your browser. Nothing you enter into the timer — durations, themes, saved presets on the Teacher plan — is sent to a server or shared with anyone. Clearing your browser data removes it."
-    },
-    {
-      "id": "changes-and-contact",
-      "title": "Changes and questions",
-      "body": "If this policy changes materially, the changed version appears on this page with a new date. Questions about anything here go through the contact form."
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can ask us what data we hold about you, ask for a correction, or ask for deletion. Write through the [contact form](/contact/) and we will action the request. Our [terms of use](/terms/) sit alongside this policy."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Privacy Policy – Classroom Timer",
+    "url": "https://classroomtimertool.com/privacy/",
     "publisher": {
       "@type": "Organization",
-      "name": "Classroom Timer",
-      "url": "https://classroomtimertool.com/"
+      "name": "Classroom Timer"
     }
   }
 }

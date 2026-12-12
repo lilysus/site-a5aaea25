@@ -1,123 +1,130 @@
 {
   "title": "Classroom Timer Pricing – Free Plan & Teacher Plan",
-  "description": "Use the countdown timer free, no account. The Teacher plan adds 24 themed timers, 100 saved presets and exam mode for $3 a month or $30 a year.",
-  "h1": "Classroom Timer pricing: free timer, Teacher plan",
-  "heroText": "Every countdown on Classroom Timer is free to use, with no account needed. The Teacher plan exists for one thing: a whole school year of themed timers, saved presets and exam mode for less than the cost of one coffee a month.",
+  "description": "Use the countdown free, no account needed. The Teacher plan at $3 a month or $30 a year adds all 24 themed scenes, 100 saved presets, exam mode and sync.",
+  "h1": "Classroom Timer pricing",
+  "heroText": "The countdown is free for every classroom. The Teacher plan is for teachers who want their presets saved, exam mode for tests, and the full set of themed scenes on any device they teach from.",
   "ctas": [
     {
-      "label": "Time your next lesson free",
-      "href": "/fullscreen/",
-      "primary": true
+      "label": "Start free on the homepage",
+      "href": "/",
+      "primary": false
     },
     {
-      "label": "Contact us about plans",
-      "href": "/contact/",
-      "primary": false
+      "label": "Get the Teacher plan",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "teacher",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Two ways to use the site: free, for the timer itself; or the Teacher plan, for the extras that save setup time across a school year.",
+      "body": "Choose monthly or yearly billing with the toggle; yearly works out cheaper per month.",
       "items": [
         {
-          "title": "Free — for any teacher trying it",
-          "body": "The full countdown timer at $0: set a duration, run it fullscreen on your projector, and get the alert at zero. No sign-up, no card."
+          "title": "School",
+          "body": "$0 — the everyday countdown for any classroom. You get the full countdown timer, the large fullscreen display, the audible and visual alert at zero, and themed scenes to try. No account, no sign-up."
         },
         {
-          "title": "Teacher — monthly, $3 a month",
-          "body": "For one teacher's classroom, month to month. Includes 24 themed timers, 100 saved presets and exam mode. Cancel whenever."
+          "title": "Teacher — monthly",
+          "body": "$3 a month, billed monthly. Recommended. All 24 themed scenes, 100 saved presets, exam mode for tests, and your timers synced across every device you teach from."
         },
         {
-          "title": "Teacher — yearly, $2.50 a month",
-          "body": "The same 24 themes, 100 saved presets and exam mode, billed $30 once a year. That is $2.50 a month — save 17% against monthly and pay once in September."
+          "title": "Teacher — yearly",
+          "body": "$2.50 a month, billed $30 yearly — save 17% against monthly. The same plan as the monthly Teacher tier: all 24 themed scenes, 100 saved presets, exam mode, sync."
         }
       ],
+      "image": {
+        "src": "/images/pricing-teacher-laptop.png",
+        "alt": "Teacher working on a laptop in a classroom",
+        "credit": "Vitaly Gariev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/educator-working-on-laptop-in-classroom-environment-39190907/"
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "School and Teacher side by side",
         "columns": [
-          "Teacher monthly",
-          "Teacher yearly"
+          "School",
+          "Teacher"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$3 a month"
+              "Themed scenes",
+              "A set to try"
             ],
             "status": "working",
-            "recordKey": "price",
-            "observedAt": "2026-12-05"
-          },
-          {
-            "cells": [
-              "Themed timers",
-              "24"
-            ],
-            "status": "working",
-            "recordKey": "themes",
-            "observedAt": "2026-12-05"
+            "recordKey": "cmp-scenes",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://classroomtimertool.com/pricing/"
           },
           {
             "cells": [
               "Saved presets",
-              "100"
+              "None"
             ],
             "status": "working",
-            "recordKey": "presets",
-            "observedAt": "2026-12-05"
+            "recordKey": "cmp-presets",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://classroomtimertool.com/pricing/"
           },
           {
             "cells": [
               "Exam mode",
-              "Included"
+              "No"
             ],
             "status": "working",
-            "recordKey": "exam-mode",
-            "observedAt": "2026-12-05"
+            "recordKey": "cmp-exam",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://classroomtimertool.com/pricing/"
+          },
+          {
+            "cells": [
+              "Sync across devices",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "cmp-sync",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://classroomtimertool.com/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-05"
+        "lastCheckedAt": "2026-12-06"
       }
     },
     {
-      "id": "checkout",
-      "title": "Start the Teacher plan",
-      "body": "Pick the billing that matches how your school pays. Checkout is handled by Stripe, and both plans carry the same features.",
-      "items": [
-        {
-          "title": "Teacher monthly",
-          "body": "$3 a month, billed each month. Cancel anytime from your account; you keep access to the end of the paid month."
-        }
-      ]
-    },
-    {
-      "id": "guarantee",
-      "title": "The short version",
-      "body": "Secure checkout by Stripe. Cancel anytime; the refund terms are in the FAQ below and the [refund policy](/refund-policy/)."
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout by Stripe. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "What do I actually get for free?",
-      "answer": "Free use is not a trial: it never expires, never asks you to sign in and never asks for a card, with no cap on how often or how long you use it. The Free card above spells out what you get."
-    },
-    {
-      "question": "What does the Teacher plan add?",
-      "answer": "Everything the Teacher cards and the comparison table above spell out, on either billing: the two ways to pay differ only in rhythm and price, not in features. The table is the quickest side-by-side view."
+      "question": "Do I need an account to use the free timer?",
+      "answer": "No. The countdown runs straight from the page with no sign-up. An account only matters when you subscribe to the Teacher plan, because your presets and settings then follow you between devices."
     },
     {
       "question": "How does yearly billing work?",
-      "answer": "Yearly costs $30, charged once, which works out to $2.50 a month instead of $3. You pay at checkout and the plan runs for twelve months from that day."
+      "answer": "The yearly Teacher plan charges once, for twelve months, at a lower rate per month than paying monthly. It renews once a year until you cancel."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, anytime. Cancelling stops the next charge; you keep everything you paid for until the end of the current month or year, then the plan returns to free."
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel from your account and the plan stops renewing. You keep what the plan provides until the end of the period you have already paid for."
     },
     {
-      "question": "What is your refund policy?",
-      "answer": "Refund terms are set out on the refund policy page, linked in the footer. If a yearly plan is not working for your classroom, write through the contact page and we will look at it."
+      "question": "What happens to my presets and scenes if I cancel?",
+      "answer": "Your saved presets stop syncing and the full themed set is no longer available once the paid period ends, but the free countdown keeps working exactly as before."
+    },
+    {
+      "question": "What are the refund terms?",
+      "answer": "Refunds and cancellation are set out in full on the refund and cancellation policy page, which applies to every subscription bought here."
     }
   ],
   "schema": {
@@ -125,33 +132,73 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://classroomtimertool.com/pricing/#page",
-        "name": "Classroom Timer Pricing – Free Plan & Teacher Plan",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Classroom Timer",
-          "url": "https://classroomtimertool.com/"
-        }
+        "name": "Classroom Timer pricing",
+        "url": "https://classroomtimertool.com/pricing/"
       },
       {
         "@type": "Product",
-        "@id": "https://classroomtimertool.com/pricing/#teacher",
         "name": "Classroom Timer Teacher plan",
-        "description": "24 themed timers, 100 saved presets and exam mode for $3 a month or $30 a year.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Classroom Timer"
+        },
         "offers": [
           {
             "@type": "Offer",
             "name": "Teacher monthly",
             "price": "3.00",
-            "priceCurrency": "USD",
-            "url": "https://classroomtimertool.com/pricing/"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Teacher yearly",
             "price": "30.00",
-            "priceCurrency": "USD",
-            "url": "https://classroomtimertool.com/pricing/"
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use the free timer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The countdown runs straight from the page with no sign-up. An account only matters when you subscribe to the Teacher plan, because your presets and settings then follow you between devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does yearly billing work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The yearly Teacher plan charges once, for twelve months, at a lower rate per month than paying monthly. It renews once a year until you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel from your account and the plan stops renewing. You keep what the plan provides until the end of the period you have already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my presets and scenes if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your saved presets stop syncing and the full themed set is no longer available once the paid period ends, but the free countdown keeps working exactly as before."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the refund terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds and cancellation are set out in full on the refund and cancellation policy page, which applies to every subscription bought here."
+            }
           }
         ]
       }

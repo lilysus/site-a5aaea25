@@ -1,50 +1,67 @@
 {
   "title": "Terms of Use – Classroom Timer",
-  "description": "The terms of use for Classroom Timer: free timer use, the Teacher plan, refunds, and the site's independence from the brands it describes.",
+  "description": "The terms that govern use of Classroom Timer: acceptable use, subscriptions and billing, and the limits of the service.",
   "h1": "Terms of Use",
-  "heroText": "These terms cover your use of Classroom Timer: a free browser countdown tool with an optional paid Teacher plan. By using the site you accept them.",
-  "ctas": [
-    {
-      "label": "Read the refund policy",
-      "href": "/refund-policy/",
-      "primary": false
-    }
-  ],
+  "heroText": "These terms govern your use of Classroom Timer. By using the site you accept them.",
+  "ctas": [],
   "sections": [
     {
-      "id": "using-the-site",
+      "id": "acceptable-use",
       "title": "Using the site",
-      "body": "The countdown timer is free to use and provided as it is, without a warranty of fitness for a particular purpose. You agree not to disrupt the site or use it unlawfully.",
+      "body": "The timer is free to use for teaching, study and any lawful purpose.",
       "items": [
         {
-          "title": "Your classroom's use",
-          "body": "You may use the timer with your classes on any devices your school allows. Nothing on the site is a substitute for supervising children."
+          "title": "No misuse",
+          "body": "Do not attempt to break, overload or automate access to the site beyond normal use."
         },
         {
-          "title": "The Teacher plan",
-          "body": "The paid plan is billed through Stripe at the price shown on the pricing page at signup. Cancelling stops future charges; access runs to the end of the paid period."
+          "title": "Classroom use",
+          "body": "Teachers and students may project and use the timer freely in lessons; no licence is needed for that."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and billing",
+      "body": "Paid plans are described on the pricing page and billed through Stripe. Subscriptions renew each period until cancelled; cancelling stops the next charge and keeps access until the paid period ends. Refunds follow the refund and cancellation policy.",
+      "items": [
+        {
+          "title": "Price changes",
+          "body": "If prices change, the change applies from your next renewal; you will never be charged a new price mid-period."
         }
       ]
     },
     {
       "id": "independence",
       "title": "Independence",
-      "body": "Classroom Timer is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any other timer product, school platform or brand named anywhere on the site."
+      "body": "Classroom Timer is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other timer product, school platform or brand named on this site.",
+      "items": [
+        {
+          "title": "Names and trademarks",
+          "body": "Product and brand names that appear belong to their owners and are used only to describe things factually."
+        }
+      ]
     },
     {
-      "id": "liability-and-changes",
+      "id": "liability",
       "title": "Liability and changes",
-      "body": "The site is offered as it is; the owner is not liable for losses arising from its use, to the extent the law allows. These terms may be updated, and the current version always lives on this page."
+      "body": "The timer is provided as-is. Do not rely on it for safety-critical timing; always keep a backup alarm for exams or timed assessments. We may update these terms; the current version always lives on this page.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "Questions about these terms go through the contact form on the contact page."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Terms of Use – Classroom Timer",
+    "url": "https://classroomtimertool.com/terms/",
     "publisher": {
       "@type": "Organization",
-      "name": "Classroom Timer",
-      "url": "https://classroomtimertool.com/"
+      "name": "Classroom Timer"
     }
   }
 }

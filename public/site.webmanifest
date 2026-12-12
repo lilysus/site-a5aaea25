@@ -4,8 +4,8 @@
   "description": "Free fullscreen classroom timer: huge digits readable from the back of the room, an alarm the whole class hears, themed timers for every routine. No sign-up, no ads.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0f1d33",
-  "theme_color": "#0f1d33",
+  "background_color": "#16232e",
+  "theme_color": "#16232e",
   "icons": [
     {
       "src": "/favicon.svg",

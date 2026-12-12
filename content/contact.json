@@ -1,63 +1,67 @@
 {
   "title": "Contact Classroom Timer",
-  "description": "Write to the Classroom Timer team through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "description": "Write to the owner of Classroom Timer through the message form. Tell us what went wrong or what you need and we will reply by email.",
   "h1": "Contact Classroom Timer",
-  "heroText": "Classroom Timer is an independent site run by its owner. The message form below reaches that owner directly: write in English, say what you were doing, and you will hear back within a few days.",
+  "heroText": "This site is run by its owner, an independent site, and your message goes straight to them. Use the form on this page; we read every message and reply by email.",
   "ctas": [
     {
-      "label": "Back to the timer",
-      "href": "/fullscreen/",
+      "label": "Write your message below",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "One subject per message keeps the answer fast. Whatever you write, include what you set and what you expected.",
+      "title": "What to write about",
+      "body": "Whatever brought you here, include enough detail for us to act on it.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "The duration you set and the result you expected. 'The five-minute countdown ended early' is answerable; 'it is broken' is not."
+          "body": "Tell us the duration you set and what the timer showed or did instead. A screenshot description helps."
         },
         {
           "title": "A missing feature",
-          "body": "What you tried to do and where you got stuck, on which device and browser."
+          "body": "Describe what you tried to do and where you got stuck. Requests shape what we build next."
         },
         {
-          "title": "A plan or billing question",
-          "body": "The plan you are on and the charge in question. Payment details themselves never belong in a message."
+          "title": "A billing or plan question",
+          "body": "Include the email address on the subscription and what the charge or plan question is about."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "What data you are asking about and the account or email it relates to."
+          "title": "Privacy or deletion requests",
+          "body": "Say what data your request covers. We handle these first, per the privacy policy."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "The form is for this site's own tool and plans. Homework help, school IT policies and third-party products are outside it.",
+      "body": "A few things fall outside what the site does, so we can't answer them.",
       "items": [
         {
-          "title": "Other sites and software",
-          "body": "Problems with a different timer, a school portal or a projector's own software need that product's own support."
+          "title": "School IT setup",
+          "body": "We cannot configure your school's network, projector or devices. Ask your IT team, then the timer usually just works."
         },
         {
-          "title": "Your school's decisions",
-          "body": "Device rules, allowed websites and firewall settings are your school's IT call, not something this site can override."
+          "title": "Homework and subject help",
+          "body": "The site provides a timer, not teaching content, so we cannot help with assignments."
+        },
+        {
+          "title": "Other companies' products",
+          "body": "Questions about other timers or tools should go to their own makers."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Classroom Timer",
+    "@type": "Article",
+    "headline": "Contact Classroom Timer",
+    "url": "https://classroomtimertool.com/contact/",
     "publisher": {
       "@type": "Organization",
-      "name": "Classroom Timer",
-      "url": "https://classroomtimertool.com/"
+      "name": "Classroom Timer"
     }
   }
 }
