@@ -5,15 +5,17 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import { TenMinutePage } from "./ToolPage";
 import { FifteenMinutePage } from "./ToolPage";
 import { FiveMinutePage } from "./ToolPage";
-import { TenMinutePage } from "./ToolPage";
 import { ContactPage } from "./InfoPage";
+import { CookiesPage } from "./InfoPage";
 import { ExamTimerPage } from "./ToolPage";
 import { FullscreenPage } from "./ToolPage";
 import { PricingPage } from "./InfoPage";
 import { PrivacyPage } from "./InfoPage";
 import { RefundPolicyPage } from "./InfoPage";
+import { RefundPage } from "./InfoPage";
 import { SensoryTimerPage } from "./ToolPage";
 import { TermsPage } from "./InfoPage";
 import { ThemedTimerPage } from "./ToolPage";
@@ -34,11 +36,13 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/15-minute-timer/": FifteenMinutePage,
   "/5-minute-timer/": FiveMinutePage,
   "/contact/": ContactPage,
+  "/cookies/": CookiesPage,
   "/exam-timer/": ExamTimerPage,
   "/fullscreen/": FullscreenPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  "/refund/": RefundPage,
   "/sensory-timer/": SensoryTimerPage,
   "/terms/": TermsPage,
   "/themed-classroom-timer/": ThemedTimerPage,

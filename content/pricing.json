@@ -25,16 +25,33 @@
       "body": "Choose monthly or yearly billing with the toggle; yearly works out cheaper per month.",
       "items": [
         {
-          "title": "School",
-          "body": "$0 — the everyday countdown for any classroom. You get the full countdown timer, the large fullscreen display, the audible and visual alert at zero, and themed scenes to try. No account, no sign-up."
+          "title": "Free",
+          "price": "$0",
+          "unit": "",
+          "terms": "no account, no sign-up",
+          "body": "The everyday countdown for any classroom: the full countdown timer, the large fullscreen display, the audible and visual alert at zero, and themed scenes to try. No account, no sign-up."
         },
         {
           "title": "Teacher — monthly",
-          "body": "$3 a month, billed monthly. Recommended. All 24 themed scenes, 100 saved presets, exam mode for tests, and your timers synced across every device you teach from."
+          "price": "$3",
+          "unit": "/month",
+          "terms": "billed monthly · cancel anytime",
+          "body": "All 24 themed scenes, 100 saved presets, exam mode for tests, and your timers synced across every device you teach from."
         },
         {
           "title": "Teacher — yearly",
-          "body": "$2.50 a month, billed $30 yearly — save 17% against monthly. The same plan as the monthly Teacher tier: all 24 themed scenes, 100 saved presets, exam mode, sync."
+          "price": "$2.50",
+          "unit": "/month",
+          "terms": "billed $30 yearly · save 17% against monthly",
+          "popular": true,
+          "body": "The same plan as the monthly Teacher tier: all 24 themed scenes, 100 saved presets, exam mode for tests, and sync across every device you teach from."
+        },
+        {
+          "title": "School",
+          "price": "",
+          "unit": "",
+          "terms": "priced per school",
+          "body": "The Teacher plan for every teacher at your school: one invoice or purchase order for the school year, and priority support by email."
         }
       ],
       "image": {
@@ -51,14 +68,16 @@
       "table": {
         "caption": "School and Teacher side by side",
         "columns": [
-          "School",
+          "",
+          "Free",
           "Teacher"
         ],
         "rows": [
           {
             "cells": [
               "Themed scenes",
-              "A set to try"
+              "4 themed scenes",
+              "All 24 themed scenes"
             ],
             "status": "working",
             "recordKey": "cmp-scenes",
@@ -68,7 +87,8 @@
           {
             "cells": [
               "Saved presets",
-              "None"
+              "This device only",
+              "100 synced presets"
             ],
             "status": "working",
             "recordKey": "cmp-presets",
@@ -78,7 +98,8 @@
           {
             "cells": [
               "Exam mode",
-              "No"
+              "No",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "cmp-exam",
@@ -88,7 +109,8 @@
           {
             "cells": [
               "Sync across devices",
-              "No"
+              "No",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "cmp-sync",
@@ -124,7 +146,7 @@
     },
     {
       "question": "What are the refund terms?",
-      "answer": "Refunds and cancellation are set out in full on the refund and cancellation policy page, which applies to every subscription bought here."
+      "answer": "Refunds and cancellation are set out in full on the [refund and cancellation policy page](/refund-policy/), which applies to every subscription bought here."
     }
   ],
   "schema": {
@@ -171,6 +193,7 @@
           {
             "@type": "Question",
             "name": "How does yearly billing work?",
+            "answer": "",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The yearly Teacher plan charges once, for twelve months, at a lower rate per month than paying monthly. It renews once a year until you cancel."

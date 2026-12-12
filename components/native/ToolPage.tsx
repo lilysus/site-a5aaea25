@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 import CountdownTimer from "./CountdownTimer";
-import { FaqBlock, InlineText, PageHeader, PageShell, SectionBlock, containerStyle, linkHref } from "./PageKit";
+import ThemeTimer from "./ThemeTimer";
+import { FaqBlock, InlineText, PageShell, SectionBlock, containerStyle, linkHref } from "./PageKit";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -25,10 +26,14 @@ export function ToolPage({
   content,
   config,
   timer,
+  toolNode,
   relatedLinks,
   freshness,
 }: NativeRouteProps & {
-  timer: TimerProps;
+  // Either a CountdownTimer config (`timer`) or a ready-made tool node
+  // (`toolNode`, the theme-timer pages carry one).
+  timer?: TimerProps;
+  toolNode?: ReactNode;
   // Quiet related-page links rendered just under the tool (a tool_variant
   // page links to the sibling preset the frozen copy names).
   relatedLinks?: { label: string; href: string }[];
@@ -37,28 +42,37 @@ export function ToolPage({
   const lastUpdated = route.lastModified ?? new Date().toISOString().slice(0, 10);
   return (
     <PageShell config={config} currentPath={route.path}>
-      <PageHeader content={content} />
-      <div style={containerStyle({ paddingBlock: "var(--space-group)" })}>
-        <section id="tool" aria-label={ui.start}>
-          <CountdownTimer ui={ui} {...timer} toolId={timer.toolId ?? "countdown-timer"} />
+      <div className="tool-head" style={containerStyle({ textAlign: "center" })}>
+        <h1 style={{ textWrap: "balance", margin: "0 auto" }}>{content.h1}</h1>
+      </div>
+      <div className="tool-wrap" style={containerStyle({})}>
+        <section id="tool" aria-label={ui.start} className="narrow-tool">
+          {toolNode ?? <CountdownTimer ui={ui} {...(timer ?? {})} toolId={timer?.toolId ?? "countdown-timer"} />}
         </section>
-        {relatedLinks?.length ? (
-          <p style={{ margin: "var(--space-related) 0 0" }}>
-            {relatedLinks.map((link) => (
-              <a key={link.href} className="quiet-link" href={link.href}>
-                {link.label}
-              </a>
-            ))}
-          </p>
-        ) : null}
-        {freshness ? (
-          <p className="updated-note" style={{ margin: "var(--space-related) 0 0" }}>
-            Last updated:{" "}
-            <time dateTime={lastUpdated}>
-              {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
-            </time>
-          </p>
-        ) : null}
+        <div className="hero-intro">
+          {content.heroText ? (
+            <p>
+              <InlineText text={content.heroText} />
+            </p>
+          ) : null}
+          {relatedLinks?.length ? (
+            <p className="hero-links">
+              {relatedLinks.map((link) => (
+                <a key={link.href} className="quiet-link" href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </p>
+          ) : null}
+          {freshness ? (
+            <p className="updated-note">
+              Last updated:{" "}
+              <time dateTime={lastUpdated}>
+                {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
+          ) : null}
+        </div>
       </div>
       <div className="section-grid" style={{ gap: "var(--space-section)", paddingBlock: "var(--space-section) 0" }}>
         {content.sections.map((section) => (
@@ -162,17 +176,28 @@ export function ThemedTimerPage({ route, content, config }: NativeRouteProps): R
     .filter((cta): cta is { label: string; href: string } =>
       Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/") && String((cta as { href?: unknown }).href) !== route.path)
     .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+  // The themed page's declared tool is theme-timer: the scene picker and the
+  // stage carry the countdown, with the same Start/Pause/Stop contract.
   return (
     <ToolPage
       route={route}
       content={content}
       config={config}
-      timer={{ variant: "standard", initialMinutes: 10, toolId: "countdown-themed" }}
+      toolNode={<ThemeTimer ui={ui} initialMinutes={10} initialSeconds={0} />}
       relatedLinks={relatedLinks}
     />
   );
 }
 
-export function SensoryTimerPage(props: NativeRouteProps): ReactNode {
-  return <ToolPage {...props} timer={{ variant: "sensory", initialMinutes: 5 }} />;
+export function SensoryTimerPage({ route, content, config }: NativeRouteProps): ReactNode {
+  // The sensory page's declared tool is theme-timer too, in its calm
+  // presentation: the scene sets the mood, the digits stay quiet.
+  return (
+    <ToolPage
+      route={route}
+      content={content}
+      config={config}
+      toolNode={<ThemeTimer ui={ui} variant="calm" initialTheme="Ocean" initialMinutes={5} initialSeconds={0} />}
+    />
+  );
 }

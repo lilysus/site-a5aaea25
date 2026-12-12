@@ -9,8 +9,21 @@ import type { UiStrings } from "../../lib/ui-strings";
 // the depleting ring and the end alert behave exactly like the plain timer.
 // The scenes are CSS drawn locally — nothing is fetched at run time.
 
-const THEMES = ["Space", "Ocean", "Seasons", "Holidays"] as const;
-type Theme = (typeof THEMES)[number];
+const THEMES = [
+  { value: "space", label: "Space" },
+  { value: "ocean", label: "Ocean" },
+  { value: "seasons", label: "Seasons" },
+  { value: "holidays", label: "Holidays" },
+] as const;
+type Theme = (typeof THEMES)[number]["value"];
+const THEME_LABEL = Object.fromEntries(THEMES.map((t) => [t.value, t.label])) as Record<Theme, string>;
+
+// Scene ids are the lowercase spec values; callers may pass a display name
+// ("Ocean"), so normalise before it reaches state.
+function normalizeTheme(value?: string): Theme {
+  const t = (value ?? "").toLowerCase();
+  return THEMES.some((x) => x.value === t) ? (t as Theme) : "space";
+}
 
 const SCENE_DOTS: Array<{ left: string; top: string; delay: string }> = [
   { left: "8%", top: "18%", delay: "0s" },
@@ -27,10 +40,22 @@ function clampPart(value: number, max: number): number {
   return Math.min(Math.floor(value), max);
 }
 
-export default function ThemeTimer({ ui }: { ui: UiStrings }) {
-  const [theme, setTheme] = useState<Theme>("Space");
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(30);
+export default function ThemeTimer({
+  ui,
+  variant,
+  initialTheme,
+  initialMinutes,
+  initialSeconds,
+}: {
+  ui: UiStrings;
+  variant?: "stage" | "calm";
+  initialTheme?: string;
+  initialMinutes?: number;
+  initialSeconds?: number;
+}) {
+  const [theme, setTheme] = useState<Theme>(normalizeTheme(initialTheme));
+  const [minutes, setMinutes] = useState(initialMinutes ?? 0);
+  const [seconds, setSeconds] = useState(initialSeconds ?? 30);
   const [remaining, setRemaining] = useState(30);
   const [running, setRunning] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -161,20 +186,20 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       : ui.statusReady;
 
   return (
-    <div className="tool ss-tool" data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"} data-state={ended ? "success" : running && !paused && !live ? "working" : running ? "success" : "idle"}>
+    <div className={"tool" + (variant === "calm" ? " calm" : "")} data-capability="theme-timer" data-operation="start" data-tool="theme-timer" data-running={running && !paused ? "true" : "false"} data-ended={ended ? "true" : "false"} data-state={ended ? "success" : running && !paused && !live ? "working" : running ? "success" : "idle"}>
       <div className="flash" aria-hidden="true" />
       <div className="field">
         <label htmlFor="tt-theme">{ui.theme}</label>
         <select
           id="tt-theme"
           data-theme-select
-          data-tool-input="theme"
+          data-tool-input="scene"
           value={theme}
           onChange={(event) => setTheme(event.target.value as Theme)}
         >
-          {THEMES.map((name) => (
-            <option key={name} value={name}>
-              {name}
+          {THEMES.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
             </option>
           ))}
         </select>
@@ -183,9 +208,9 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
       <div
         className="tt-stage"
         data-theme-stage
-        data-theme={theme.toLowerCase()}
+        data-theme={theme}
         role="img"
-        aria-label={`${theme} themed countdown stage`}
+        aria-label={`${THEME_LABEL[theme]} themed countdown stage`}
       >
         <div className="scene" aria-hidden="true">
           {SCENE_DOTS.map((dot, index) => (
@@ -209,7 +234,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
             />
           </svg>
           <div className="time" data-tool-output>
-            <div className="timer-label" aria-live="off">{theme}</div>
+            <div className="timer-label" aria-live="off">{THEME_LABEL[theme]}</div>
             <div className={"digits" + (ended ? " alert" : remaining <= 10 && running ? " soon" : "")} data-timer-output data-state={ended ? "ended" : running && !paused ? "running" : "ready"}>
               {display}
             </div>
@@ -230,7 +255,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
             min={0}
             max={99}
             data-theme-minutes
-            data-tool-input="tm"
+            data-tool-input="minutes"
             value={minutes}
             onChange={(event) => setMinutes(clampPart(event.target.valueAsNumber, 99))}
           />
@@ -243,7 +268,7 @@ export default function ThemeTimer({ ui }: { ui: UiStrings }) {
             min={0}
             max={59}
             data-theme-seconds
-            data-tool-input="ts"
+            data-tool-input="seconds"
             value={seconds}
             onChange={(event) => setSeconds(clampPart(event.target.valueAsNumber, 59))}
           />

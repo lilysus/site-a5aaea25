@@ -7,10 +7,12 @@ import { trackEvent } from "@/lib/track";
 
 export type TimerVariant = "standard" | "exam" | "sensory" | "fullscreen";
 
-const PRESETS = [1, 2, 3, 5, 10, 15, 20, 30];
+const PRESETS = [1, 5, 10, 20];
 const RING_C = 754; // 2π × r 120
+import { LimitCard, type PaywallOffer } from "@/components/Paywall";
+
 const FREE_THEMES = [
-  { value: "plain", label: "Plain" },
+  { value: "classic", label: "Plain" },
   { value: "space", label: "Space" },
   { value: "ocean", label: "Ocean" },
   { value: "seasons", label: "Seasons" },
@@ -39,6 +41,7 @@ export default function CountdownTimer({
   initialMinutes = 5,
   initialSeconds = 0,
   showTheme = true,
+  rememberDuration = false,
 }: {
   ui: UiStrings;
   variant?: TimerVariant;
@@ -46,6 +49,7 @@ export default function CountdownTimer({
   initialMinutes?: number;
   initialSeconds?: number;
   showTheme?: boolean;
+  rememberDuration?: boolean;
 }) {
   const [minutes, setMinutes] = useState(initialMinutes);
   const [seconds, setSeconds] = useState(initialSeconds);
@@ -53,7 +57,7 @@ export default function CountdownTimer({
   const [total, setTotal] = useState(initialMinutes * 60 + initialSeconds || 300);
   const [remaining, setRemaining] = useState(initialMinutes * 60 + initialSeconds || 300);
   const [status, setStatus] = useState<Status>("ready");
-  const [theme, setTheme] = useState<string>("plain");
+  const [theme, setTheme] = useState<string>("classic");
   const [volume, setVolume] = useState(variant === "exam" ? 0 : 65);
   const [muted, setMuted] = useState(variant === "exam");
   // The free-allowance upgrade note: shown when the visitor reaches past the
@@ -101,14 +105,58 @@ export default function CountdownTimer({
     }
     const stored = window.localStorage.getItem("ct-kidsafe");
     if (stored === "1") setKidSafe(true);
+    // No URL duration: the generic tool restores the last duration the visitor
+    // set (spec sample reload-persistence). Keyword pages keep their promised
+    // default; URL parameters always beat the stored value.
+    if (total2 <= 0 && rememberDuration) {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem("ct-timer") ?? "null") as
+          | { m?: number; s?: number }
+          | null;
+        const sm = Math.min(180, Math.max(0, Math.floor(Number(saved?.m) || 0)));
+        const ss = Math.min(59, Math.max(0, Math.floor(Number(saved?.s) || 0)));
+        const st = sm * 60 + ss;
+        if (st > 0) {
+          setMinutes(sm);
+          setSeconds(ss);
+          setTotal(st);
+          setRemaining(st);
+        }
+      } catch {
+        /* private mode: the default duration stays */
+      }
+    }
     return () => {
       if (baseTitleRef.current) document.title = baseTitleRef.current;
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rememberDuration]);
+
+  // Persist the set duration so a reload brings it back. minutes/seconds do
+  // not change while a run is in progress, so this stores the set duration.
+  useEffect(() => {
+    if (!rememberDuration) return;
+    try {
+      window.localStorage.setItem("ct-timer", JSON.stringify({ m: minutes, s: seconds }));
+    } catch {
+      /* private mode: nothing to store */
+    }
+  }, [minutes, seconds, rememberDuration]);
+
+  // The pricing contract's entry offer: the Teacher monthly plan is the
+  // cheapest paid way in and the card's button goes straight to its checkout.
+  // Its words live in ui-strings; the ids and href are the contract's own.
+  const teacherOffer: PaywallOffer = {
+    id: "teacher",
+    tierId: "teacher",
+    button: ui.limitOfferButton,
+    terms: ui.limitOfferTerms,
+    href: "/api/pay/checkout?plan=teacher",
+  };
 
   // Picking the locked option is the moment the free visitor reaches the free
   // allowance limit (pricing contract: free gets 5 starter themes). The select
-  // is controlled, so it snaps back to the current theme; the upgrade note
+  // is controlled, so it snaps back to the current theme; the limit card
   // explains what is beyond it, without blocking the timer.
   const onThemeChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
     if (e.target.value === LOCKED_THEME) {
@@ -412,6 +460,32 @@ export default function CountdownTimer({
       role="region"
     >
       <div className="flash" aria-hidden="true" />
+      <div className="presets" role="group" aria-label={ui.presets}>
+        {PRESETS.map((min) => (
+          <button
+            key={min}
+            type="button"
+            aria-pressed={status === "ready" && minutes === min && seconds === 0}
+            data-active={status === "ready" && minutes === min && seconds === 0 ? "true" : undefined}
+            onClick={() => usePreset(min)}
+          >
+            {formatMessage(ui.presetMinutes, { n: min })}
+          </button>
+        ))}
+      </div>
+
+      <p className="example-row">
+        <button
+          type="button"
+          className="example-link"
+          data-shipsite-example
+          onClick={() => { setPart("m", 5); setPart("s", 0); setLabel("Reading circle"); }}
+        >
+          {ui.loadExample}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
+      </p>
+
       <div className="dial">
         <svg viewBox="0 0 280 280" aria-hidden="true">
           <circle className="track" cx="140" cy="140" r="120" />
@@ -451,7 +525,7 @@ export default function CountdownTimer({
               min={0}
               max={180}
               inputMode="numeric"
-              data-tool-input="m"
+              data-tool-input="minutes"
               value={minutes}
               onChange={(e) => setPart("m", e.target.valueAsNumber)}
             />
@@ -468,77 +542,14 @@ export default function CountdownTimer({
               min={0}
               max={59}
               inputMode="numeric"
-              data-tool-input="s"
+              data-tool-input="seconds"
               value={seconds}
               onChange={(e) => setPart("s", e.target.valueAsNumber)}
             />
             <button type="button" aria-label={ui.increaseSeconds} onClick={() => bump("s", 1)}>+</button>
           </div>
         </div>
-        <div className="field">
-          <label htmlFor="ct-label">{ui.labelOptional}</label>
-          <input
-            id="ct-label"
-            type="text"
-            placeholder={ui.labelPlaceholder}
-            data-tool-input="label"
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-          />
-        </div>
-        {showTheme && (
-          <div className="field">
-            <label htmlFor="ct-theme">{ui.theme}</label>
-            <select id="ct-theme" data-tool-input="theme" value={theme} onChange={onThemeChange}>
-              {FREE_THEMES.map((t) => (
-                <option key={t.value} value={t.value}>{t.label}</option>
-              ))}
-              <option value={LOCKED_THEME}>{ui.themeLockedOption}</option>
-            </select>
-            {showUpgrade && (
-              <div className="upgrade-note" role="status" data-shipsite-limit-card="theme-limit">
-                <strong className="upgrade-title">{ui.upgradeTitle}</strong>
-                <span className="upgrade-body">{ui.upgradeBody}</span>
-                <span className="upgrade-actions">
-                  <Link className="btn btn-secondary" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="teacher">{ui.upgradeCta}</Link>
-                  <button type="button" className="quiet-link" onClick={() => setShowUpgrade(false)}>
-                    {ui.upgradeDismiss}
-                  </button>
-                </span>
-                <span className="upgrade-free">{ui.upgradeFreeNote}</span>
-              </div>
-            )}
-          </div>
-        )}
       </div>
-
-      {/* One row of quiet links (P19 one-path + re-check finding at 1440px):
-          the preset lengths and the example load share a single row; the
-          credit line sits under it as plain text. */}
-      <div className="presets" role="group" aria-label={ui.presets}>
-        {PRESETS.map((min) => (
-          <button
-            key={min}
-            type="button"
-            data-active={status === "ready" && minutes === min && seconds === 0 ? "true" : undefined}
-            onClick={() => usePreset(min)}
-          >
-            {formatMessage(ui.presetMinutes, { n: min })}
-          </button>
-        ))}
-        <button
-          type="button"
-          className="example-link"
-          data-shipsite-example
-          onClick={() => { setPart("m", 5); setPart("s", 0); setLabel("Reading circle"); }}
-        >
-          {ui.loadExample}
-        </button>
-      </div>
-
-      <p className="example-row">
-        <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
-      </p>
 
       {rangeWarn ? (
         <p className="range-note" role="status" data-tool-note>
@@ -588,7 +599,9 @@ export default function CountdownTimer({
       <p className={"hold-note" + (holdHint ? " show" : "")}>{ui.holdHint}</p>
       <p className="hint idle-hint">{ui.idleHint}</p>
       <p className="hint run-hint">{ui.runHint}</p>
-      <p className="end-note">{quiet ? ui.alarmPlayedSilent : ui.endNote}</p>
+      {status === "ended" ? (
+        <p className="end-note" role="status">{quiet ? ui.alarmPlayedSilent : ui.endNote}</p>
+      ) : null}
 
       <div className="vol">
         <label htmlFor="ct-vol">{ui.alarmVolume}</label>
@@ -623,7 +636,7 @@ export default function CountdownTimer({
             const s = total % 60;
             if (m) params.set("m", String(m));
             if (s) params.set("s", String(s));
-            if (FREE_THEMES.some((t) => t.value === theme) && theme !== "plain") params.set("theme", theme);
+            if (FREE_THEMES.some((t) => t.value === theme) && theme !== "classic") params.set("theme", theme);
             const qs = params.toString();
             const url = `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
             trackEvent("export", { format: "link", minutes: m, seconds: s });
@@ -642,6 +655,39 @@ export default function CountdownTimer({
       <details className="settings" open={showSettings}>
         <summary onClick={(e) => { e.preventDefault(); setShowSettings((s) => !s); }}>{ui.settings}</summary>
         <div className="settings-body">
+          <div className="field">
+            <label htmlFor="ct-label">{ui.labelOptional}</label>
+            <input
+              id="ct-label"
+              type="text"
+              placeholder={ui.labelPlaceholder}
+              data-tool-input="label"
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+            />
+          </div>
+          {showTheme && (
+            <div className="field">
+              <label htmlFor="ct-theme">{ui.theme}</label>
+              <select id="ct-theme" data-tool-input="theme" value={theme} onChange={onThemeChange}>
+                {FREE_THEMES.map((t) => (
+                  <option key={t.value} value={t.value}>{t.label}</option>
+                ))}
+                <option value={LOCKED_THEME}>{ui.themeLockedOption}</option>
+              </select>
+              {showUpgrade && (
+                <LimitCard
+                  offer={teacherOffer}
+                  title={ui.upgradeTitle}
+                  limit={{ free: 5, paid: 24, unit: ui.themeUnit }}
+                  freeLabel={ui.planFreeLabel}
+                  paidLabel={ui.planTeacherName}
+                  workaround={ui.upgradeFreeNote}
+                  id="theme-limit-card"
+                />
+              )}
+            </div>
+          )}
           <label>
             <input type="checkbox" checked={kidSafe} onChange={(e) => {
               setKidSafe(e.target.checked);

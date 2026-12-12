@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 import { FaqBlock, InlineText, PageHeader, PageShell, SectionBlock, containerStyle, ui } from "./PageKit";
 import ContactForm from "./ContactForm";
 import PriceView from "./PriceView";
+import PricingCards, { type PlanItem } from "./PricingCards";
+import type { PageContent } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
 
 // The site's non-tool pages: legal documents, the pricing overview and the
 // contact page. Each keeps its own shape: legal pages are a reading column,
-// pricing puts the plans side by side, contact puts the form where the eye
-// lands. None of them carries a buy or sign-in control: the site launches
-// free first.
+// pricing puts the plans side by side with each paid tier's checkout, contact
+// puts the form where the eye lands.
 
 function ReadingPage({ route, content, config }: NativeRouteProps): ReactNode {
   return (
@@ -40,73 +41,181 @@ export function RefundPolicyPage(props: NativeRouteProps): ReactNode {
   return <ReadingPage {...props} />;
 }
 
+export function CookiesPage(props: NativeRouteProps): ReactNode {
+  return <ReadingPage {...props} />;
+}
+
+export function RefundPage(props: NativeRouteProps): ReactNode {
+  return <ReadingPage {...props} />;
+}
+
 export function ContactPage({ route, content, config }: NativeRouteProps): ReactNode {
-  const beforeForm = content.sections.slice(0, 1);
-  const afterForm = content.sections.slice(1);
+  // The working form is where the eye lands, with the what-to-write guidance
+  // beside it; what the site cannot help with follows below.
+  const whatToWrite = content.sections.find((section) => section.id === "what-to-write");
+  const rest = content.sections.filter((section) => section.id !== "what-to-write");
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
-      <div className="section-grid" style={containerStyle({ maxWidth: "72ch", paddingBlock: "var(--space-group)" })}>
-        {beforeForm.map((section) => (
-          <SectionBlock key={section.id} section={section} />
-        ))}
+      <div className="contact-row" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)", width: "100%" })}>
         <ContactForm ui={ui} />
-        {afterForm.map((section) => (
-          <SectionBlock key={section.id} section={section} />
-        ))}
-        <FaqBlock faq={content.faq} />
+        {whatToWrite ? (
+          <div className="contact-aside" id={whatToWrite.id}>
+            <h2 style={{ textWrap: "balance" }}>{whatToWrite.title}</h2>
+            {whatToWrite.body ? (
+              <p className="lead">
+                <InlineText text={whatToWrite.body} />
+              </p>
+            ) : null}
+            <ul className="contact-topics">
+              {(whatToWrite.items ?? []).map((item, index) =>
+                typeof item === "string" ? (
+                  <li key={index}>{item}</li>
+                ) : (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>
+                      <InlineText text={item.body ?? ""} />
+                    </p>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+        ) : null}
       </div>
+      {rest.map((section) => (
+        <SectionBlock key={section.id} section={section} />
+      ))}
     </PageShell>
   );
 }
 
+type PricingTable = {
+  caption?: string;
+  columns?: string[];
+  rows?: { cells?: string[] }[];
+  lastCheckedAt?: string;
+};
+
+// The comparison table: each row's first cell is its label, and the Teacher
+// column — the recommended one — is tinted.
+function ComparisonSection({ section }: { section: PageContent["sections"][number] }): ReactNode {
+  const table = section.table as PricingTable | undefined;
+  if (!table || !table.rows || table.rows.length === 0) return null;
+  const columns = table.columns ?? [];
+  const last = columns.length - 1;
+  return (
+    <section id={section.id} className="section-grid" style={containerStyle({ width: "100%" })}>
+      <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
+      {section.body ? (
+        <p className="lead">
+          <InlineText text={section.body} />
+        </p>
+      ) : null}
+      <div style={{ overflowX: "auto" }}>
+        {table.caption ? <p className="table-caption">{table.caption}</p> : null}
+        <table className="data-table plan-compare">
+          <thead>
+            <tr>
+              {columns.map((header, index) => (
+                <th key={header || "feature"} scope="col" className={index === last ? "rec-col" : undefined}>
+                  {header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, rowIndex) => {
+              const cells = row.cells ?? [];
+              return (
+                <tr key={rowIndex}>
+                  {cells.map((cell, cellIndex) =>
+                    cellIndex === 0 ? (
+                      <th key={cellIndex} scope="row">{cell}</th>
+                    ) : (
+                      <td key={cellIndex} className={cellIndex === cells.length - 1 ? "rec-col" : undefined}>
+                        {cell}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <p className="table-checked">
+          Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
 export function PricingPage({ route, content, config }: NativeRouteProps): ReactNode {
-  const plans = content.sections[0];
-  const rest = content.sections.slice(1);
+  // The content's own section order: plans (billing toggle + cards, each paid
+  // tier's CTA straight to its checkout), the comparison table, the trust row
+  // with the classroom photo, then the FAQ.
+  const plans = content.sections.find((section) => section.id === "plans");
+  const planImage = plans?.image;
+  const rest = content.sections.filter((section) => section.id !== "plans");
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
       <PriceView />
       <div className="section-grid" style={containerStyle({ paddingBlock: "var(--space-group) var(--space-section)" })}>
         {plans ? (
-          <section id={plans.id} className="section-grid" aria-label={plans.title}>
+          <section id={plans.id} className="section-grid" aria-label={plans.title} style={containerStyle({ width: "100%" })}>
             <h2 style={{ textWrap: "balance" }}>{plans.title}</h2>
             {plans.body ? (
               <p className="lead">
                 <InlineText text={plans.body} />
               </p>
             ) : null}
-            <div className="ss-cards" style={{ display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-              {(plans.items ?? [])
-                .filter((item): item is { title: string; body: string } => typeof item !== "string")
-                .map((item, index) => (
-                <div
-                  key={item.title}
-                  className="ss-cards-item"
-                  style={
-                    index === 0
-                      ? { background: "var(--surface)", border: "2px solid var(--accent)", borderRadius: "var(--radius)", padding: "var(--space-group)", display: "grid", gap: "var(--space-related)", alignContent: "start" }
-                      : { background: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--radius)", padding: "var(--space-group)", display: "grid", gap: "var(--space-related)", alignContent: "start" }
-                  }
-                >
-                  <h3 style={{ fontSize: "var(--type-heading)" }}>{item.title}</h3>
-                  <p style={{ color: "var(--dim)" }}>
-                    <InlineText text={item.body ?? ""} />
-                  </p>
-                </div>
-              ))}
-            </div>
+            <PricingCards
+              ui={ui}
+              items={(plans.items ?? []).filter((item) => typeof item !== "string") as PlanItem[]}
+            />
           </section>
         ) : null}
-        {rest.map((section) => (
-          <SectionBlock key={section.id} section={section} />
-        ))}
+        {rest.map((section) =>
+          section.id === "comparison" ? (
+            <ComparisonSection key={section.id} section={section} />
+          ) : section.id === "trust" ? (
+            <section key={section.id} id={section.id} className="trust-row" style={containerStyle({ width: "100%" })}>
+              <div>
+                <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
+                {section.body ? (
+                  <p>
+                    <InlineText text={section.body} />
+                  </p>
+                ) : null}
+              </div>
+              {planImage ? (
+                <figure className="figure trust-figure">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={planImage.src} alt={planImage.alt} loading="lazy" />
+                  <figcaption>
+                    {planImage.credit}
+                    {planImage.sourceUrl ? (
+                      <>
+                        {" · "}
+                        <a href={planImage.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          Pexels
+                        </a>
+                      </>
+                    ) : null}
+                  </figcaption>
+                </figure>
+              ) : null}
+            </section>
+          ) : (
+            <SectionBlock key={section.id} section={section} />
+          ),
+        )}
         <FaqBlock faq={content.faq} />
-        <p style={{ ...containerStyle({ paddingBottom: "var(--space-section)" }) }}>
-          <a className="btn btn-primary" href="/#tool">
-            {ui.start}
-          </a>
-        </p>
       </div>
     </PageShell>
   );

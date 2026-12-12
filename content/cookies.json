@@ -1,34 +1,25 @@
 {
-  "title": "Cookie Policy – Classroom Timer",
-  "description": "What Classroom Timer stores in your browser, what it never stores, and how to clear it. No advertising cookies, no cross-site tracking.",
+  "title": "Cookie Policy — Classroom Timer",
+  "description": "Cookie Policy for Classroom Timer: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "",
+  "heroText": "This page states the cookie policy for Classroom Timer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What we store",
-      "body": "Classroom Timer keeps a small amount of data in your own browser so the tools behave the way you left them. This includes your last used countdown length, so a transition time you run every day is one tap away, and your display choices for the fullscreen timer. If you subscribe to the Teacher plan, a sign-in cookie keeps you logged in."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-we-never-store",
-      "title": "What we never store",
-      "body": "We run no advertising cookies and no cross-site tracking. Nothing here follows you to other websites, and nothing is sold or shared with data brokers. The timers also run their countdown locally on your device, so classroom use leaves no record on our servers."
-    },
-    {
-      "id": "clearing",
-      "title": "Clearing stored data",
-      "body": "You can delete everything described here at any time by clearing your browser's site data for classroomtimertool.com. The tools keep working after that; only your remembered preferences reset. Cancelling your subscription and its sign-in cookie is done from your account settings."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Classroom Timer",
-      "url": "https://classroomtimertool.com/"
-    }
+    "dateModified": "2026-12-12"
   }
 }

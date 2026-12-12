@@ -327,7 +327,7 @@ function stripeKey(env) {
   return env.STRIPE_SECRET_KEY ?? env.PAYMENT_SECRET_KEY ?? null;
 }
 function priceIdFor(env, tier) {
-  return tier === "teacher-monthly" ? env.STRIPE_PRICE_TEACHER_MONTHLY : tier === "teacher-annual" ? env.STRIPE_PRICE_TEACHER_ANNUAL : null;
+  return tier === "teacher-annual" ? env.STRIPE_PRICE_TEACHER_ANNUAL : tier === "teacher" || tier === "teacher-monthly" ? env.STRIPE_PRICE_TEACHER_MONTHLY : null;
 }
 
 async function payCheckout(request, env, apiUrl, userId) {
@@ -367,6 +367,81 @@ async function payReturn(request, env, apiUrl) {
   // A visitor's click on the backend address gets a page, never raw JSON: the
   // success URL lands here and walks them back to the pricing page.
   return Response.redirect(new URL("/pricing/", apiUrl), 302);
+}
+
+// GET /api/pay/checkout?plan=teacher|teacher-annual: the buy links on the
+// pricing page land here. A signed-in visitor goes straight to that tier's
+// Stripe hosted checkout; a visitor without a session goes through sign-in
+// first and comes straight back here, so the plan reaches their account.
+async function payCheckoutLink(request, env, apiUrl, userId) {
+  const plan = new URL(request.url).searchParams.get("plan") ?? "";
+  const priceId = priceIdFor(env, plan);
+  const key = stripeKey(env);
+  if (!priceId) return Response.redirect(new URL("/pricing/", apiUrl), 302);
+  if (!userId || !key || !env.DB) {
+    const signIn = new URL("/api/auth/google/start", apiUrl);
+    signIn.searchParams.set("returnTo", `/api/pay/checkout?plan=${encodeURIComponent(plan)}`);
+    return Response.redirect(signIn, 302);
+  }
+  const user = await env.DB.prepare("SELECT email FROM users WHERE id = ?").bind(userId).first();
+  const form = new URLSearchParams({
+    mode: "subscription",
+    "line_items[0][price]": priceId,
+    "line_items[0][quantity]": "1",
+    success_url: `${apiUrl.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${apiUrl.origin}/pricing/`,
+    client_reference_id: userId,
+    "metadata[tier]": plan === "teacher-annual" ? "teacher-annual" : "teacher",
+  });
+  if (user?.email) form.set("customer_email", user.email);
+  const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: String(form),
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data?.url) {
+    console.error("checkout-link-failed", data?.error?.message ?? response.status);
+    return Response.redirect(new URL("/pricing/", apiUrl), 302);
+  }
+  return Response.redirect(data.url, 303);
+}
+
+// GET /api/pay/portal: the signed-in subscriber's Stripe billing portal, where
+// the plan can be cancelled or the card updated — the cancel path the pricing
+// page promises. Falls back to the pricing page when Stripe is not connected
+// or no subscription is on file.
+async function payPortal(request, env, apiUrl, userId) {
+  const key = stripeKey(env);
+  if (!user_ok(userId) || !key || !env.DB) return Response.redirect(new URL("/pricing/", apiUrl), 302);
+  const sub = await env.DB.prepare("SELECT provider_subscription_id FROM subscriptions WHERE user_id = ? AND status = 'active'").bind(userId).first();
+  let customer = null;
+  if (sub?.provider_subscription_id && typeof sub.provider_subscription_id === "string" && sub.provider_subscription_id.startsWith("sub_")) {
+    const subRes = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(sub.provider_subscription_id)}`, { headers: { Authorization: `Bearer ${key}` } });
+    const subData = await subRes.json().catch(() => null);
+    customer = typeof subData?.customer === "string" && subData.customer.startsWith("cus_") ? subData.customer : null;
+  }
+  if (!customer) {
+    const user = await env.DB.prepare("SELECT email FROM users WHERE id = ?").bind(userId).first();
+    if (user?.email) {
+      const find = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(user.email)}&limit=1`, { headers: { Authorization: `Bearer ${key}` } });
+      const found = await find.json().catch(() => null);
+      customer = Array.isArray(found?.data) && typeof found.data[0]?.id === "string" ? found.data[0].id : null;
+    }
+  }
+  if (!customer) return Response.redirect(new URL("/pricing/", apiUrl), 302);
+  const form = new URLSearchParams({ customer, return_url: `${apiUrl.origin}/pricing/` });
+  const response = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: String(form),
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data?.url) {
+    console.error("portal-session-failed", data?.error?.message ?? response.status);
+    return Response.redirect(new URL("/pricing/", apiUrl), 302);
+  }
+  return Response.redirect(data.url, 303);
 }
 
 async function payWebhook(request, env) {
@@ -442,9 +517,9 @@ function payPlan(env) {
   return json({
     paymentsSetUp: setUp,
     plans: [
-      { id: "free", name: "Free", price_usd: 0, entitlements: { preset_slots: 3, themes: "starter5", exam_mode: false } },
-      { id: "teacher-monthly", name: "Teacher monthly", price_usd: 3, entitlements: { preset_slots: 100, themes: "all", exam_mode: true } },
-      { id: "teacher-annual", name: "Teacher annual", price_usd: 2.5, per: "month, billed $30/year", entitlements: { preset_slots: 100, themes: "all", exam_mode: true } },
+      { id: "free", name: "Free", price_usd: 0, per: "none", entitlements: { themed_scenes: 4, saved_presets: "on this device only, browser storage", exam_mode: false, sync: false } },
+      { id: "teacher", name: "Teacher", price_usd: 3, per: "month", entitlements: { themed_scenes: 24, saved_presets: 100, exam_mode: true, sync: true } },
+      { id: "teacher-annual", name: "Teacher", price_usd: 30, per: "year", entitlements: { themed_scenes: 24, saved_presets: 100, exam_mode: true, sync: true } },
     ],
   });
 }
@@ -479,7 +554,8 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/status" && method === "GET") return payStatus(request, env, user?.id);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
-  if ((path === "/api/pay/return" || path === "/api/pay/portal") && method === "GET") return Response.redirect(new URL("/pricing/", url), 302);
+  if (path === "/api/pay/return" && method === "GET") return Response.redirect(new URL("/", url), 302);
+    if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env, url, user?.id);
 
   return json({ error: "not_found" }, 404);
 }

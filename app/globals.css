@@ -1,25 +1,30 @@
 @import "tailwindcss";
 
-/* Classroom Timer's own stylesheet — "Projector dusk".
-   Ground #0F1D33 / surface #182A47, amber alarm accent #FFB347,
-   coral ended state #FF8A5C. One container, one left edge, one scale. */
+/* Classroom Timer's own stylesheet — "Chalkboard dusk".
+   Ground #16232E / surface #1E2F3D, amber time accent #F5A623,
+   chalk-white text, chalk-ring arc as the one signature object.
+   One container, one left edge, one scale. */
 
 :root {
-  --background: #0F1D33;
-  --surface: #182A47;
-  --raised: #22355A;
-  --section: #122440;
-  --text: #F4F8FC;
-  --dim: #B9C6DA;
-  --accent: #FFB347;
+  --background: #16232E;
+  --surface: #1E2F3D;
+  --raised: #2B4152;
+  --section: #243746;
+  --text: #F2F6F8;
+  --dim: #A9BAC6;
+  --accent: #F5A623;
+  --accent-press: #D98C0F;
   --accent-ink: color-mix(in srgb, var(--text) 55%, var(--background));
-  --ink-on-accent: #16233B;
-  --ended: #FF8A5C;
-  --secondary: #8FD8D2;
+  --ink-on-accent: #16232E;
+  --on-accent: var(--ink-on-accent);
+  --text-muted: var(--dim);
+  --radius-control: var(--radius-inner);
+  --ended: #F5A623;
+  --secondary: #8FD0DC;
   --ctl-edge: #7A8FB4;
-  --line: rgba(244, 248, 252, 0.14);
+  --line: #3E5B72;
   --radius: 14px;
-  --radius-inner: 10px;
+  --radius-inner: 8px;
 
   --container: 1120px;
   --gutter: clamp(16px, 4vw, 32px);
@@ -60,11 +65,13 @@
 body {
   background: var(--background);
   color: var(--text);
-  font-family: "Figtree", system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
+  font-family: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   margin: 0;
 }
+
+h1, h2, h3 { font-family: "Lexend", "Public Sans", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
 
 h1 { font-size: var(--type-display); line-height: 1.15; margin: 0 0 var(--space-related); }
 h1, h2, h3, p.lead { text-wrap: balance; }
@@ -106,26 +113,29 @@ a:hover { color: var(--text); }
   padding: 10px 22px;
   border-radius: var(--radius-inner);
   border: 1px solid transparent;
-  font: inherit;
+  font-family: "Lexend", "Public Sans", sans-serif;
+  font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: translateY(2px); }
 
 .btn-primary { background: var(--accent); color: var(--ink-on-accent); border-color: var(--accent); }
-.btn-primary:hover { background: #ffc06b; color: var(--ink-on-accent); }
+.btn-primary:hover { filter: brightness(1.08); color: var(--ink-on-accent); }
+.btn-primary:active { background: var(--accent-press); border-color: var(--accent-press); }
 .btn-primary[data-ready="false"],
 .btn-primary[aria-disabled="true"] {
-  background: #6b5a38;
-  border-color: #6b5a38;
-  color: rgba(244, 248, 252, 0.75);
+  background: #8A6A2B;
+  border-color: #8A6A2B;
+  color: #E4D9C4;
   cursor: not-allowed;
 }
 
 .btn-secondary { background: transparent; color: var(--text); border-color: var(--ctl-edge); }
-.btn-secondary:hover { background: var(--raised); }
+.btn-secondary:hover { background: var(--raised); border-color: var(--accent); }
+.btn-secondary:active { background: var(--section); border-color: var(--accent-press); }
 
 .btn-quiet {
   background: none;
@@ -179,13 +189,13 @@ a:hover { color: var(--text); }
 .upgrade-note .upgrade-free { color: var(--dim); font-size: 0.8rem; }
 
 button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--secondary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* ---------- header ---------- */
 
-.site-header { background: var(--background); }
+.site-header { background: var(--background); border-bottom: 1px solid var(--line); }
 .site-header .bar {
   display: flex;
   align-items: center;
@@ -200,12 +210,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   gap: 10px;
   color: var(--text);
   text-decoration: none;
-  font-family: "Outfit", system-ui, sans-serif;
+  font-family: "Lexend", "Public Sans", sans-serif;
   font-weight: 600;
   font-size: 1.15rem;
 }
 .brand img { width: 30px; height: 30px; }
-.site-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+/* the comp's header: brand left, the nav links grouped at the right end */
+.site-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .site-nav a {
   color: var(--dim);
   text-decoration: none;
@@ -215,6 +226,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 }
 .site-nav a:hover { color: var(--text); background: var(--raised); }
 .site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a.nav-pricing { color: var(--accent); font-weight: 600; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
 .header-cta { margin-left: auto; }
 .menu-toggle { display: none; }
 
@@ -242,7 +255,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 /* ---------- footer ---------- */
 
 .site-footer {
-  background: var(--surface);
+  background: var(--section);
+  border-top: 1px solid var(--line);
   padding-block: var(--space-section);
   margin-top: var(--space-section);
 }
@@ -251,7 +265,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   gap: var(--space-group);
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
-.footer-grid h2 { font-size: 1rem; color: var(--dim); font-family: "Figtree", system-ui, sans-serif; font-weight: 700; margin-bottom: var(--space-related); }
+.footer-grid h2 { font-size: 1rem; color: var(--dim); font-family: "Lexend", "Public Sans", sans-serif; font-weight: 600; margin-bottom: var(--space-related); }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer-grid a { color: var(--dim); text-decoration: none; padding-block: 4px; display: inline-block; }
 .footer-grid a:hover { color: var(--text); }
@@ -267,6 +281,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   padding: clamp(20px, 3.5vw, 40px);
   display: grid;
   gap: var(--space-group);
+  justify-items: center;
   overflow: hidden;
 }
 
@@ -286,9 +301,9 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .tool-stage { display: grid; gap: var(--space-group); justify-items: center; }
 
-.dial { position: relative; width: min(100%, 300px); aspect-ratio: 1; }
+.dial { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin-inline: auto; }
 .dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.dial .track { fill: none; stroke: var(--raised); stroke-width: 16; }
+.dial .track { fill: none; stroke: var(--line); stroke-width: 16; }
 .dial .fill {
   fill: none;
   stroke: var(--accent);
@@ -300,10 +315,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .time { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; }
 .timer-label { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--dim); max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0 auto; }
+.timer-label:empty { display: none; }
 .digits {
-  font-family: "Outfit", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(3.4rem, 9vw, 5.2rem);
+  font-family: "Lexend", "Public Sans", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.4rem, 9vw, 4.5rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -321,7 +337,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .field > label { color: var(--dim); font-size: 0.9rem; font-weight: 600; }
 .field select {
   appearance: none;
-  background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B9C6DA' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9BAC6' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
   color: var(--text);
   border: 1px solid var(--ctl-edge);
   border-radius: var(--radius-inner);
@@ -344,6 +360,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   width: 100%;
   max-width: 260px;
 }
+
+/* checkboxes and the volume range take the design's accent, never the
+   browser's system blue */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; }
+input[type="range"] { accent-color: var(--accent); width: min(220px, 100%); }
 .field input[type="number"] {
   appearance: textfield;
   -moz-appearance: textfield;
@@ -351,10 +372,12 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   color: var(--text);
   border: 1px solid var(--ctl-edge);
   border-radius: var(--radius-inner);
-  min-height: 44px;
-  width: 72px;
+  min-height: 48px;
+  width: 84px;
   padding: 8px 10px;
-  font: inherit;
+  font-family: "Lexend", "Public Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -372,39 +395,42 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   cursor: pointer;
   line-height: 1;
 }
-.stepper button:hover { background: #2d426e; }
-.stepper button:active { background: #365081; }
+.stepper button:hover { background: #33506A; border-color: var(--accent); }
+.stepper button:active { background: var(--section); border-color: var(--accent-press); }
 .stepper output, .stepper .value {
   min-width: 3.2ch;
   text-align: center;
   font-variant-numeric: tabular-nums;
   font-size: 1.35rem;
   font-weight: 600;
-  font-family: "Outfit", system-ui, sans-serif;
+  font-family: "Lexend", "Public Sans", sans-serif;
 }
 
-.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
-/* Preset lengths read as one row of quiet underlined links (P19 one-path:
-   Start is the only accent-filled control on the first screen); no fill or
-   border, so the active "5 min" still reads as a link, not plain text
-   (post-launch findings at 390px and 1440px). */
+.presets { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+/* Preset lengths read as the comp's chalk ticks: filled chips with an
+   aria-pressed state. Start stays the only accent-filled control that acts;
+   the pressed preset carries the accent while it is the chosen length. */
 .presets button {
-  min-height: 44px;
-  padding: 8px 6px;
-  border: none;
+  flex: 0 1 auto;
+  min-width: 96px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-inner);
-  background: none;
-  color: var(--dim);
-  font: inherit;
+  background: var(--raised);
+  color: var(--text);
+  font-family: "Lexend", "Public Sans", sans-serif;
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--ctl-edge);
+  font-size: 1.0625rem;
+  text-decoration: none;
   cursor: pointer;
 }
-.presets button:hover { color: var(--text); text-decoration-color: var(--secondary); }
-.presets button[data-active="true"] {
-  color: var(--accent);
+.presets button:hover { background: #33506A; border-color: var(--accent); color: var(--text); }
+.presets button:active { background: var(--section); border-color: var(--accent-press); }
+.presets button[aria-pressed="true"], .presets button[data-active="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
   font-weight: 600;
 }
 
@@ -434,6 +460,16 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .btn-primary[data-live="true"] .start-label { display: none; }
 .btn-primary[data-live="true"] .pause-label { display: inline; }
 .tool-hint { color: var(--dim); text-align: center; font-size: 0.95rem; max-width: 60ch; }
+/* state swaps: the idle line holds before Start, the running line takes
+   over while the timer is live, and the hold-to-stop note appears only
+   while the visitor is actually holding Stop (comp: one quiet hint line,
+   centred — never two hint lines at once) */
+.hint.run-hint { display: none; }
+.tool[data-running="true"] .hint.run-hint { display: block; }
+.tool[data-running="true"] .hint.idle-hint { display: none; }
+.hold-note { display: none; margin: 0; color: var(--accent); font-size: 0.9rem; text-align: center; }
+.hold-note.show { display: block; }
+.end-note { margin: 0; color: var(--dim); font-size: 0.88rem; text-align: center; }
 
 /* P17 warn-only note: a length below the recommended range (or none set)
    warns in the accent colour beside Start, in the controls column, without
@@ -461,96 +497,67 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .tool.fake-fs .dial { width: min(76vh, 76vw); }
 .tool.fake-fs .digits { font-size: min(18vh, 22vw); }
 
-/* desktop: dial on the left, the controls column on the right, so the
-   whole loop — set, start, read — stays inside the first screen */
+/* desktop: the comp's single centred card holds at every width */
 @media (min-width: 1000px) {
-  .tool[data-timer-panel]:not(.fake-fs) {
-    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-    column-gap: var(--space-section);
-    row-gap: 16px;
-    align-items: start;
-  }
-  /* minutes and seconds side by side, the optional label spanning both */
+  /* minutes and seconds stay side by side on the desktop card */
   .tool[data-timer-panel]:not(.fake-fs) .set {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px;
-    justify-content: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    justify-content: center;
   }
-  .tool[data-timer-panel]:not(.fake-fs) .set .field:last-child { grid-column: 1 / -1; }
-  .tool[data-timer-panel]:not(.fake-fs) > .dial { grid-row: 1; grid-column: 1; align-self: center; }
-  .tool[data-timer-panel]:not(.fake-fs) > .tool-notes {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px var(--space-group);
-  }
-  .tool[data-timer-panel]:not(.fake-fs) > :not(.dial):not(.flash):not(.tool-notes):not(.presets):not(.example-row) { grid-column: 2; }
-  .tool[data-timer-panel]:not(.fake-fs) .set,
-  .tool[data-timer-panel]:not(.fake-fs) .tool-actions { justify-content: flex-start; }
   /* the quiet links (presets + example) span the whole panel as one row below
      the main path (dial and set, then Start), so the eight presets never wrap
      in the narrow controls column (re-check finding at 1440px); compact so
      the row fits one line */
   .tool[data-timer-panel]:not(.fake-fs) > .tool-actions { order: 3; }
-  .tool[data-timer-panel]:not(.fake-fs) > .presets { grid-column: 1 / -1; order: 4; justify-content: center; gap: 4px; }
-  .tool[data-timer-panel]:not(.fake-fs) > .presets button {
-    min-height: 28px;
-    padding: 2px 2px;
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
-  .tool[data-timer-panel]:not(.fake-fs) > .presets .example-link { min-height: 28px; padding: 2px 0; font-size: 0.78rem; }
-  .tool[data-timer-panel]:not(.fake-fs) > .example-row { grid-column: 1 / -1; order: 5; justify-content: center; }
-  .tool[data-timer-panel]:not(.fake-fs) > .tool-notes { order: 6; }
-  .tool[data-timer-panel]:not(.fake-fs) .tool-hint { text-align: left; }
+  .tool[data-timer-panel]:not(.fake-fs) > .example-row { justify-content: center; }
 }
 
 /* the tool's small print, volume and settings live in one compact block */
 .tool-notes { display: grid; gap: 10px var(--space-group); justify-items: center; }
 .tool-notes .tool-hint { max-width: 60ch; }
 
-/* home's countdown sits in a narrower column: keep it compact there */
-@media (min-width: 1000px) {
-  .narrow-tool .tool[data-timer-panel]:not(.fake-fs) {
-    grid-template-columns: 250px minmax(0, 1fr);
-    column-gap: var(--space-group);
-  }
-}
-.narrow-tool .tool[data-timer-panel]:not(.fake-fs) > .dial { grid-column: 1; grid-row: 1; align-self: start; }
-.narrow-tool .dial { width: min(100%, 250px); margin-inline: auto; }
-.narrow-tool .digits { font-size: clamp(2.8rem, 6vw, 4rem); }
-/* mid widths: the narrow tool's controls column stacks so nothing is clipped */
-@media (min-width: 1000px) and (max-width: 1279px) {
-  .narrow-tool .tool[data-timer-panel]:not(.fake-fs) .set { grid-template-columns: minmax(0, 1fr); }
-}
+/* home and every tool page centre the card exactly as the comp draws it */
+.narrow-tool { width: 100%; max-width: 760px; margin: 0 auto; }
 
-/* home hero: one column until the tool has room beside the copy */
-.home-hero { display: grid; gap: var(--space-group); grid-template-columns: 1fr; align-items: start; }
-@media (min-width: 1000px) {
-  .home-hero { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-}
-/* phone: tighten the hero so the tool's controls reach the first screen */
-@media (max-width: 599px) {
-  .home-hero { gap: var(--space-related); }
-  .home-hero .lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-}
+/* the comp's intro under the tool: one quiet paragraph, centred, with the
+   page's quiet links under it */
+.hero-intro { max-width: 760px; margin: 20px auto 0; text-align: center; }
+.hero-intro p { color: var(--dim); margin: 0; }
+.hero-intro .hero-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin: var(--space-related) 0 0; }
+.hero-intro .updated-note { margin-top: var(--space-related); }
 
-/* phone: dial first, Start right under it, then set/presets/example */
+/* phone: the comp's own order holds (presets, steppers, display, controls);
+   just keep the dial compact so the controls stay on the first screen */
 @media (max-width: 999px) {
   .tool[data-timer-panel]:not(.fake-fs) { gap: 16px; }
   .tool[data-timer-panel]:not(.fake-fs) .dial { width: min(100%, 240px); }
   .tool[data-timer-panel]:not(.fake-fs) .digits { font-size: clamp(2.6rem, 11vw, 3.6rem); }
-  .tool[data-timer-panel]:not(.fake-fs) > .run-row,
-  .tool[data-timer-panel]:not(.fake-fs) > .tool-actions { order: 1; }
-  .tool[data-timer-panel]:not(.fake-fs) > .set { order: 2; }
-  .tool[data-timer-panel]:not(.fake-fs) > .presets { order: 3; }
-  .tool[data-timer-panel]:not(.fake-fs) > .example-row { order: 4; }
-  .tool[data-timer-panel]:not(.fake-fs) > .tool-notes { order: 5; }
 }
 /* phone: a smaller dial keeps the tool's controls inside the first screen */
 @media (max-width: 599px) {
-  .tool[data-timer-panel]:not(.fake-fs) .dial { width: min(100%, 204px); }
+  .tool[data-timer-panel]:not(.fake-fs) .dial { width: min(100%, 196px); }
+  /* four preset chips wrap 3+1 on a phone; a 2x2 grid keeps the row even */
+  .tool[data-timer-panel]:not(.fake-fs) .presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .tool[data-timer-panel]:not(.fake-fs) .presets button { min-width: 0; }
+  /* tighter card and stepper rhythm so Start sits fully on the first screen */
+  .tool[data-timer-panel]:not(.fake-fs) { padding: 18px 14px; gap: 14px; }
+  .tool[data-timer-panel]:not(.fake-fs) .set { gap: 12px 28px; }
+}
+
+/* the calm variant (sensory page): the scene leads, the digits stay quiet */
+.tool.calm .dial { width: min(100%, 260px); }
+.tool.calm .digits { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 600; color: var(--dim); }
+
+/* The tool page's head and tool wrapper: their spacing lives here (not in
+   inline styles) so the phone can tighten it and keep the start button on
+   the first screen at 390x844. */
+.tool-head { padding-block: var(--space-group) 0; }
+.tool-wrap { padding-block: var(--space-group); }
+@media (max-width: 599px) {
+  .tool-head { padding-block: 10px 0; }
+  .tool-wrap { padding-block: 14px var(--space-group); }
 }
 
 /* ---------- themed stage ---------- */
@@ -589,8 +596,13 @@ article.prose > * { }
 /* Home keeps its length: the how-to photo crops to a short wide banner and
    the themed stage uses the cinema ratio instead of full 16/9. */
 #how-to .figure img { max-height: 240px; object-fit: cover; object-position: center; }
-#themed .tt-stage { aspect-ratio: 21 / 9; }
-#themed .tt-stage .dial { width: min(44%, 210px); }
+/* The theme stage runs the cinema ratio on desktop so the whole loop
+   (scene, steppers, start) holds inside the first screen; phones keep 16/9.
+   (#themed never matched: the tool section's id is "tool".) */
+@media (min-width: 900px) {
+  .tool[data-tool="theme-timer"] .tt-stage { aspect-ratio: 21 / 9; }
+  .tool[data-tool="theme-timer"] .tt-stage .dial { width: min(44%, 210px); }
+}
 /* Feature list runs three across so five items fill two rows, not three. */
 #features .ss-cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)) !important; }
 /* How-to steps sit three across on desktop so the row stays one card tall. */
@@ -661,7 +673,11 @@ article.prose > * { }
 /* ---------- forms (contact) ---------- */
 
 .contact-form { display: grid; gap: var(--space-group); max-width: 560px; }
-.contact-form label { display: grid; gap: 6px; font-weight: 600; }
+/* the form reuses the tool's .field wrapper, which centres its children;
+   a form reads left-aligned: labels and controls share one left edge */
+.contact-form .field { justify-items: stretch; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; text-align: left; }
+.contact-form .topic-label { text-align: left; }
 .contact-form input, .contact-form textarea {
   background: var(--raised);
   color: var(--text);
@@ -670,9 +686,113 @@ article.prose > * { }
   padding: 12px;
   font: inherit;
   min-height: 44px;
+  width: 100%;
 }
 .contact-form textarea { min-height: 140px; resize: vertical; }
+/* the name field is type="text", so .field input[type="text"]'s 260px cap
+   hits it; the form's fields fill one column edge to edge */
+.contact-form input[type="text"] { max-width: 100%; }
 .contact-status { color: var(--dim); min-height: 1.5em; }
+
+/* ---------- pricing (plans) ---------- */
+
+.billing-toggle { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.billing-toggle button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ctl-edge);
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.billing-toggle button:hover { color: var(--text); border-color: var(--text); }
+.billing-toggle button[aria-pressed="true"] { background: var(--raised); border-color: var(--text); color: var(--text); }
+.toggle-save { color: var(--accent); font-size: 0.88em; margin-inline-start: 6px; white-space: nowrap; }
+
+.plans-block { display: grid; gap: var(--space-group); }
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-group);
+  align-items: stretch;
+}
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.plan-card.popular { background: var(--section); border: 2px solid var(--accent); }
+.plan-card.popular[hidden], .plan-card[hidden] { display: none; }
+.popular-badge {
+  align-self: flex-start;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.plan-card h3 { font-size: var(--type-heading); margin: 0; }
+.price-figure { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.price-amount { font-size: 2.3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.price-unit { color: var(--dim); font-size: 1.05rem; }
+.price-terms { color: var(--dim); font-size: 0.88rem; margin: 0; }
+.plan-body { margin: 0; color: var(--dim); flex: 1; }
+.plan-cta { width: 100%; }
+.school-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--section);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.school-strip h3 { font-size: var(--type-heading); margin: 0; }
+.school-strip p { margin: 0; color: var(--dim); max-width: 60ch; }
+
+.plan-compare .rec-col { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.table-checked { color: var(--dim); font-size: 0.88rem; margin: 0; }
+
+.trust-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-group); align-items: center; }
+@media (max-width: 899px) {
+  .trust-row { grid-template-columns: 1fr; }
+}
+.trust-figure { margin: 0; max-width: 520px; justify-self: center; }
+
+/* ---------- contact ---------- */
+
+.contact-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-group); align-items: start; }
+@media (max-width: 899px) {
+  .contact-row { grid-template-columns: 1fr; }
+}
+.contact-topics { display: grid; gap: 18px; margin: 0; padding: 0; }
+.contact-topics h3 { font-size: var(--type-heading); margin: 0 0 4px; }
+.contact-topics p { margin: 0; color: var(--dim); }
+
+.topic-label { font-weight: 600; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.topic-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ctl-edge);
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.topic-chip:hover { color: var(--text); border-color: var(--text); }
+.topic-chip[aria-pressed="true"] { background: var(--raised); border-color: var(--text); color: var(--text); }
 
 /* ---------- legal pages ---------- */
 
