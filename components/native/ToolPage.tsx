@@ -8,6 +8,38 @@ import type { NativeRouteProps } from "./registry";
 
 const ui = uiStringsFor("en");
 
+/** The frozen copy's own primary CTA, retargeted to the tool's own page: a
+ *  guide page hands the reader to the tool with its call to action, so the
+ *  tool lives in one place (the homepage countdown) instead of being
+ *  embedded again on every article page. */
+function primaryToolCta(content: NativeRouteProps["content"]): { label: string; href: string } {
+  const primary = (content.ctas ?? []).find(
+    (cta) => Boolean(cta) && (cta as { primary?: unknown }).primary === true,
+  );
+  const label =
+    primary && typeof (primary as { label?: unknown }).label === "string"
+      ? (primary as { label: string }).label
+      : "Start the countdown";
+  return { label, href: linkHref("/") };
+}
+
+/** The frozen copy's secondary CTAs as the quiet links under the tool: the
+ *  internal ones, minus the page's own address (the primary CTA above now
+ *  carries that job, retargeted to the tool's page). */
+function relatedFromCtas(
+  content: NativeRouteProps["content"],
+  routePath: string,
+): { label: string; href: string }[] {
+  return (content.ctas ?? [])
+    .filter((cta): cta is { label: string; href: string } =>
+      Boolean(cta) &&
+      typeof (cta as { label?: unknown }).label === "string" &&
+      typeof (cta as { href?: unknown }).href === "string" &&
+      String((cta as { href?: unknown }).href).startsWith("/") &&
+      String((cta as { href?: unknown }).href) !== routePath)
+    .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+}
+
 type TimerProps = {
   variant?: "standard" | "exam" | "sensory" | "fullscreen";
   initialMinutes?: number;
@@ -27,13 +59,17 @@ export function ToolPage({
   config,
   timer,
   toolNode,
+  toolCta,
   relatedLinks,
   freshness,
 }: NativeRouteProps & {
   // Either a CountdownTimer config (`timer`) or a ready-made tool node
-  // (`toolNode`, the theme-timer pages carry one).
+  // (`toolNode`, the theme-timer pages carry one). A guide/article page
+  // passes neither: it hands the reader to the tool with `toolCta`, a call
+  // to action into the tool's own page, so the tool lives in one place.
   timer?: TimerProps;
   toolNode?: ReactNode;
+  toolCta?: { label: string; href: string };
   // Quiet related-page links rendered just under the tool (a tool_variant
   // page links to the sibling preset the frozen copy names).
   relatedLinks?: { label: string; href: string }[];
@@ -50,7 +86,16 @@ export function ToolPage({
       <div className="tool-wrap">
         <div style={containerStyle()}>
         <section id="tool" aria-label={ui.start} className="narrow-tool">
-          {toolNode ?? <CountdownTimer ui={ui} {...(timer ?? {})} toolId={timer?.toolId ?? "countdown-timer"} />}
+          {toolCta ? (
+            <div className="tool-cta">
+              <a className="btn btn-primary" href={toolCta.href}>
+                {toolCta.label}
+              </a>
+              <p className="tool-cta-note">{ui.toolCtaNote}</p>
+            </div>
+          ) : (
+            toolNode ?? <CountdownTimer ui={ui} {...(timer ?? {})} toolId={timer?.toolId ?? "countdown-timer"} />
+          )}
         </section>
         <div className="hero-intro">
           {content.heroText ? (
@@ -96,10 +141,13 @@ export function ToolPage({
 }
 
 export function FullscreenPage(props: NativeRouteProps): ReactNode {
+  // The fullscreen page teaches the fullscreen display; its countdown lives
+  // on the homepage, which this page hands the reader to (the platform
+  // finding: a guide embeds no working instrument).
   return (
     <ToolPage
       {...props}
-      timer={{ variant: "fullscreen", initialMinutes: 10 }}
+      toolCta={primaryToolCta(props.content)}
       freshness
       relatedLinks={[{ label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") }]}
     />
@@ -107,10 +155,12 @@ export function FullscreenPage(props: NativeRouteProps): ReactNode {
 }
 
 export function FiveMinutePage(props: NativeRouteProps): ReactNode {
+  // The 5-minute page teaches the five-minute block; the countdown itself
+  // lives on the homepage, which this page hands the reader to.
   return (
     <ToolPage
       {...props}
-      timer={{ variant: "standard", initialMinutes: 5 }}
+      toolCta={primaryToolCta(props.content)}
       freshness
       relatedLinks={[
         { label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") },
@@ -121,20 +171,19 @@ export function FiveMinutePage(props: NativeRouteProps): ReactNode {
 }
 
 export function TenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
-  // The frozen copy's own CTA ("Open it fullscreen") renders as the quiet
-  // link under the timer, back to the sibling page it names.
-  const relatedLinks = (content.ctas ?? [])
-    .filter((cta): cta is { label: string; href: string } =>
-      Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
-    .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+  // The 10-minute page teaches the ten-minute block; the countdown itself
+  // lives on the homepage, which this page hands the reader to. The frozen
+  // copy's secondary CTA ("Project it fullscreen") renders as the quiet
+  // link under the call to action, to the sibling page it names.
   return (
     <ToolPage
       route={route}
       content={content}
       config={config}
-      timer={{ variant: "standard", initialMinutes: 10 }}
+      toolCta={primaryToolCta(content)}
+      freshness
       relatedLinks={[
-        ...relatedLinks,
+        ...relatedFromCtas(content, route.path),
         { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
       ]}
     />
@@ -142,21 +191,18 @@ export function TenMinutePage({ route, content, config }: NativeRouteProps): Rea
 }
 
 export function FifteenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
-  // The frozen copy's own CTAs ("Open the fullscreen countdown", "Need
-  // shorter? Try the 5 minute timer") render as the quiet links under the
-  // timer, to the sibling pages they name.
-  const relatedLinks = (content.ctas ?? [])
-    .filter((cta): cta is { label: string; href: string } =>
-      Boolean(cta) && typeof (cta as { label?: unknown }).label === "string" && typeof (cta as { href?: unknown }).href === "string" && String((cta as { href?: unknown }).href).startsWith("/"))
-    .map((cta) => ({ label: cta.label, href: linkHref(cta.href) }));
+  // The 15-minute page teaches the fifteen-minute block; the countdown
+  // itself lives on the homepage, which this page hands the reader to. The
+  // frozen copy's secondary CTA ("Set a custom duration instead") renders
+  // as the quiet link under the call to action.
   return (
     <ToolPage
       route={route}
       content={content}
       config={config}
-      timer={{ variant: "standard", initialMinutes: 15 }}
+      toolCta={primaryToolCta(content)}
       relatedLinks={[
-        ...relatedLinks,
+        ...relatedFromCtas(content, route.path),
         { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
       ]}
     />

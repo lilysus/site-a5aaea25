@@ -550,6 +550,11 @@ input[type="range"] { accent-color: var(--accent); width: min(220px, 100%); }
 
 /* home and every tool page centre the card exactly as the comp draws it */
 .narrow-tool { width: 100%; max-width: 760px; margin: 0 auto; }
+/* A guide page hands the reader to the tool's own page; this card sits where
+   the embedded countdown used to be. */
+.tool-cta { display: grid; gap: var(--space-related); justify-items: center; text-align: center; padding: var(--space-group) var(--space-l); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.tool-cta .btn { min-width: 240px; }
+.tool-cta-note { margin: 0; color: var(--dim); font-size: 0.95rem; }
 
 /* the comp's intro under the tool: one quiet paragraph, centred, with the
    page's quiet links under it */
