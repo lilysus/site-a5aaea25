@@ -5,6 +5,7 @@ import ContactForm from "./ContactForm";
 import PriceView from "./PriceView";
 import PricingCards, { type PlanItem } from "./PricingCards";
 import type { PageContent } from "../../lib/content";
+import { sectionHeadingId } from "../../lib/section-anchor";
 import type { NativeRouteProps } from "./registry";
 
 // The site's non-tool pages: legal documents, the pricing overview and the
@@ -111,7 +112,7 @@ function ComparisonSection({ section }: { section: PageContent["sections"][numbe
   const last = columns.length - 1;
   return (
     <section id={section.id} className="section-grid" style={containerStyle({ width: "100%" })}>
-      <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
+      <h2 id={sectionHeadingId(section)} style={{ textWrap: "balance" }}>{section.title}</h2>
       {section.body ? (
         <p className="lead">
           <InlineText text={section.body} />
@@ -173,7 +174,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps): React
         <div className="section-grid">
         {plans ? (
           <section id={plans.id} className="section-grid" aria-label={plans.title} style={containerStyle({ width: "100%" })}>
-            <h2 style={{ textWrap: "balance" }}>{plans.title}</h2>
+            <h2 id={sectionHeadingId(plans)} style={{ textWrap: "balance" }}>{plans.title}</h2>
             {plans.body ? (
               <p className="lead">
                 <InlineText text={plans.body} />
@@ -191,7 +192,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps): React
           ) : section.id === "trust" ? (
             <section key={section.id} id={section.id} className="trust-row" style={containerStyle({ width: "100%" })}>
               <div>
-                <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
+                <h2 id={sectionHeadingId(section)} style={{ textWrap: "balance" }}>{section.title}</h2>
                 {section.body ? (
                   <p>
                     <InlineText text={section.body} />

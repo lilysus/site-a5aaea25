@@ -99,6 +99,7 @@ const primary = {
   planTeacherName: "Teacher",
   limitOfferButton: "Start Teacher — $3/mo",
   limitOfferTerms: "Renews at $3/month until you cancel.",
+  toolCtaNote: "The live countdown opens on the homepage — set your length there and press Start.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

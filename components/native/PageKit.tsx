@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { SiteEvents } from "../SiteEvents";
 import { resolveHref } from "../../lib/content";
+import { sectionHeadingId } from "../../lib/section-anchor";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -63,7 +64,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
     : undefined;
   return (
     <section id={section.id} className="section-grid" style={{ width: "100%", maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
-      <h2 style={{ textWrap: "balance" }}>{section.title}</h2>
+      <h2 id={sectionHeadingId(section)} style={{ textWrap: "balance" }}>{section.title}</h2>
       {section.body ? <p className="lead"><InlineText text={section.body} /></p> : null}
 
       {section.steps ? (
