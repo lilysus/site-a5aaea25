@@ -17,9 +17,28 @@
   ],
   "sections": [
     {
+      "id": "why-themes-work",
+      "title": "Why a themed scene holds younger classes",
+      "body": "A visual timer for kids has one job: turn time into something a child who cannot read a clock can still watch. A themed classroom timer does that inside a scene, so the countdown asks nothing of the reader.",
+      "items": [
+        {
+          "title": "The picture is the clock",
+          "body": "The rocket climbs and the stars drift while the minutes pass; when the scene completes, time is up. No reading, no digits, no asking how long is left."
+        },
+        {
+          "title": "One shared focal point",
+          "body": "The whole class watches the same animation on the projector, so \"how long is left\" is answered by looking up rather than by asking the teacher."
+        },
+        {
+          "title": "Pacing without pressure",
+          "body": "The scene moves steadily, without ticking or flashing. Children pace themselves against it instead of racing a row of numbers — the same calm logic as the site's [sensory timer](/sensory-timer/), with a story on top."
+        }
+      ]
+    },
+    {
       "id": "scene-families",
-      "title": "The scene families",
-      "body": "Each family carries the same countdown; only what children watch changes.",
+      "title": "Which scene suits which lesson: space, ocean, seasons, holidays",
+      "body": "Each family carries the same countdown; only what children watch changes. Use a space theme timer for science lessons, an ocean scene to settle the room after lunch, the seasons for term-time routines, and a holiday countdown for classroom party days and the last week of term.",
       "table": {
         "caption": "Themed countdown scene families",
         "columns": [
@@ -32,97 +51,67 @@
             "cells": [
               "Space",
               "A rocket and stars move as the countdown runs, finishing the journey at zero",
-              "Science topics and any class that loves rockets"
-            ],
-            "status": "working",
-            "recordKey": "theme-space",
-            "sourceUrl": "https://classroomtimertool.com/themed-classroom-timer/"
+              "Science topics and any class that loves rockets — the space theme timer for the unit on planets"
+            ]
           },
           {
             "cells": [
               "Ocean",
               "Waves and sea life drift across the screen while the timer runs",
               "Calm after-lunch sessions and water-topic lessons"
-            ],
-            "status": "working",
-            "recordKey": "theme-ocean",
-            "sourceUrl": "https://classroomtimertool.com/themed-classroom-timer/"
+            ]
           },
           {
             "cells": [
               "Seasons",
               "The scene shifts through spring, summer, autumn and winter as time passes",
               "Term-time routines and weather topics"
-            ],
-            "status": "working",
-            "recordKey": "theme-seasons",
-            "sourceUrl": "https://classroomtimertool.com/themed-classroom-timer/"
+            ]
           },
           {
             "cells": [
               "Holidays",
               "Festive scenes mark Halloween, winter holidays and other dates in the school calendar",
-              "The last week of term, party days and celebrations"
-            ],
-            "status": "working",
-            "recordKey": "theme-holidays",
-            "sourceUrl": "https://classroomtimertool.com/themed-classroom-timer/"
+              "A holiday countdown for classroom party days, the last week of term and celebrations"
+            ]
           }
         ]
       }
     },
     {
-      "id": "choosing-a-scene",
-      "title": "Choosing a scene for your class",
-      "body": "The scene should help the countdown do its job, not compete with it.",
-      "items": [
-        {
-          "title": "Younger classes",
-          "body": "Children who cannot yet read a clock follow an animated scene easily: the picture emptying is the time running out. For classes where any countdown feels stressful, the sensory timer on this site uses a slow visual countdown with no numbers at all."
-        },
-        {
-          "title": "Older classes",
-          "body": "A scene can reward good pacing — groups watch the rocket climb and know to speed up. Keep it for activities where a little energy helps."
-        },
-        {
-          "title": "Busy weeks",
-          "body": "Save themed scenes for the moments that earn them: transitions, party days, the last lesson of term. For everyday warm-ups the plain countdown is faster to start."
-        }
-      ]
-    },
-    {
-      "id": "how-scenes-work",
-      "title": "How a themed countdown runs",
-      "body": "Under the animation it is the same timer the rest of the site uses.",
+      "id": "how-to-start",
+      "title": "How to start: pick a scene, set the time, project it",
+      "body": "The themed timer is the same countdown the rest of the site runs, with a scene drawn around it. Starting it takes three moves.",
       "steps": [
         {
           "title": "Pick a scene",
-          "body": "Choose a family from the table above on the themed timer page."
+          "body": "Choose a family from the scene picker beside the timer — space, ocean, seasons or holidays. You can change it again at any moment."
         },
         {
-          "title": "Set the duration",
-          "body": "Enter the same length you would normally use — ten, fifteen or any number of minutes."
+          "title": "Set the length",
+          "body": "Enter the minutes and seconds you would normally use — five for a tidy-up, fifteen for a work block, any number in between."
         },
         {
-          "title": "Project and start",
-          "body": "Put it fullscreen on the classroom screen and press start. The scene animates while the countdown runs."
-        },
-        {
-          "title": "End as usual",
-          "body": "At zero the audible and visual alert fires, exactly as it does on the plain timer."
+          "title": "Press start and project it",
+          "body": "Start the countdown, then put the browser fullscreen (F11, or the fullscreen display on the site's timer pages) so the scene fills the projector or whiteboard."
         }
       ]
     },
     {
-      "id": "free-vs-full-set",
-      "title": "Free scenes and the full set",
-      "body": "Some scenes are free to run every day; the full collection of themed scenes is part of the Teacher plan. Compare both plans on the [pricing page](/pricing/), or start right now with the plain [classroom timer](/) on this visit."
+      "id": "all-scenes-free",
+      "title": "Every scene opens free: compared with paid theme libraries",
+      "body": "Plenty of timer apps keep most of their theme library locked until you subscribe, with the free tier limited to one plain clock face. This classroom timer with scenes opens every scene free: no account, no paywall, and no upgrade offer anywhere on the page. Pick any scene in the table above and run it as long as the lesson needs — the tool is the site's own [classroom timer](/), free like the rest of it."
+    },
+    {
+      "id": "switch-scenes",
+      "title": "Switching scenes never interrupts the countdown",
+      "body": "Change the scene while the countdown runs and the time keeps going. The scene picker sits beside the timer, and choosing a new scene redraws the picture without touching the minutes, the seconds or the alert at zero. That makes it easy to start a lesson with a space theme timer, then switch to the calmer ocean scene when the class needs to settle — the countdown never restarts to follow it."
     }
   ],
   "faq": [
     {
       "question": "Do the themed scenes cost anything?",
-      "answer": "You can run themed countdowns free, with no account. The Teacher plan unlocks the full set of 24 themed scenes along with saved presets and exam mode."
+      "answer": "No. Every scene on this page — space, ocean, seasons and holidays — is free to run, with no account, no paywall and no upgrade offer. Start one the way you started the plain timer."
     },
     {
       "question": "Does the end alert change with a scene?",
@@ -130,11 +119,15 @@
     },
     {
       "question": "Can I use a themed scene fullscreen on the projector?",
-      "answer": "Yes. Every scene runs on the large fullscreen display, so the whole class watches the animation from their seats while the countdown runs."
+      "answer": "Yes. Start the themed countdown, then put the browser fullscreen (F11, or the fullscreen display on the site's timer pages). The scene fills the projector or smartboard while the countdown runs."
+    },
+    {
+      "question": "Can I switch scenes while the countdown runs?",
+      "answer": "Yes. Picking a new scene never restarts or resets the countdown — only the picture changes, and the minutes keep running towards the same alert."
     },
     {
       "question": "Are the scenes distracting?",
-      "answer": "They can be, for some groups and some lessons. The page on choosing a scene above gives a rule of thumb: use a scene where a little energy helps, and the plain or sensory countdown where the class needs calm."
+      "answer": "They can be, for some groups and some lessons. The rule of thumb: use a scene where a little energy helps, and the plain countdown or the sensory timer where the class needs calm."
     }
   ],
   "schema": {
@@ -160,7 +153,7 @@
             "name": "Do the themed scenes cost anything?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can run themed countdowns free, with no account. The Teacher plan unlocks the full set of 24 themed scenes along with saved presets and exam mode."
+              "text": "No. Every scene — space, ocean, seasons and holidays — is free to run, with no account, no paywall and no upgrade offer."
             }
           },
           {
@@ -168,7 +161,7 @@
             "name": "Does the end alert change with a scene?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A themed countdown ends the same way as the plain one: an audible alert and a visual flash at zero. The scene only changes what children watch while time runs."
+              "text": "No. A themed countdown ends the same way as the plain one: an audible alert and a visual flash at zero."
             }
           },
           {
@@ -176,7 +169,15 @@
             "name": "Can I use a themed scene fullscreen on the projector?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every scene runs on the large fullscreen display, so the whole class watches the animation from their seats while the countdown runs."
+              "text": "Yes. Start the themed countdown, then put the browser fullscreen; the scene fills the projector or smartboard while the countdown runs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch scenes while the countdown runs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Picking a new scene never restarts or resets the countdown — only the picture changes."
             }
           },
           {
@@ -184,7 +185,7 @@
             "name": "Are the scenes distracting?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "They can be, for some groups and some lessons. The page on choosing a scene above gives a rule of thumb: use a scene where a little energy helps, and the plain or sensory countdown where the class needs calm."
+              "text": "They can be, for some groups and some lessons: use a scene where a little energy helps, and the plain or sensory countdown where the class needs calm."
             }
           }
         ]

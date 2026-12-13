@@ -17,50 +17,68 @@
   ],
   "sections": [
     {
-      "id": "sensory-modes",
-      "title": "Calm scenes, not countdown pressure",
-      "body": "The countdown fills the screen as a slow-moving scene, so children feel time passing without having to read a clock.",
-      "items": [
-        {
-          "title": "No numbers to read",
-          "body": "A five-minute countdown looks like a scene slowly settling, not a row of digits changing. Children who cannot yet tell the time still see how much of it is left."
-        },
-        {
-          "title": "Ocean, seasons and space scenes",
-          "body": "The same countdown renders inside an animated themed scene — drifting sea, falling leaves, drifting stars — chosen before you start."
-        },
-        {
-          "title": "One clear ending",
-          "body": "When the countdown reaches zero, an audible and visual alert marks the moment. The class hears it once and moves on, without the teacher repeating herself."
-        },
-        {
-          "title": "Room to breathe",
-          "body": "Nothing flashes, races or explodes while the timer runs. The scene stays quiet from the first second to the last."
-        }
-      ],
-      "image": {
-        "src": "/images/classroom-front-row.png",
-        "alt": "Empty classroom desks ready for a calm countdown",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/desks-and-chairs-in-classroom-8500630/"
+      "id": "sensory-vs-countdown",
+      "title": "How a sensory countdown timer differs from a normal countdown",
+      "body": "The timer on this site is one tool that does all of it: a countdown of any length, themed scenes, fullscreen projection, a visual and sound alert at zero, and hold-to-stop so an accidental touch can't end it early. The difference is what children watch while the time runs — digits, or a scene.",
+      "table": {
+        "caption": "Sensory countdown timer vs a normal countdown",
+        "columns": [
+          "",
+          "Normal countdown",
+          "Sensory countdown timer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What children watch",
+              "Digits counting down",
+              "A calm scene slowly settling — ocean, seasons or space"
+            ]
+          },
+          {
+            "cells": [
+              "Reading needed",
+              "Children must read the numbers",
+              "No numbers to read"
+            ]
+          },
+          {
+            "cells": [
+              "How it feels",
+              "A clock applying pressure",
+              "A picture of time quietly passing"
+            ]
+          },
+          {
+            "cells": [
+              "Who it suits",
+              "Classes comfortable with clock pressure",
+              "Young classes, sensory breaks and calm down corners"
+            ]
+          }
+        ]
       }
     },
     {
-      "id": "why-visual",
-      "title": "Why a visual timer works",
-      "body": "Young children cannot read a clock face, so a number countdown tells them nothing. A visual timer turns time into something they can watch.",
-      "items": [
+      "id": "calm-down-corner",
+      "title": "How to use a calm down corner: one sensory break routine",
+      "body": "A calm down corner timer gives one child a set, gentle stretch of time to settle before rejoining the class. The same routine works as a sensory break timer for the whole class at transition points.",
+      "steps": [
         {
-          "title": "Duration becomes concrete",
-          "body": "A shrinking scene shows how much of the activity is left. Children pace themselves instead of asking how long."
+          "title": "Pick a quiet scene",
+          "body": "Choose the ocean or seasons scene before you start. The scene sets the mood while the sensory break timer runs, so nothing on screen asks for attention."
         },
         {
-          "title": "Fewer transition battles",
-          "body": "When the scene, not the teacher, marks the end, the timer takes the argument. That is the classroom management benefit: the countdown becomes the shared rule."
+          "title": "Set a short, fixed length",
+          "body": "Two to five minutes is a typical sensory break. The fixed window is the point: the same length every time is what turns the break into a routine."
         },
         {
-          "title": "Calm for sensitive children",
-          "body": "A quiet scene with no ticking and no sudden numbers suits classes that include children who find noise and pressure hard."
+          "title": "Let the child watch the time",
+          "body": "The scene shows time passing without numbers, so settling is the task rather than watching digits race towards zero."
+        },
+        {
+          "title": "Let the alert close it",
+          "body": "At zero the visual and sound alert marks the end, once. The child rejoins the class without you having to call time across the room."
         }
       ],
       "image": {
@@ -71,21 +89,21 @@
       }
     },
     {
-      "id": "how-to",
-      "title": "How to run it",
-      "body": "Three steps from open page to running countdown. The whole tool runs in your browser, so it works on the classroom computer as it is.",
+      "id": "big-screen",
+      "title": "Three steps to the big screen",
+      "body": "The sensory timer runs in the browser on the classroom computer, so whatever screen that computer drives — projector, interactive whiteboard or large TV — shows the countdown.",
       "steps": [
         {
-          "title": "Set the minutes",
-          "body": "Choose how long the activity should run — two minutes for a tidy-up, ten for a work session."
+          "title": "Open the page on the classroom computer",
+          "body": "Nothing to install and no account to make. The page opens in the browser you already use for lessons."
         },
         {
-          "title": "Start the countdown",
-          "body": "The scene fills the screen and begins to settle. Students watch it from their seats or from the projector."
+          "title": "Choose the scene and set the minutes",
+          "body": "Pick the scene that suits the moment, then set any length — one minute of settling or a whole work session."
         },
         {
-          "title": "Let the alert end it",
-          "body": "At zero, the audible and visual alert tells the class time is up. Clear the screen or start the next activity."
+          "title": "Make it fullscreen",
+          "body": "Press the browser's fullscreen control (F11), or the fullscreen display on the site's timer pages, and the scene fills the projector for the whole class to watch."
         }
       ],
       "image": {
@@ -96,42 +114,42 @@
       }
     },
     {
-      "id": "where-teachers",
-      "title": "Where teachers use it",
-      "body": "Any moment that ends with children moving to something else works with a calm countdown.",
+      "id": "special-ed-setup",
+      "title": "Setup advice for special education teachers: scene, volume, hold-to-stop",
+      "body": "Three settings decide whether a sensory timer for kids helps or distracts in a special education classroom. Set them once and the routine runs itself.",
       "items": [
         {
-          "title": "Tidy-up and pack-away",
-          "body": "Give the class three minutes to clear tables. The scene shows the window shrinking without anyone counting aloud."
+          "title": "Scene: pick the calmest one",
+          "body": "The ocean scene moves the slowest, so it is the default for sensory breaks. Save the livelier themed scenes for lessons where a little energy helps — here, nothing on screen should compete for attention."
         },
         {
-          "title": "Calm-down corner",
-          "body": "A quiet scene gives a child a set, gentle stretch of time to settle before rejoining the class."
+          "title": "Volume: set it from the computer",
+          "body": "The end alert plays at the computer's own sound settings. Run a short test countdown before class so the ending is audible across the room without being sharp."
         },
         {
-          "title": "Station rotation",
-          "body": "Each station gets the same visible length of time, so groups move on together without a bell."
-        },
-        {
-          "title": "Transitions between lessons",
-          "body": "Two minutes to hand out books and sit down is enough when everyone can see it pass."
+          "title": "Hold-to-stop: protect the countdown",
+          "body": "On the site's classroom timer, stopping means pressing and holding, so a bumped mouse or a stray tap can't cancel a running countdown by accident. The visual and sound alert at zero stays exactly where you set it."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Start a calm countdown",
-      "body": "Set a minute amount, press start, and let the scene carry the class to the end."
+      "id": "no-app-no-ads",
+      "title": "No app to install, no upgrade ads: this sensory timer vs sensory timer apps",
+      "body": "Most sensory timer apps start with an install, then an account, then a paid tier — with upgrade popups between you and the countdown. This sensory timer for kids runs in the browser: open the page and press start. No sign-up, nothing to install, no upgrade ads, and every scene is free to use. It is the same timer as the rest of the site, so the countdown also works on the [plain classroom timer](/), the [fullscreen display](/fullscreen/) and the [themed scenes](/themed-classroom-timer/) page."
     }
   ],
   "faq": [
     {
       "question": "Is the sensory timer free to use?",
-      "answer": "Yes. The sensory timer is free, needs no sign up, and runs in your browser. Open the page, set your minutes, and start. A paid Teacher plan exists for teachers who want extras such as saved presets and sync across devices — everything on this page works without one."
+      "answer": "Yes. Every scene and every feature on this page is free: no sign-up, no account, nothing to install, and no upgrade offer of any kind. The sensory timer runs in your browser."
     },
     {
       "question": "Will it work on my projector or whiteboard?",
-      "answer": "Yes. The countdown runs in the browser on the classroom computer, so it fills whatever screen the computer drives: a projector, an interactive whiteboard, or a large TV. Use the fullscreen display for the biggest, calmest picture."
+      "answer": "Yes. The countdown runs in the browser on the classroom computer, so it fills whatever screen the computer drives: a projector, an interactive whiteboard, or a large TV. Use the site's fullscreen display for the biggest, calmest picture."
+    },
+    {
+      "question": "How long should a sensory break last?",
+      "answer": "Most classes settle on two to five minutes. Set the same length each time so the routine is predictable — the fixed window, not the exact number, is what makes a sensory break work."
     },
     {
       "question": "Does the alert startle young children?",
@@ -166,7 +184,7 @@
             "name": "Is the sensory timer free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The sensory timer is free, needs no sign up, and runs in your browser. A paid Teacher plan exists for extras such as saved presets and sync."
+              "text": "Yes. Every scene and feature is free: no sign-up, no account, nothing to install, and no upgrade offer. The sensory timer runs in your browser."
             }
           },
           {
@@ -175,6 +193,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. The countdown runs in the browser on the classroom computer and fills a projector, interactive whiteboard, or large TV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should a sensory break last?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most classes settle on two to five minutes. Set the same length each time so the routine is predictable."
             }
           },
           {
