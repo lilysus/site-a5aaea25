@@ -111,6 +111,7 @@ export function FiveMinutePage(props: NativeRouteProps): ReactNode {
     <ToolPage
       {...props}
       timer={{ variant: "standard", initialMinutes: 5 }}
+      freshness
       relatedLinks={[
         { label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") },
         { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
@@ -166,7 +167,7 @@ export function ExamTimerPage(props: NativeRouteProps): ReactNode {
   return (
     <ToolPage
       {...props}
-      timer={{ variant: "exam", initialMinutes: 15, showTheme: false }}
+      timer={{ variant: "exam", initialMinutes: 45, showTheme: false }}
       relatedLinks={[{ label: "Teaching younger classes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") }]}
     />
   );
