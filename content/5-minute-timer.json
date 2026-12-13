@@ -10,87 +10,114 @@
       "primary": true
     },
     {
-      "label": "See the Teacher plan",
-      "href": "/pricing/",
+      "label": "Project it fullscreen",
+      "href": "/fullscreen/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "duration-presets",
-      "title": "Duration presets",
-      "body": "The page opens with five minutes already set, so the routine starts with one press. Other lengths are one click away when the lesson calls for a longer run.",
+      "id": "five-minute-segments",
+      "title": "Five-minute segments that run a classroom",
+      "body": "A 5 minute timer for classroom use earns its place because so much of a school day runs in five-minute pieces: short enough to hold attention, long enough for every student to take a turn. Set it once and the segment starts and ends on the clock, not on the teacher's watch.",
       "items": [
         {
-          "title": "Change it mid-lesson",
-          "body": "Set any duration in seconds if five minutes does not match the task in front of you."
+          "title": "Turn-and-talk rounds",
+          "body": "Partners get five minutes: roughly two minutes each to speak and one to swap. The countdown keeps both sides honest without you calling time mid-conversation."
+        },
+        {
+          "title": "Exit tickets and bell work",
+          "body": "Five minutes is the standard window for a slip of paper at the door or a warm-up question on the board. Start the timer as students sit down and the pace sets itself."
+        },
+        {
+          "title": "Timed for kids",
+          "body": "A five minute timer for kids works best when the display is visual and public: students pace themselves against the numbers they can see, and the teacher stops being the timekeeper."
+        },
+        {
+          "title": "Clean-up and pack-up",
+          "body": "Give the room five minutes to put materials away. Most classes beat the clock, and the ones that do not now have a number to talk about."
         }
       ],
       "table": {
-        "caption": "Preset countdown lengths and where each fits in a school day",
+        "caption": "Five-minute segments and what the countdown does in each",
         "columns": [
-          "Preset",
-          "Typical classroom use"
+          "Segment",
+          "What the 5 minute countdown does"
         ],
         "rows": [
           {
             "cells": [
-              "3 minutes",
-              "Line-up, handing out papers, a quick pair-share"
+              "Turn-and-talk",
+              "Bounds the round so both partners get airtime"
             ]
           },
           {
             "cells": [
-              "5 minutes",
-              "Tidy-up, exit tickets, a turn for each student in a small group"
+              "Exit ticket",
+              "Opens and closes the window without a verbal call"
             ]
           },
           {
             "cells": [
-              "10 minutes",
-              "Independent reading, a writing sprint, one full station rotation"
+              "Clean-up",
+              "Turns tidying into a race the class can see"
             ]
           },
           {
             "cells": [
-              "15 minutes",
-              "Group work, a quiz section, quiet practice"
+              "Brain break",
+              "Gives the break a hard edge so the lesson keeps its shape"
             ]
           }
         ]
       }
     },
     {
-      "id": "classroom-routines",
-      "title": "Where five minutes works",
-      "body": "Short, repeated blocks are the backbone of classroom management, and five minutes is the length most of them need.",
+      "id": "transition-windows",
+      "title": "How to run transitions with it",
+      "body": "Transitions are where minutes leak: moving to the carpet, swapping stations, handing out papers. A visible five-minute countdown replaces the repeated \"two more minutes\" with one number the whole room watches.",
       "items": [
         {
-          "title": "Transition time",
-          "body": "Packing up, moving to the carpet or swapping stations stays quick when the whole class watches the same clock instead of asking how long is left."
+          "title": "Announce it once",
+          "body": "Name the task and the length in one sentence — \"five minutes to finish and pack up\" — then start the countdown. From there, point at the screen instead of repeating yourself."
         },
         {
-          "title": "Timed for kids",
-          "body": "Classroom timers for kids work best when the display is visual and public: students pace themselves against the numbers, and the teacher stops being the timekeeper."
+          "title": "Let the alert close it",
+          "body": "The sound at zero ends the window for you. Students hear the cut-off even when they are facing away, so the switch to the next activity starts together."
         },
         {
-          "title": "Brain breaks",
-          "body": "Give a movement or calm-down break a hard edge so it ends on time and the lesson keeps its shape."
-        },
-        {
-          "title": "Turn-taking",
-          "body": "In small groups or pairs, five minutes per speaker is enough for everyone to contribute before the switch."
+          "title": "Keep the window the same",
+          "body": "Using five minutes for the same transition every day builds the routine: the class learns the number, and the move gets faster each week."
         }
       ]
     },
     {
-      "id": "display-and-alert",
-      "title": "Big display, loud finish",
+      "id": "drills",
+      "title": "Mental math and dictation sprints",
+      "body": "Five minutes is the right length for a drill: long enough for twenty problems or a short passage, short enough that focus holds to the last question. The countdown turns practice into a sprint students can pace.",
+      "items": [
+        {
+          "title": "Mental math practice",
+          "body": "Put a column of facts on the board, start the 5 minute countdown, and see how far the class gets. Repeat tomorrow and the number itself becomes the progress mark."
+        },
+        {
+          "title": "Dictation and spelling",
+          "body": "Read a short passage or a word list, then give five minutes to write it down and check. The fixed window keeps the drill tight and comparable day to day."
+        }
+      ]
+    },
+    {
+      "id": "projection-and-alert",
+      "title": "Projecting it and setting the alert",
       "body": "Project the [fullscreen timer](/fullscreen/) on the board or share it on a screen the class already watches: the digits scale to fill the display, so the time is readable from anywhere in the room.",
       "items": [
         {
           "title": "Audible alert",
           "body": "A clear audible alert sounds at zero, so the end registers even for students who are looking away. A visual alert flashes on screen at the same moment."
+        },
+        {
+          "title": "Quiet mode for tests",
+          "body": "During silent work, switch quiet mode on: the countdown keeps running with a visual-only finish and no sound over the room."
         },
         {
           "title": "Works on your setup",
@@ -102,7 +129,7 @@
   "faq": [
     {
       "question": "Is this 5 minute timer free to use?",
-      "answer": "Yes. The 5 minute countdown is free, with no sign-up and no account. The paid Teacher plan exists for extras such as saved presets and sync, but every countdown on this page runs free."
+      "answer": "Yes. The 5 minute countdown is free, with no sign-up and no account. Open the page, press start, and the timer runs in your browser — nothing to install and nothing to pay."
     },
     {
       "question": "Can my class hear it when it ends?",
@@ -124,10 +151,6 @@
     "url": "https://classroomtimertool.com/5-minute-timer/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "isFree": true
   }
 }

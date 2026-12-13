@@ -674,10 +674,11 @@ article.prose > * { }
 .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .data-table th { color: var(--dim); font-size: 0.92rem; }
-/* phones: keep the label column wide enough for its words ("2 minutes"
-   must not break over two lines); the wrapper scrolls the rest */
+/* phones: keep the label column wide enough for its longest word pair
+   ("10–15 minutes" must not break over two lines); the wrapper scrolls
+   the rest */
 @media (max-width: 599px) {
-  .data-table th:first-child, .data-table td:first-child { min-width: 8em; }
+  .data-table th:first-child, .data-table td:first-child { min-width: 11em; }
 }
 
 /* ---------- pricing ---------- */

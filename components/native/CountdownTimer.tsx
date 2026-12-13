@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/track";
 export type TimerVariant = "standard" | "exam" | "sensory" | "fullscreen";
 
 const PRESETS = [1, 5, 10, 20];
+const EXAM_PRESETS = [30, 45, 60, 90]; // exam lengths: quiz, period, exam block, finals
 const RING_C = 754; // 2π × r 120
 
 const FREE_THEMES = [
@@ -70,6 +71,12 @@ export default function CountdownTimer({
   const [holdHint, setHoldHint] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Optional mid-exam reminder (exam variant): one soft chime and a display
+  // note when the countdown reaches the chosen mark. remindAt is minutes
+  // left; 0 = off.
+  const [remindAt, setRemindAt] = useState(0);
+  const [remindNote, setRemindNote] = useState("");
+  const remindFiredRef = useRef(false);
 
   const toolRef = useRef<HTMLDivElement | null>(null);
   const liveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -216,6 +223,8 @@ export default function CountdownTimer({
     endAtRef.current = Date.now() + dur * 1000;
     setStatus("running");
     armLive();
+    remindFiredRef.current = false;
+    setRemindNote("");
     if (audioRef.current?.state === "suspended") void audioRef.current.resume();
     startTick();
   }, [armLive, minutes, seconds, startTick]);
@@ -241,6 +250,7 @@ export default function CountdownTimer({
     setStatus("ready");
     setRemaining(total);
     setHoldHint(false);
+    setRemindNote("");
     if (baseTitleRef.current) document.title = baseTitleRef.current;
   }, [clearLive, clearTick, total]);
 
@@ -275,6 +285,42 @@ export default function CountdownTimer({
       document.title = `${fmt(remaining)} · ${ui.tabTitleSuffix}`;
     }
   }, [remaining, status, ui.tabTitleSuffix]);
+
+  // The remaining-time reminder fires once per run, at the moment the
+  // countdown crosses the chosen mark. Quiet/muted keeps the chime silent;
+  // the note on the display still shows.
+  useEffect(() => {
+    if (variant !== "exam" || remindAt <= 0) return;
+    if (
+      status === "running" &&
+      !remindFiredRef.current &&
+      remaining <= remindAt * 60 &&
+      remaining > 0
+    ) {
+      remindFiredRef.current = true;
+      setRemindNote(formatMessage(ui.remindLeft, { n: remindAt }));
+      if (!muted && !quiet && volume > 0) {
+        try {
+          audioRef.current = audioRef.current ?? new AudioContext();
+          const ctx = audioRef.current;
+          if (ctx.state === "suspended") void ctx.resume();
+          const t0 = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 587;
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.02, volume / 100) * 0.6, t0 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.55);
+        } catch {
+          /* no audio available: the note on the display still shows */
+        }
+      }
+    }
+  }, [variant, remindAt, status, remaining, muted, quiet, volume, ui.remindLeft]);
 
   // Fullscreen: real fullscreen where the browser has it, webkit variant on
   // iPhone Safari, otherwise a CSS fullscreen overlay.
@@ -432,7 +478,7 @@ export default function CountdownTimer({
     >
       <div className="flash" aria-hidden="true" />
       <div className="presets" role="group" aria-label={ui.presets}>
-        {PRESETS.map((min) => (
+        {(variant === "exam" ? EXAM_PRESETS : PRESETS).map((min) => (
           <button
             key={min}
             type="button"
@@ -570,6 +616,9 @@ export default function CountdownTimer({
       <p className={"hold-note" + (holdHint ? " show" : "")}>{ui.holdHint}</p>
       <p className="hint idle-hint">{ui.idleHint}</p>
       <p className="hint run-hint">{ui.runHint}</p>
+      {remindNote ? (
+        <p className="range-note" role="status">{remindNote}</p>
+      ) : null}
       {status === "ended" ? (
         <p className="end-note" role="status">{quiet ? ui.alarmPlayedSilent : ui.endNote}</p>
       ) : null}
@@ -670,6 +719,26 @@ export default function CountdownTimer({
               }} />
               {ui.quietMode}
             </label>
+          )}
+          {variant === "exam" && (
+            <div className="field">
+              <label htmlFor="ct-remind">{ui.remindLabel}</label>
+              <select
+                id="ct-remind"
+                data-tool-input="remind"
+                value={remindAt}
+                onChange={(e) => {
+                  const n = Number(e.target.value);
+                  setRemindAt(n);
+                  setRemindNote("");
+                  remindFiredRef.current = false;
+                }}
+              >
+                <option value={0}>{ui.remindOff}</option>
+                <option value={10}>{formatMessage(ui.remindAt, { n: 10 })}</option>
+                <option value={5}>{formatMessage(ui.remindAt, { n: 5 })}</option>
+              </select>
+            </div>
           )}
           {variant === "sensory" && (
             <label>

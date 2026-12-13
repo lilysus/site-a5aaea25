@@ -13,6 +13,11 @@
       "label": "Project it fullscreen",
       "href": "/fullscreen/",
       "primary": false
+    },
+    {
+      "label": "Exam timer online",
+      "href": "/exam-timer/",
+      "primary": false
     }
   ],
   "sections": [
