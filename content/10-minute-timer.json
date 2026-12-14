@@ -103,7 +103,7 @@
     {
       "id": "alert-sound",
       "title": "Setting the sound for the end-of-timer alert",
-      "body": "The countdown ends with an audible alert and a visual flash on the display. There is no volume control on the page — the alert plays at the device's own volume — so set the sound before the class starts.",
+      "body": "The alert is the part to set up, not the countdown. It fires once at zero — no warning partway through on this timer — and plays at the device's own volume, so settle the sound while the room is still empty.",
       "items": [
         {
           "title": "Test the alarm first",
@@ -111,7 +111,7 @@
         },
         {
           "title": "Set the device volume",
-          "body": "Turn the projector computer's system volume up. The alert plays through whatever speakers or projector the device is connected to."
+          "body": "Turn the projector computer's system volume up. If the room's sound runs through a hall amplifier or the interactive board's speakers, pick that output in the computer's sound menu before you run the test above."
         },
         {
           "title": "Mute when you need quiet",

@@ -2,7 +2,7 @@
   "title": "Classroom Timer – Free Online Countdown for Teachers",
   "description": "Set a free classroom timer in seconds: fullscreen countdown, audible and visual alert, themed scenes. No sign-up, no ads — it runs right in your browser.",
   "h1": "Free Online Classroom Timer",
-  "heroText": "Set the minutes, press start, and this classroom timer counts down on a big screen with an alert at zero. It is free with no sign-up and no ads, and everything runs in your browser, so it works mid-lesson on any classroom computer. Need a preset? Start with the [5 minute timer](/5-minute-timer/) or the [fullscreen countdown display](/fullscreen/).",
+  "heroText": "Set the minutes, press start, and this classroom timer counts down on a big screen with an alert at zero. It is free with no sign-up and no ads, and everything runs in your browser, so it works mid-lesson on any classroom computer. Need a preset? Pick one beside the dial, or open the [fullscreen countdown display](/fullscreen/).",
   "ctas": [
     {
       "label": "Start the countdown",
@@ -28,15 +28,15 @@
       "steps": [
         {
           "title": "Set the duration",
-          "body": "Type any number of minutes and seconds, or tap a preset. Five minutes suits a turn-and-talk; ten covers independent work; twenty fits a lab or writing block. Presets save in this browser, so tomorrow's timers are one tap away."
+          "body": "Type minutes and seconds, or tap a preset — this browser remembers it for tomorrow."
         },
         {
           "title": "Press start",
-          "body": "The countdown begins at once, with the time remaining shown large enough to read from the last row. Leave it on the screen and keep teaching — the class can see how long is left without asking you."
+          "body": "The countdown begins at once, with digits large enough to read from the last row."
         },
         {
           "title": "Teach until the alert",
-          "body": "When it reaches zero the timer gives an audible and visual alert. The sound plays from the computer's own speakers, so a projector screen shows the alert and the room hears it. Nothing else interrupts the lesson."
+          "body": "At zero the screen flashes and a chime plays from the computer's own speakers — nothing else interrupts the lesson."
         }
       ],
       "image": {
@@ -160,7 +160,17 @@
     {
       "id": "alerts",
       "title": "What happens at zero: a verifiable account of the alert",
-      "body": "Every claim below is something you can test on this page in under a minute, before class — that is what makes a countdown timer for classroom use one you can trust in front of students.\n\n- Audible alert: at zero the page plays a three-note chime through the browser's own audio. The volume slider beside the timer sets it from silent to full, defaulting to a middle setting that reaches the back of a normal room.\n- Quiet mode: the checkbox beside the volume control mutes the chime for tests and silent reading. The countdown's end still shows on screen, so the ending is never silent and invisible.\n- Visual flash: at zero the whole screen flashes, in quiet mode and normal mode alike. Set a 10-second countdown right now and watch it happen.\n- Background tabs stay exact: the countdown is anchored to the clock, not to a loop, so a tab that lost focus still ends on the right second — and the browser tab's own title counts down the minutes left while you work in another tab.\n\nIf the room is loud, test the alert from the farthest seat before the lesson, not from your desk."
+      "body": "Every claim below is something you can test on this page in under a minute, before class — that is what makes a countdown timer for classroom use one you can trust in front of students. If the room is loud, test the alert from the farthest seat, not from your desk.",
+      "table": {
+        "caption": "The alert, claim by claim — each row takes under a minute to verify",
+        "columns": ["What happens at zero", "Test it now, before class"],
+        "rows": [
+          { "cells": ["Audible alert: a three-note chime plays through the browser's own audio", "Set 10 seconds and press start. The alarm-volume slider under More options runs from silent to full, defaulting to a middle setting that reaches the back of a normal room."] },
+          { "cells": ["Quiet mode: the checkbox beside the volume control mutes the chime, and the countdown's end still shows on screen", "Tick quiet mode and run the same 10-second test — you see the ending and hear nothing, which suits tests and silent reading."] },
+          { "cells": ["Visual flash: the whole screen flashes at zero, in quiet mode and normal mode alike", "Watch the same 10-second countdown end."] },
+          { "cells": ["Background tabs stay exact: the countdown is anchored to the clock, not to a loop, and the browser tab's own title counts down the minutes left", "Start a countdown, work in another tab and read the minutes left in the tab's title; come back and it has ended on the right second."] }
+        ]
+      }
     },
     {
       "id": "free-promise",
@@ -181,13 +191,17 @@
     {
       "id": "faq-more",
       "title": "More answers: devices, projectors and several tabs at once",
-      "items": [
-        "Does it work on a Chromebook or the projector computer? Yes — the tool runs in any modern browser with no install. On the projector computer, set the countdown here and switch to the fullscreen display for the largest digits.",
-        "Does it work on an iPad or iPhone? The countdown, chime and quiet mode do. When the browser cannot go fullscreen itself, the page switches to its own fullscreen display instead, so the big-digit view still works on iPhones.",
-        "What if I open two timers in two tabs? Each tab keeps its own countdown, and each tab's title counts down its own minutes left — run a station rotation and an exit ticket side by side.",
-        "Does the countdown drift if the tab sits in the background? No. It is anchored to the clock, so it ends at the right second even after minutes in the background.",
-        "Can students change the timer on the shared board? Only if they touch it. Keep the window in fullscreen during quiet work, and use the exam timer page, which starts quiet by default, for test settings."
-      ]
+      "table": {
+        "caption": "Devices, projectors and tabs — the short answers",
+        "columns": ["Question", "Answer"],
+        "rows": [
+          { "cells": ["Does it work on a Chromebook or the projector computer?", "Yes — the tool runs in any modern browser with no install. On the projector computer, set the countdown here and switch to the fullscreen display for the largest digits."] },
+          { "cells": ["Does it work on an iPad or iPhone?", "The countdown, chime and quiet mode do. When the browser cannot go fullscreen itself, the page switches to its own fullscreen display instead, so the big-digit view still works on iPhones."] },
+          { "cells": ["What if I open two timers in two tabs?", "Each tab keeps its own countdown, and each tab's title counts down its own minutes left — run a station rotation and an exit ticket side by side."] },
+          { "cells": ["Does the countdown drift if the tab sits in the background?", "No. It is anchored to the clock, so it ends at the right second even after minutes in the background."] },
+          { "cells": ["Can students change the timer on the shared board?", "Only if they touch it. Keep the window in fullscreen during quiet work, and use the exam timer page, which starts quiet by default, for test settings."] }
+        ]
+      }
     },
     {
       "id": "closing",

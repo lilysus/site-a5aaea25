@@ -542,6 +542,10 @@ input[type="range"] { accent-color: var(--accent); width: min(220px, 100%); }
 .tool-notes { display: grid; gap: 10px var(--space-group); justify-items: center; }
 .tool-notes .tool-hint { max-width: 60ch; }
 
+/* a closed fold hides its body completely: Chrome's closed-details slot keeps the
+   box (content-visibility: hidden), which would leave a large blank gap below the summary */
+details.settings:not([open]) > .settings-body { display: none; }
+
 /* volume: label, slider, value and mute on one compact line */
 .tool-notes .vol { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; }
 .tool-notes .vol > label { margin: 0; }
@@ -679,12 +683,13 @@ article.prose > * { }
 .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .data-table th { color: var(--dim); font-size: 0.92rem; }
-/* phones: keep the label column wide enough for its longest word pair
-   ("10–15 minutes") and two-word headers ("Classroom moment") to stay
-   on one line each; the wrapper scrolls the rest */
+/* phones: keep the label column on one line with its own natural width
+   (nowrap, no forced min-width) — a fixed 13em floor squeezed the second
+   header ("Classroom moment") into a 154px column at 390px; the wrapper
+   still scrolls anything wider */
 @media (max-width: 599px) {
-  .data-table th:first-child { min-width: 13em; }
-  .data-table td:first-child { min-width: 12em; }
+  .data-table th:first-child,
+  .data-table td:first-child { white-space: nowrap; }
 }
 
 /* ---------- pricing ---------- */
