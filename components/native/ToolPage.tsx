@@ -193,14 +193,15 @@ export function TenMinutePage({ route, content, config }: NativeRouteProps): Rea
 export function FifteenMinutePage({ route, content, config }: NativeRouteProps): ReactNode {
   // The 15-minute page teaches the fifteen-minute block; the countdown
   // itself lives on the homepage, which this page hands the reader to. The
-  // frozen copy's secondary CTA ("Set a custom duration instead") renders
-  // as the quiet link under the call to action.
+  // secondary CTA ("Project it fullscreen") renders as the quiet link under
+  // the call to action, to the sibling page it names.
   return (
     <ToolPage
       route={route}
       content={content}
       config={config}
       toolCta={primaryToolCta(content)}
+      freshness
       relatedLinks={[
         ...relatedFromCtas(content, route.path),
         { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },

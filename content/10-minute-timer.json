@@ -65,6 +65,94 @@
       ]
     },
     {
+      "id": "classroom-fit",
+      "title": "Which classroom moments a 10 minute timer fits",
+      "body": "A 10 minute timer for classroom use lines up with the segments that already run in ten-minute blocks. Match your moment below and the rest of the settings follow.",
+      "table": {
+        "caption": "Classroom segments that suit a ten minute countdown",
+        "columns": [
+          "Classroom segment",
+          "Why ten minutes fits",
+          "How the timer helps"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Transition and pack-up",
+              "Long enough to tidy desks, switch rooms or line up, short enough that nobody drifts.",
+              "The large projected display sets the pace, so you stop repeating the countdown."
+            ]
+          },
+          {
+            "cells": [
+              "Quick quiz",
+              "Three or four questions need a firm end, not an open one.",
+              "The alarm at zero closes the quiz, so collecting and marking start on time."
+            ]
+          },
+          {
+            "cells": [
+              "Reading corner",
+              "Ten minutes of silent reading is a real habit rather than a token gesture.",
+              "Every student can see the time left, so the quiet holds itself."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "project-to-screen",
+      "title": "How to project the 10 minute countdown on the classroom screen",
+      "body": "Put the 10 minute countdown timer where every student can read it: open this page on the computer that drives the projector or interactive whiteboard, and the large display does the rest.",
+      "steps": [
+        {
+          "title": "Open the page on the projector computer",
+          "body": "Use the browser on the laptop or desktop connected to the classroom screen. There is nothing to install and no account to make."
+        },
+        {
+          "title": "Start it and go fullscreen",
+          "body": "Press start, then use the Fullscreen control so the countdown fills the board. The digits stay readable from the back row."
+        },
+        {
+          "title": "Set it before the block begins",
+          "body": "Set ten minutes and start the countdown when the activity starts, so the display is already running when students look up."
+        },
+        {
+          "title": "If fullscreen is blocked",
+          "body": "Some school browsers lock fullscreen. The display still scales to the whole window, and the fullscreen page lists the projector setup step by step."
+        }
+      ],
+      "image": {
+        "src": "/images/classroom-projector-countdown.png",
+        "alt": "A teacher stands beside a whiteboard projection while students work at their desks",
+        "credit": "Katerina Holmes via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-woman-and-students-during-lesson-5905554/"
+      }
+    },
+    {
+      "id": "alert-sound",
+      "title": "Setting the sound for the end-of-timer alert",
+      "body": "The countdown ends with an audible alert and a visual flash on the display. There is no volume control on the page — the alert plays at the device's own volume — so set the sound before the class starts.",
+      "items": [
+        {
+          "title": "Test the alarm first",
+          "body": "Run a short test countdown before students arrive and check the alarm sound reaches the back of the room."
+        },
+        {
+          "title": "Set the device volume",
+          "body": "Turn the projector computer's system volume up. The alert plays through whatever speakers or projector the device is connected to."
+        },
+        {
+          "title": "Mute when you need quiet",
+          "body": "Mute the device and the visual flash still marks zero, which suits a library session or an exam-style setting."
+        },
+        {
+          "title": "If no sound plays",
+          "body": "Browsers only play audio in a tab you have interacted with: click once anywhere on the page, then press start."
+        }
+      ]
+    },
+    {
       "id": "other-durations",
       "title": "Other durations on this site",
       "body": "The same timer runs with any preset you need.",
@@ -93,7 +181,7 @@
   "faq": [
     {
       "question": "Is the 10 minute timer free to use?",
-      "answer": "Yes. The countdown, the large display and the alert at zero are free, with no account and no sign-up. The paid Teacher plan exists for classrooms that want saved presets, exam mode and the full set of themed scenes."
+      "answer": "Yes. The countdown, the large display, the fullscreen projection and the alert at zero all run free, with no account and no sign-up. Everything stays on your device: the timer saves nothing about you or your class."
     },
     {
       "question": "Will the alarm sound play through a projector or classroom speakers?",
@@ -131,7 +219,7 @@
             "name": "Is the 10 minute timer free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The countdown, the large display and the alert at zero are free, with no account and no sign-up. The paid Teacher plan exists for classrooms that want saved presets, exam mode and the full set of themed scenes."
+              "text": "Yes. The countdown, the large display, the fullscreen projection and the alert at zero all run free, with no account and no sign-up. Everything stays on your device: the timer saves nothing about you or your class."
             }
           },
           {
