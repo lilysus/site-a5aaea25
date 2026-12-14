@@ -126,7 +126,7 @@
       "copyContractRef": "copy:21a37e22244ea49a8909821aee8c9bd15efcd7381ef36877adff380d9148a4c6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-14"
     },
     {
       "path": "/15-minute-timer/",
@@ -154,7 +154,7 @@
       "copyContractRef": "copy:34cde8172008df5e26167bc308bcdbc169cc6ea9b9ee7afc2c5d806b249340c8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-14"
     },
     {
       "path": "/exam-timer/",
