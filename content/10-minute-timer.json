@@ -17,54 +17,6 @@
   ],
   "sections": [
     {
-      "id": "ten-minute-routines",
-      "title": "Where ten minutes fits a lesson",
-      "body": "Ten minutes is the block most teachers reach for when a lesson needs a clean edge on an activity.",
-      "items": [
-        {
-          "title": "Transition time",
-          "body": "Give the class ten minutes to pack up, switch rooms or line up. The visible countdown keeps the pace without you repeating yourself."
-        },
-        {
-          "title": "Station rotation",
-          "body": "Run each station on a ten minute block. The big display tells every group when to move before you have to say a word."
-        },
-        {
-          "title": "Warm-up or bell work",
-          "body": "A short starter task on the board while you take attendance. The countdown ends with an alert, so the class settles to work on its own."
-        },
-        {
-          "title": "Quick exit quiz",
-          "body": "Three or four questions at the end of a lesson. Ten minutes is enough, and the alarm sound closes the activity cleanly."
-        }
-      ],
-      "image": {
-        "src": "/images/classroom-line-up.png",
-        "alt": "Young students lining up in a classroom corridor during a transition",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/kids-gorming-a-line-in-scholl-8363732/"
-      }
-    },
-    {
-      "id": "at-zero",
-      "title": "What happens at zero",
-      "body": "The moment the countdown reaches 00:00 the timer fires an audible alert and a visual flash on the display. Everyone hears it, even the back row.",
-      "items": [
-        {
-          "title": "Audible alert",
-          "body": "A clear alarm sound plays once the countdown ends. Turn your device volume up before you start and test it once."
-        },
-        {
-          "title": "Visual flash",
-          "body": "The display flashes at zero as well, so the end of the block is visible even in a noisy room where the sound is hard to hear."
-        },
-        {
-          "title": "Back to the lesson",
-          "body": "Close or reset the timer and carry on. The page is ready for the next countdown immediately."
-        }
-      ]
-    },
-    {
       "id": "classroom-fit",
       "title": "Which classroom moments a 10 minute timer fits",
       "body": "A 10 minute timer for classroom use lines up with the segments that already run in ten-minute blocks. Match your moment below and the rest of the settings follow.",
@@ -130,6 +82,25 @@
       }
     },
     {
+      "id": "at-zero",
+      "title": "What happens at zero",
+      "body": "The moment the countdown reaches 00:00 the timer fires an audible alert and a visual flash on the display. Everyone hears it, even the back row.",
+      "items": [
+        {
+          "title": "Audible alert",
+          "body": "A clear alarm sound plays once the countdown ends. Turn your device volume up before you start and test it once."
+        },
+        {
+          "title": "Visual flash",
+          "body": "The display flashes at zero as well, so the end of the block is visible even in a noisy room where the sound is hard to hear."
+        },
+        {
+          "title": "Back to the lesson",
+          "body": "Close or reset the timer and carry on. The page is ready for the next countdown immediately."
+        }
+      ]
+    },
+    {
       "id": "alert-sound",
       "title": "Setting the sound for the end-of-timer alert",
       "body": "The countdown ends with an audible alert and a visual flash on the display. There is no volume control on the page — the alert plays at the device's own volume — so set the sound before the class starts.",
@@ -151,6 +122,128 @@
           "body": "Browsers only play audio in a tab you have interacted with: click once anywhere on the page, then press start."
         }
       ]
+    },
+    {
+      "id": "ten-minute-routines",
+      "title": "Which classroom segments run exactly ten minutes",
+      "body": "Some school segments are already ten minutes long by design — the countdown just gives them a visible edge. Find yours below and start the timer as the segment begins.",
+      "items": [
+        {
+          "title": "Transition time",
+          "body": "Give the class ten minutes to pack up, switch rooms or line up. The visible countdown keeps the pace without you repeating yourself."
+        },
+        {
+          "title": "Station rotation",
+          "body": "Run each station on a ten minute block. The big display tells every group when to move before you have to say a word."
+        },
+        {
+          "title": "Warm-up or bell work",
+          "body": "A short starter task on the board while you take attendance. The countdown ends with an alert, so the class settles to work on its own."
+        },
+        {
+          "title": "Quick exit quiz",
+          "body": "Three or four questions at the end of a lesson. Ten minutes is enough, and the alarm sound closes the activity cleanly."
+        }
+      ],
+      "image": {
+        "src": "/images/classroom-line-up.png",
+        "alt": "Young students lining up in a classroom corridor during a transition",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/kids-gorming-a-line-in-scholl-8363732/"
+      }
+    },
+    {
+      "id": "independent-reading",
+      "title": "Independent reading and silent reading time",
+      "body": "A ten minute reading slot builds a habit rather than making a gesture, and the visible countdown is what holds the quiet without a single reminder from you.",
+      "items": [
+        {
+          "title": "Start it as books open",
+          "body": "Press start when the first cover opens, so reading time and countdown begin together and finish together."
+        },
+        {
+          "title": "Early finishers settle themselves",
+          "body": "Students who close a chapter early can see reading time remaining, so they pick their next book without leaving their seat or the room losing its hush."
+        },
+        {
+          "title": "Close on the alert, not on your voice",
+          "body": "The alarm ends the session without you talking over the silence; a one-line response in the reading journal rounds the slot off."
+        }
+      ]
+    },
+    {
+      "id": "writing-open",
+      "title": "The first ten minutes of a writing lesson",
+      "body": "The opening of a writing lesson is where a 10 minute classroom timer pays for itself twice: it protects the quiet start and hands the mini-lesson a sharp beginning.",
+      "items": [
+        {
+          "title": "A quiet start",
+          "body": "Books and bags away, pens out, countdown running as the class sits down. The digits do the settling-in for you."
+        },
+        {
+          "title": "Plan before prose",
+          "body": "Ask for a three-line plan in the first half of the block. The display shows how much thinking time remains, so planning does not sprawl."
+        },
+        {
+          "title": "First sentences on the page",
+          "body": "The second half belongs to opening sentences. When the alert sounds, every writer has something on the page to share — never a blank line."
+        }
+      ]
+    },
+    {
+      "id": "rotation-halfway",
+      "title": "The halfway point of a group rotation",
+      "body": "Split a twenty minute double station into two ten minute halves and the halfway mark becomes the hinge of the lesson: groups that overrun their first station steal the second one's time.",
+      "items": [
+        {
+          "title": "The second half is a fresh start",
+          "body": "When the first alert sounds, groups swap and you start the countdown again, so the second station gets its own full display rather than what is left of one."
+        },
+        {
+          "title": "Give the swap a minute",
+          "body": "Moving chairs and trays takes under a minute once a class has rehearsed it; start the second half on time anyway and the pace holds."
+        },
+        {
+          "title": "Everyone sees the same clock",
+          "body": "With the time on the board, no group can claim its station ran short — the display settles it before the argument starts."
+        }
+      ]
+    },
+    {
+      "id": "back-row-readability",
+      "title": "Reading the remaining time from the back row",
+      "body": "Projection only pays off if the last seat can read it. Run the 10 minute countdown timer fullscreen and judge it from the door before the lesson starts — the fixes below cover most rooms.",
+      "table": {
+        "caption": "What the back row sees, and the fix",
+        "columns": [
+          "What the back row sees",
+          "Usually caused by",
+          "The fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Digits legible but small",
+              "The countdown is running in a browser window, not fullscreen",
+              "Use the Fullscreen control so the display fills the board"
+            ]
+          },
+          {
+            "cells": [
+              "Washed out near the windows",
+              "Daylight is overpowering the projected image",
+              "Close the blinds on the projector side instead of darkening the whole room"
+            ]
+          },
+          {
+            "cells": [
+              "Glare across the board",
+              "The projector's light is bouncing off a glossy surface",
+              "Nudge the projector's angle, or show the countdown on the room's flat panel instead"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "other-durations",
@@ -194,6 +287,10 @@
     {
       "question": "Do I need to install anything?",
       "answer": "No. The timer runs in the browser on a laptop, desktop or interactive whiteboard. Open the page, press start, and the countdown begins."
+    },
+    {
+      "question": "What if the projector computer goes to sleep mid-countdown?",
+      "answer": "Set the computer's power options so the display stays awake for the lesson. The countdown runs in the browser tab, so an awake screen keeps it visible to the class from the first digit to the alert."
     }
   ],
   "schema": {
@@ -244,6 +341,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The timer runs in the browser on a laptop, desktop or interactive whiteboard. Open the page, press start, and the countdown begins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the projector computer goes to sleep mid-countdown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set the computer's power options so the display stays awake for the lesson. The countdown runs in the browser tab, so an awake screen keeps it visible to the class from the first digit to the alert."
             }
           }
         ]

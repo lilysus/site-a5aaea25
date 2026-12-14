@@ -40,8 +40,60 @@
       ]
     },
     {
+      "id": "project-to-screen",
+      "title": "Putting the fifteen minute countdown on the big screen",
+      "body": "A fifteen minute block holds best when the whole room can see it. This 15 minute countdown timer is built for the big board: open it on the machine that drives the projector, and the large display does the holding.",
+      "steps": [
+        {
+          "title": "Use the projector computer's browser",
+          "body": "Open this page on the laptop or desktop that feeds the classroom screen. Nothing installs, and no account is needed."
+        },
+        {
+          "title": "Go fullscreen before the block",
+          "body": "Press start, then choose Fullscreen so the digits fill the board and read from every seat."
+        },
+        {
+          "title": "Start when the task starts",
+          "body": "Set fifteen minutes and press start as work begins, so the display and the block stay in step."
+        },
+        {
+          "title": "When fullscreen is locked",
+          "body": "A school browser that blocks it still scales the display to the window; the fullscreen page walks through the projector setup."
+        }
+      ],
+      "image": {
+        "src": "/images/classroom-projector-countdown.png",
+        "alt": "A teacher stands beside a whiteboard projection while students work at their desks",
+        "credit": "Katerina Holmes via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-woman-and-students-during-lesson-5905554/"
+      }
+    },
+    {
+      "id": "alert-sound",
+      "title": "Getting the end-of-block alert heard",
+      "body": "At zero the timer sounds an alarm and flashes the display. The page has no volume control of its own — the alarm takes the device's volume — so the sound is decided before the block, not during it.",
+      "items": [
+        {
+          "title": "Sound check from the farthest seat",
+          "body": "Play a short test countdown and listen from the back corner before students arrive; if it barely carries, the machine's volume is what to raise."
+        },
+        {
+          "title": "Loud system, quiet page",
+          "body": "The alarm follows whatever speakers or projector the computer feeds, so the system volume slider is the only one that matters."
+        },
+        {
+          "title": "Silent work, visual ending",
+          "body": "For exam-style quiet, mute the machine: the flash still marks zero without a sound breaking it."
+        },
+        {
+          "title": "No alarm at all",
+          "body": "Browsers refuse audio in a tab nobody has touched — click the page once, then press start, and the alarm plays at zero."
+        }
+      ]
+    },
+    {
       "id": "worked-example",
-      "title": "A worked example: the quiet fifteen",
+      "title": "How to run a fifteen minute block: the quiet fifteen",
       "body": "One teacher's routine, step by step, that fits this countdown exactly.",
       "steps": [
         {
@@ -69,54 +121,59 @@
       }
     },
     {
-      "id": "project-to-screen",
-      "title": "How to project the 15 minute countdown on the classroom screen",
-      "body": "A fifteen minute block runs best when the whole class can see the time. Open this 15 minute countdown timer on the computer that drives the projector or interactive whiteboard and let the large display hold the room.",
-      "steps": [
-        {
-          "title": "Open the page on the projector computer",
-          "body": "Use the browser on the laptop or desktop connected to the classroom screen. The timer needs no install and no account."
-        },
-        {
-          "title": "Start it and go fullscreen",
-          "body": "Press start, then use the Fullscreen control so the countdown fills the board, readable from every seat."
-        },
-        {
-          "title": "Start it when the work starts",
-          "body": "Set fifteen minutes and press start as the task begins, so the display matches the block the students are working in."
-        },
-        {
-          "title": "If fullscreen is blocked",
-          "body": "Some school browsers lock fullscreen. The display still scales to the whole window, and the fullscreen page lists the projector setup step by step."
-        }
-      ],
-      "image": {
-        "src": "/images/classroom-projector-countdown.png",
-        "alt": "A teacher stands beside a whiteboard projection while students work at their desks",
-        "credit": "Katerina Holmes via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/black-woman-and-students-during-lesson-5905554/"
-      }
-    },
-    {
-      "id": "alert-sound",
-      "title": "Setting the sound for the end-of-timer alert",
-      "body": "The countdown ends with an audible alert and a visual flash on the display. There is no volume control on the page — the alert plays at the device's own volume — so set the sound before the block starts.",
+      "id": "science-hands-on",
+      "title": "Science experiments and hands-on segments",
+      "body": "Fifteen minutes fits a demonstration with setup, observation and a short write-up — and practical work needs a firm end more than a worksheet does, because every piece of equipment has to find its way back to the tray.",
       "items": [
         {
-          "title": "Test the alarm first",
-          "body": "Run a short test countdown before the lesson and confirm the alarm sound carries to the back of the room."
+          "title": "Hand out first, then start",
+          "body": "Distribute the equipment before pressing start, so the countdown measures the investigation rather than the queue at the tray."
         },
         {
-          "title": "Set the device volume",
-          "body": "Turn the projector computer's system volume up. The alert plays through whatever speakers or projector the device is connected to."
+          "title": "One observation at halfway",
+          "body": "When half the display is gone, ask each group for one written observation. The remaining time tells them whether to refine or to wrap up."
         },
         {
-          "title": "Mute for writing blocks",
-          "body": "Mute the device during silent work and the visual flash still marks zero without breaking the quiet."
+          "title": "Pack-up on the alert",
+          "body": "The alarm closes the investigation and opens the tidy-up: trays back in the box while the next class watches the reset."
+        }
+      ]
+    },
+    {
+      "id": "one-paragraph",
+      "title": "One complete writing paragraph",
+      "body": "Drafting one finished paragraph suits a 15 minute countdown timer because the end is in sight from the first word: the whole cycle, from plan to polish, fits inside a single block.",
+      "steps": [
+        {
+          "title": "Plan — about two minutes",
+          "body": "Decide the point the paragraph will make and jot three notes that will carry it."
         },
         {
-          "title": "If no sound plays",
-          "body": "Browsers only play audio in a tab you have interacted with: click once anywhere on the page, then press start."
+          "title": "Draft — about nine minutes",
+          "body": "Write the paragraph without stopping to fix spelling; the digits on the board keep the pace honest."
+        },
+        {
+          "title": "Polish — about four minutes",
+          "body": "Read it back once, sharpen the first sentence, correct one clear error, and stop there."
+        }
+      ]
+    },
+    {
+      "id": "group-full-round",
+      "title": "One full round of a group task",
+      "body": "Give each group one uninterrupted round of the task — research, build or rehearse — with fifteen minutes on the board and presentations straight after the alert.",
+      "items": [
+        {
+          "title": "The whole cycle in one block",
+          "body": "Planning, making and rehearsing happen inside the same fifteen minutes instead of spilling across the week."
+        },
+        {
+          "title": "A checkpoint at halfway",
+          "body": "When the display passes its midpoint, every group writes one line on what still has to happen before zero."
+        },
+        {
+          "title": "The alert opens sharing",
+          "body": "At zero, making stops and presenting starts, so four groups can each share their round inside a single lesson."
         }
       ]
     },
@@ -160,6 +217,10 @@
     {
       "question": "Is the 15 minute countdown timer free to use?",
       "answer": "Yes. The 15 minute countdown timer is free to use, with no account and no sign-up. The countdown, the large display and the alert at zero all run in your browser, and the timer keeps everything on your device."
+    },
+    {
+      "question": "What if a writing task needs more than fifteen minutes?",
+      "answer": "Let the block end at the alert and start a second fifteen minute countdown for the continuation. Two clean blocks with a stretch in between usually beat one long one."
     }
   ],
   "schema": {
@@ -210,6 +271,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. The 15 minute countdown timer is free to use, with no account and no sign-up. The countdown, the large display and the alert at zero all run in your browser, and the timer keeps everything on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a writing task needs more than fifteen minutes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Let the block end at the alert and start a second fifteen minute countdown for the continuation. Two clean blocks with a stretch in between usually beat one long one."
             }
           }
         ]
