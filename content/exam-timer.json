@@ -57,7 +57,7 @@
     {
       "id": "reminders",
       "title": "Mid-exam reminder settings",
-      "body": "The exam timer starts quiet by default: no sound at all while the countdown runs, so a strict testing room stays silent. If you want a mid-exam warning, open Settings and turn on the remaining-time reminder — it gives one soft chime when the countdown reaches 10 or 5 minutes left, with a matching note on the display. Teachers who call out last minutes by hand can stop watching the clock: the timer says it once, on time, every time."
+      "body": "The exam timer starts quiet by default: no sound at all while the countdown runs, so a strict testing room stays silent.\n\n- Want a mid-exam warning? Open Settings and turn on the remaining-time reminder.\n- It gives one soft chime when the countdown reaches 10 or 5 minutes left, with a matching note on the display.\n- Teachers who call out last minutes by hand can stop watching the clock: the timer says it once, on time, every time."
     },
     {
       "id": "fullscreen",
