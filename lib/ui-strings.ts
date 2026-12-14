@@ -24,7 +24,7 @@ const primary = {
   mute: "Mute alarm",
   unmute: "Unmute alarm",
   alarmVolume: "Alarm volume",
-  settings: "Settings",
+  settings: "More options",
   kidSafe: "Kid-safe stop (hold longer to end early)",
   presets: "Presets",
   loadExample: "Try an example: 5-minute reading circle",

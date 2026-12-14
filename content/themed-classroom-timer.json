@@ -122,7 +122,7 @@
     },
     {
       "question": "Can I use a themed scene fullscreen on the projector?",
-      "answer": "Yes. Start the themed countdown, then put the browser fullscreen (F11, or the fullscreen display on the site's timer pages). The scene fills the projector or smartboard while the countdown runs."
+      "answer": "Yes. Tap the Fullscreen button on the timer itself — it fills the screen just as F11 does, and on a smartboard it is easier to reach than the keyboard. Press Esc or the same button to bring the browser back when the block ends."
     },
     {
       "question": "Can I switch scenes while the countdown runs?",

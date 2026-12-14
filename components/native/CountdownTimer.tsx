@@ -491,18 +491,6 @@ export default function CountdownTimer({
         ))}
       </div>
 
-      <p className="example-row">
-        <button
-          type="button"
-          className="example-link"
-          data-shipsite-example
-          onClick={() => { setBoth(5, 0); setLabel("Reading circle"); }}
-        >
-          {ui.loadExample}
-        </button>
-        <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
-      </p>
-
       <div className="dial">
         <svg viewBox="0 0 280 280" aria-hidden="true">
           <circle className="track" cx="140" cy="140" r="120" />
@@ -614,8 +602,6 @@ export default function CountdownTimer({
 
       <div className="tool-notes">
       <p className={"hold-note" + (holdHint ? " show" : "")}>{ui.holdHint}</p>
-      <p className="hint idle-hint">{ui.idleHint}</p>
-      <p className="hint run-hint">{ui.runHint}</p>
       {remindNote ? (
         <p className="range-note" role="status">{remindNote}</p>
       ) : null}
@@ -623,58 +609,73 @@ export default function CountdownTimer({
         <p className="end-note" role="status">{quiet ? ui.alarmPlayedSilent : ui.endNote}</p>
       ) : null}
 
-      <div className="vol">
-        <label htmlFor="ct-vol">{ui.alarmVolume}</label>
-        <input
-          type="range"
-          id="ct-vol"
-          min={0}
-          max={100}
-          value={volume}
-          disabled={muted || quiet}
-          onChange={(e) => setVolume(Number(e.target.value))}
-        />
-        <output htmlFor="ct-vol">{volume}</output>
-        <button type="button" className="quiet-link" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>
-          {muted ? ui.unmute : ui.mute}
-        </button>
-      </div>
-
-      {/* The take-away artifact (PRD feature 9: export = the visitor copies
-          the timer link): a link that restores this timer's minutes, seconds
-          and theme. Reported to the site's own event record by trackEvent;
-          the measurement kit's data-shipsite-export mark sees the same press
-          and drops its own copy, so the step counts once. */}
-      <p className="vol share-row">
-        <button
-          type="button"
-          className="quiet-link"
-          data-shipsite-export="link"
-          onClick={() => {
-            const params = new URLSearchParams();
-            const m = Math.floor(total / 60);
-            const s = total % 60;
-            if (m) params.set("m", String(m));
-            if (s) params.set("s", String(s));
-            if (FREE_THEMES.some((t) => t.value === theme) && theme !== "classic") params.set("theme", theme);
-            const qs = params.toString();
-            const url = `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
-            trackEvent("export", { format: "link", minutes: m, seconds: s });
-            try {
-              void navigator.clipboard.writeText(url).then(() => {
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              }, () => undefined);
-            } catch { /* private mode: the link is in the address bar anyway */ }
-          }}
-        >
-          {copied ? ui.linkCopied : ui.copyLink}
-        </button>
-      </p>
-
+      {/* P5/P19 one-path first screen: everything that is not the duration
+          input and Start folds behind one "More options" panel. The example,
+          the alarm volume with mute and the copy-link action stay one press
+          away here, each with the data marks the acceptance samples press. */}
       <details className="settings" open={showSettings}>
         <summary onClick={(e) => { e.preventDefault(); setShowSettings((s) => !s); }}>{ui.settings}</summary>
         <div className="settings-body">
+          <div className="vol">
+            <label htmlFor="ct-vol">{ui.alarmVolume}</label>
+            <input
+              type="range"
+              id="ct-vol"
+              min={0}
+              max={100}
+              value={volume}
+              disabled={muted || quiet}
+              onChange={(e) => setVolume(Number(e.target.value))}
+            />
+            <output htmlFor="ct-vol">{volume}</output>
+            <button type="button" className="quiet-link" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>
+              {muted ? ui.unmute : ui.mute}
+            </button>
+          </div>
+
+          {/* The take-away artifact (PRD feature 9: export = the visitor copies
+              the timer link): a link that restores this timer's minutes, seconds
+              and theme. Reported to the site's own event record by trackEvent;
+              the measurement kit's data-shipsite-export mark sees the same press
+              and drops its own copy, so the step counts once. */}
+          <p className="vol share-row">
+            <button
+              type="button"
+              className="quiet-link"
+              data-shipsite-export="link"
+              onClick={() => {
+                const params = new URLSearchParams();
+                const m = Math.floor(total / 60);
+                const s = total % 60;
+                if (m) params.set("m", String(m));
+                if (s) params.set("s", String(s));
+                if (FREE_THEMES.some((t) => t.value === theme) && theme !== "classic") params.set("theme", theme);
+                const qs = params.toString();
+                const url = `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ""}`;
+                trackEvent("export", { format: "link", minutes: m, seconds: s });
+                try {
+                  void navigator.clipboard.writeText(url).then(() => {
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 2000);
+                  }, () => undefined);
+                } catch { /* private mode: the link is in the address bar anyway */ }
+              }}
+            >
+              {copied ? ui.linkCopied : ui.copyLink}
+            </button>
+          </p>
+
+          <p className="example-row">
+            <button
+              type="button"
+              className="example-link"
+              data-shipsite-example
+              onClick={() => { setBoth(5, 0); setLabel("Reading circle"); }}
+            >
+              {ui.loadExample}
+            </button>
+            <span className="example-credit" data-shipsite-example-credit>{ui.exampleCredit}</span>
+          </p>
           <div className="field">
             <label htmlFor="ct-label">{ui.labelOptional}</label>
             <input

@@ -71,7 +71,7 @@
     {
       "id": "alert-sound",
       "title": "Getting the end-of-block alert heard",
-      "body": "At zero the timer sounds an alarm and flashes the display. The page has no volume control of its own — the alarm takes the device's volume — so the sound is decided before the block, not during it.",
+      "body": "At zero the timer sounds an alarm and flashes the display. The alarm takes the device's volume — the page's alarm-volume slider only scales the chime within it — so the sound is decided before the block, not during it.",
       "items": [
         {
           "title": "Sound check from the farthest seat",
@@ -79,7 +79,7 @@
         },
         {
           "title": "Loud system, quiet page",
-          "body": "The alarm follows whatever speakers or projector the computer feeds, so the system volume slider is the only one that matters."
+          "body": "One trap to rule out first: a muted browser tab silences the alarm at any system volume. Right-click the tab to confirm it is unmuted, then rerun the sound check above."
         },
         {
           "title": "Silent work, visual ending",
@@ -208,7 +208,7 @@
     },
     {
       "question": "How loud is the alert at zero?",
-      "answer": "It plays at your device's volume, through the speakers or projector connected to it. There is no separate volume control on the page, so set the room volume before you start the countdown."
+      "answer": "It plays at your device's volume, through the speakers or projector connected to it. The alarm-volume slider on the timer (under More options) only scales the chime within that, so the device's system volume is still what reaches the back row."
     },
     {
       "question": "Can students open this page on their own devices?",
@@ -254,7 +254,7 @@
             "name": "How loud is the alert at zero?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It plays at your device's volume, through the speakers or projector connected to it. There is no separate volume control on the page, so set the room volume before you start the countdown."
+              "text": "It plays at your device's volume, through the speakers or projector connected to it. The alarm-volume slider on the timer (under More options) only scales the chime within that, so the device's system volume is still what reaches the back row."
             }
           },
           {
