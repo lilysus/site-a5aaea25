@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "sensory-vs-countdown",
+      "anchor": "sensory-modes",
       "title": "How a sensory countdown timer differs from a normal countdown",
       "body": "The timer on this site is one tool that does all of it: a countdown of any length, themed scenes, fullscreen projection, a visual and sound alert at zero, and hold-to-stop so an accidental touch can't end it early. The difference is what children watch while the time runs — digits, or a scene.",
       "table": {
@@ -61,6 +62,7 @@
     },
     {
       "id": "calm-down-corner",
+      "anchor": "why-visual",
       "title": "How to use a calm down corner: one sensory break routine",
       "body": "A calm down corner timer gives one child a set, gentle stretch of time to settle before rejoining the class. The same routine works as a sensory break timer for the whole class at transition points.",
       "steps": [
@@ -91,7 +93,7 @@
     {
       "id": "big-screen",
       "title": "Three steps to the big screen",
-      "body": "The sensory timer runs in the browser on the classroom computer, so whatever screen that computer drives — projector, interactive whiteboard or large TV — shows the countdown.",
+      "body": "There is no display setting to pick: the countdown simply appears on whatever screen the classroom computer is already showing, sized to that screen. If the projector mirrors the desktop now, it shows the timer the moment the page loads — no rewiring, no second computer, no app install.",
       "steps": [
         {
           "title": "Open the page on the classroom computer",
@@ -115,6 +117,7 @@
     },
     {
       "id": "special-ed-setup",
+      "anchor": "where-teachers",
       "title": "Setup advice for special education teachers: scene, volume, hold-to-stop",
       "body": "Three settings decide whether a sensory timer for kids helps or distracts in a special education classroom. Set them once and the routine runs itself.",
       "items": [

@@ -56,6 +56,9 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  /** The in-page anchor the section's heading carries, when the approved
+   *  copy's jump links target an id the title's slug does not spell. */
+  anchor?: string;
   title: string;
   body: string;
   items?: (string | { title: string; body: string })[];

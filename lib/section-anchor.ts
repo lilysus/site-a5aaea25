@@ -18,7 +18,13 @@ export function headingSectionId(title: string): string {
  * The heading id for a section: its title's slug, unless that is already the
  * section's own id (then the section carries it and the heading needs none).
  */
-export function sectionHeadingId(section: { id: string; title: string }): string | undefined {
-  const headingId = headingSectionId(section.title);
+export function sectionHeadingId(section: {
+  id: string;
+  title: string;
+  anchor?: string;
+}): string | undefined {
+  // An explicit anchor wins: the approved copy's frozen section ids are the
+  // jump-link targets, and a title's slug need not spell the same id.
+  const headingId = section.anchor ?? headingSectionId(section.title);
   return headingId && headingId !== section.id ? headingId : undefined;
 }

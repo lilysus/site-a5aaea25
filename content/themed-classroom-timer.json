@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "why-themes-work",
+      "anchor": "choosing-a-scene",
       "title": "Why a themed scene holds younger classes",
       "body": "A visual timer for kids has one job: turn time into something a child who cannot read a clock can still watch. A themed classroom timer does that inside a scene, so the countdown asks nothing of the reader.",
       "items": [
@@ -80,6 +81,7 @@
     },
     {
       "id": "how-to-start",
+      "anchor": "how-scenes-work",
       "title": "How to start: pick a scene, set the time, project it",
       "body": "The themed timer is the same countdown the rest of the site runs, with a scene drawn around it. Starting it takes three moves.",
       "steps": [
@@ -99,6 +101,7 @@
     },
     {
       "id": "all-scenes-free",
+      "anchor": "free-vs-full-set",
       "title": "Every scene opens free: compared with paid theme libraries",
       "body": "Plenty of timer apps keep most of their theme library locked until you subscribe, with the free tier limited to one plain clock face. This classroom timer with scenes opens every scene free: no account, no paywall, and no upgrade offer anywhere on the page. Pick any scene in the table above and run it as long as the lesson needs — the tool is the site's own [classroom timer](/), free like the rest of it."
     },
