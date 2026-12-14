@@ -92,6 +92,7 @@
     },
     {
       "id": "big-screen",
+      "anchor": "how-to",
       "title": "Three steps to the big screen",
       "body": "There is no display setting to pick: the countdown simply appears on whatever screen the classroom computer is already showing, sized to that screen. If the projector mirrors the desktop now, it shows the timer the moment the page loads — no rewiring, no second computer, no app install.",
       "steps": [
