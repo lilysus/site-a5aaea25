@@ -124,6 +124,72 @@
       }
     },
     {
+      "id": "real-lesson",
+      "title": "A real lesson, timed end to end: from the bell to wrap-up, segment by segment",
+      "body": "Here is one 45-minute upper-elementary literacy period, timed the way a teacher actually runs it, with a classroom countdown timer projected on the board for every segment. Each row is a countdown you can set on this page: type any number of minutes, or tap a preset. If you have wondered what a timer classroom routine looks like when the whole period is on the clock, this is it.\n\nThe rhythm holds because every segment gets one countdown and one announcement — the same rule the duration pages teach. A countdown timer for classroom use works best when it replaces the teacher's voice, not repeats it.",
+      "table": {
+        "caption": "One 45-minute period, timed segment by segment",
+        "columns": ["Segment", "Length", "What is on the screen"],
+        "rows": [
+          { "cells": ["Bell and do-now", "4 min", "Countdown starts as students enter; their eyes go to the work, the teacher keeps the time"] },
+          { "cells": ["Mini-lesson", "8 min", "One countdown for direct teaching; the class can see time left without asking"] },
+          { "cells": ["Guided practice", "10 min", "The 10-minute preset; groups pace themselves against the board"] },
+          { "cells": ["Independent work", "15 min", "The longest countdown of the period; the fifteen-minute page covers this block in depth"] },
+          { "cells": ["Exit ticket", "3 min", "Short countdown, announced once, closed by the alert"] },
+          { "cells": ["Wrap-up and transition", "5 min", "The 5-minute preset; the flash ends the period, not the teacher's voice"] }
+        ]
+      }
+    },
+    {
+      "id": "segment-table",
+      "title": "Segment → suggested length: a quick table (only segments the duration pages don't cover)",
+      "body": "The five-, ten- and fifteen-minute pages already list the segments that fit those lengths: turn-and-talk, bell work, station rotation, independent reading, writing blocks and hands-on science. Below are the segments those pages leave out, with lengths drawn from how teachers actually run them — set each one on this classroom timer online page with any number of minutes.",
+      "table": {
+        "caption": "Segments the duration pages don't cover",
+        "columns": ["Classroom segment", "Suggested length", "How to run it"],
+        "rows": [
+          { "cells": ["Morning meeting or circle time", "10 min", "One countdown for the whole meeting; the visible time left keeps shares short"] },
+          { "cells": ["Brain break or movement break", "3 min", "Start it when the music starts; the countdown ends the break for you"] },
+          { "cells": ["Book checkout or library visit", "8 min", "Countdown visible from the door; students pace their own browsing"] },
+          { "cells": ["Device or Chromebook handout", "5 min", "The timer runs while devices are passed out; logins finish inside it"] },
+          { "cells": ["Restroom and water break", "4 min", "Quiet mode on — the visual flash ending matters more than the sound here"] },
+          { "cells": ["Show-and-share presentations", "2 min each", "Reset the same countdown per presenter; the flash, not a hand signal, ends each talk"] }
+        ]
+      }
+    },
+    {
+      "id": "alerts",
+      "title": "What happens at zero: a verifiable account of the alert",
+      "body": "Every claim below is something you can test on this page in under a minute, before class — that is what makes a countdown timer for classroom use one you can trust in front of students.\n\n- Audible alert: at zero the page plays a three-note chime through the browser's own audio. The volume slider beside the timer sets it from silent to full, defaulting to a middle setting that reaches the back of a normal room.\n- Quiet mode: the checkbox beside the volume control mutes the chime for tests and silent reading. The countdown's end still shows on screen, so the ending is never silent and invisible.\n- Visual flash: at zero the whole screen flashes, in quiet mode and normal mode alike. Set a 10-second countdown right now and watch it happen.\n- Background tabs stay exact: the countdown is anchored to the clock, not to a loop, so a tab that lost focus still ends on the right second — and the browser tab's own title counts down the minutes left while you work in another tab.\n\nIf the room is loud, test the alert from the farthest seat before the lesson, not from your desk."
+    },
+    {
+      "id": "free-promise",
+      "title": "No ads, no login, no sign-up: the promise, stated so you can verify it",
+      "body": "The tool on this page is the whole product: no banner ads, no consent wall, no account, nothing to install. Nothing you set leaves your device — the countdown lives in the browser's memory, so a shared classroom computer keeps no history of your timers. Two checks prove it today: there is no sign-in control anywhere on this site, and every duration link (1, 5, 10, 15, 20 minutes) lands directly on a ready grid, with nothing to dismiss first.\n\nThe table puts that next to what the classroom timer online pages you may already use actually do at first use:",
+      "table": {
+        "caption": "What teachers meet at first use elsewhere",
+        "columns": ["Site", "At first paint and to keep using it"],
+        "rows": [
+          { "cells": ["Online-Stopwatch", "Banner ads plus a consent wall over the tool; quieting the ads is what its upsell is about"] },
+          { "cells": ["vClock", "Ad-funded, with a consent overlay listing more than 1,700 partners before the timer is usable"] },
+          { "cells": ["Classroomscreen", "A free timer, but saving or sharing a screen setup sits behind an account upsell"] },
+          { "cells": ["timer.media", "Genuinely clean and login-free — but its own preset deep links return 'This timer does not exist' errors"] },
+          { "cells": ["This site", "No ads, no consent wall, no account; every preset link lands on a working countdown"] }
+        ]
+      }
+    },
+    {
+      "id": "faq-more",
+      "title": "More answers: devices, projectors and several tabs at once",
+      "items": [
+        "Does it work on a Chromebook or the projector computer? Yes — the tool runs in any modern browser with no install. On the projector computer, set the countdown here and switch to the fullscreen display for the largest digits.",
+        "Does it work on an iPad or iPhone? The countdown, chime and quiet mode do. When the browser cannot go fullscreen itself, the page switches to its own fullscreen display instead, so the big-digit view still works on iPhones.",
+        "What if I open two timers in two tabs? Each tab keeps its own countdown, and each tab's title counts down its own minutes left — run a station rotation and an exit ticket side by side.",
+        "Does the countdown drift if the tab sits in the background? No. It is anchored to the clock, so it ends at the right second even after minutes in the background.",
+        "Can students change the timer on the shared board? Only if they touch it. Keep the window in fullscreen during quiet work, and use the exam timer page, which starts quiet by default, for test settings."
+      ]
+    },
+    {
       "id": "closing",
       "title": "Set your first timer",
       "body": "The tool is at the top of this page and free to use right now.",
