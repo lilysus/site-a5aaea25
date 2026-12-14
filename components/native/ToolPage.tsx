@@ -252,6 +252,7 @@ export function SensoryTimerPage({ route, content, config }: NativeRouteProps): 
       route={route}
       content={content}
       config={config}
+      freshness
       toolNode={<ThemeTimer ui={ui} variant="calm" initialTheme="Ocean" initialMinutes={5} initialSeconds={0} />}
     />
   );

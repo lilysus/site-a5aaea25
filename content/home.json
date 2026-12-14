@@ -175,7 +175,7 @@
     {
       "id": "free-promise",
       "title": "No ads, no login, no sign-up: the promise, stated so you can verify it",
-      "body": "The tool on this page is the whole product: no banner ads, no consent wall, no account, nothing to install. Nothing you set leaves your device — the countdown lives in the browser's memory, so a shared classroom computer keeps no history of your timers. Two checks prove it today: there is no sign-in control anywhere on this site, and every duration link (1, 5, 10, 15, 20 minutes) lands directly on a ready grid, with nothing to dismiss first.\n\nThe table puts that next to what the classroom timer online pages you may already use actually do at first use:",
+      "body": "The tool on this page is the whole product:\n- No banner ads\n- No consent wall\n- No account\n- Nothing to install\n\nNothing you set leaves your device — the countdown lives in the browser's memory, so a shared classroom computer keeps no history of your timers.\n\nTwo checks prove it today:\n- There is no sign-in control anywhere on this site.\n- Every duration link (1, 5, 10, 15, 20 minutes) lands directly on a ready grid, with nothing to dismiss first.\n\nThe table puts that next to what the classroom timer online pages you may already use actually do at first use:",
       "table": {
         "caption": "What teachers meet at first use elsewhere",
         "columns": ["Site", "At first paint and to keep using it"],
