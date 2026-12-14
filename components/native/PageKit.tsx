@@ -49,6 +49,40 @@ function Body({ body }: { body?: string }): ReactNode {
   );
 }
 
+/** A section body may hold a scannable structure: blank lines split
+ *  paragraphs and "- " lines render as bullets (the long-lead repair). A
+ *  single-paragraph body renders exactly as before, one p.lead. */
+function LeadProse({ text }: { text: string }): ReactNode {
+  const blocks = text.split(/\n{2,}/);
+  if (blocks.length === 1 && !blocks[0].includes("\n")) {
+    return <p className="lead"><InlineText text={blocks[0]} /></p>;
+  }
+  const nodes: ReactNode[] = [];
+  let bullets: string[] = [];
+  const flush = (key: string) => {
+    if (!bullets.length) return;
+    nodes.push(
+      <ul key={key} style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--space-related)", maxWidth: "680px", fontSize: "var(--type-lead)", color: "var(--dim)" }}>
+        {bullets.map((item, index) => (
+          <li key={index}><InlineText text={item} /></li>
+        ))}
+      </ul>,
+    );
+    bullets = [];
+  };
+  blocks.forEach((block, index) => {
+    const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+    if (lines.length && lines.every((line) => line.startsWith("- "))) {
+      bullets.push(...lines.map((line) => line.slice(2)));
+      return;
+    }
+    flush(`ul-${index}`);
+    nodes.push(<p key={`p-${index}`} className="lead"><InlineText text={lines.join(" ")} /></p>);
+  });
+  flush("ul-end");
+  return <>{nodes}</>;
+}
+
 type Section = PageContent["sections"][number];
 
 export function SectionBlock({ section }: { section: Section }): ReactNode {
@@ -65,7 +99,7 @@ export function SectionBlock({ section }: { section: Section }): ReactNode {
   return (
     <section id={section.id} className="section-grid" style={{ width: "100%", maxWidth: "var(--container)", margin: "0 auto", padding: "0 var(--gutter)", boxSizing: "border-box" }}>
       <h2 id={sectionHeadingId(section)} style={{ textWrap: "balance" }}>{section.title}</h2>
-      {section.body ? <p className="lead"><InlineText text={section.body} /></p> : null}
+      {section.body ? <LeadProse text={section.body} /> : null}
 
       {section.steps ? (
         <ol className="ss-cards" style={{ listStyle: "decimal", paddingInlineStart: "1.4em", margin: 0, display: "grid", gap: "var(--space-group)", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", background: "none", border: "none", padding: 0 }}>

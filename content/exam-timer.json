@@ -62,7 +62,7 @@
     {
       "id": "fullscreen",
       "title": "Fullscreen exam timer without distractions",
-      "body": "Fullscreen is one click, and it stays clean: the controls fade while the countdown runs, there are no ads, no sidebars and no other tabs competing for the room's attention — just the depleting display and the numbers. Press and hold Stop to end early, or press the same Fullscreen button to come back to the page. On an iPad or iPhone, where browsers do not offer true fullscreen for a page element, the timer switches to its own fullscreen display so the projection promise holds on the devices classrooms actually have.",
+      "body": "Fullscreen is one click, and it stays clean: the controls fade while the countdown runs, leaving just the depleting display and the numbers.\n\n- No ads, no sidebars and no other tabs compete for the room's attention.\n- Press and hold Stop to end early, or press the same Fullscreen button to come back to the page.\n- On an iPad or iPhone, where browsers do not offer true fullscreen for a page element, the timer switches to its own fullscreen display, so the projection promise holds on the devices classrooms actually have.",
       "items": [
         {
           "title": "Fair by the second",

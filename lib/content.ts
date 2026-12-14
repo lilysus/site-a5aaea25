@@ -155,15 +155,34 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+function sanitizeSentences(text: string): string {
+  return (text.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
     .trim();
+}
+
+function sanitizeProse(value: string): string {
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  // A body may carry a scannable structure: blank lines split paragraphs and
+  // "- " lines are bullets (the long-lead repair, 2026-12). Preserve those
+  // breaks; single-line prose sanitizes exactly as before.
+  return normalized
+    .split(/\n{2,}/)
+    .map((block) =>
+      block
+        .split("\n")
+        .map((line) => ({ bullet: /^\s*-\s/.test(line), text: sanitizeSentences(line) }))
+        .filter((line) => Boolean(line.text))
+        .map((line) => (line.bullet ? `\n${line.text}` : ` ${line.text}`))
+        .join("")
+        .trim(),
+    )
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {
