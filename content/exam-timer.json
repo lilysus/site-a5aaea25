@@ -61,6 +61,7 @@
     },
     {
       "id": "fullscreen",
+      "anchor": "why-visible",
       "title": "Fullscreen exam timer without distractions",
       "body": "Fullscreen is one click, and it stays clean: the controls fade while the countdown runs, leaving just the depleting display and the numbers.\n\n- No ads, no sidebars and no other tabs compete for the room's attention.\n- Press and hold Stop to end early, or press the same Fullscreen button to come back to the page.\n- On an iPad or iPhone, where browsers do not offer true fullscreen for a page element, the timer switches to its own fullscreen display, so the projection promise holds on the devices classrooms actually have.",
       "items": [
@@ -76,12 +77,13 @@
     },
     {
       "id": "durations",
+      "anchor": "exam-mode",
       "title": "Choosing the exam length",
       "body": "The preset exam durations cover most papers: 30 minutes for a quiz, 45 for a standard period, 60 for a full exam block and 90 for finals or a double period. For anything else, type the length — a 15-minute spelling test and a 120-minute practice exam use the same timer, only the number changes. Restart the countdown for each section of a multi-part paper so the split between sections stays honest and visible.",
       "items": [
         {
           "title": "One timer, every length",
-          "body": "Set any duration in minutes and seconds. The countdown, the reminder and the alert at zero work the same at every length."
+          "body": "Set any duration in minutes and seconds. The one limit to plan around: the optional mid-exam chime plays at a fixed 10- or 5-minute mark, so a 7-minute drill can only ever play the 5-minute cue, and on papers under five minutes both cues are skipped — the zero alert is the only sound. Set a reminder only for papers long enough to reach its mark."
         },
         {
           "title": "Section by section",

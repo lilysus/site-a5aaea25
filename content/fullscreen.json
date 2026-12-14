@@ -18,11 +18,13 @@
   "sections": [
     {
       "id": "distraction-free",
+      "anchor": "big-display",
       "title": "Fullscreen clears the noise: only the time on screen",
       "body": "When a lesson is running against the clock, a busy screen works against it. Press Fullscreen and this timer for smartboard use clears everything else away: no ads, no sidebar, no browser chrome — the big screen countdown is the only thing your class sees, and the controls fade from view so nothing competes with the digits."
     },
     {
       "id": "three-steps",
+      "anchor": "how-to",
       "title": "Three steps to the projector or smartboard",
       "body": "Your projector, interactive board or TV already shows whatever the classroom computer shows, so this projector timer for classroom use needs no extra software: going fullscreen is one click, and total setup is under a minute the first time.",
       "steps": [
@@ -48,6 +50,7 @@
     },
     {
       "id": "in-class-use",
+      "anchor": "routines",
       "title": "Using it during class: start, mute, hold to end early",
       "body": "The fullscreen countdown is built for the middle of a lesson, where your hands are full and the class is watching.",
       "items": [
@@ -67,6 +70,7 @@
     },
     {
       "id": "fullscreen-vs-page",
+      "anchor": "alert",
       "title": "How fullscreen mode differs from the normal page",
       "body": "Fullscreen is not a different timer — it is the same countdown with everything else taken away, so you set up on the page and run the lesson in fullscreen.",
       "table": {

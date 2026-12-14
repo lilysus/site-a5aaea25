@@ -128,7 +128,9 @@ export function ToolPage({
           <SectionBlock key={section.id} section={section} />
         ))}
         <FaqBlock faq={content.faq} />
-        <div style={containerStyle({ paddingBottom: "var(--space-section)" })}>
+        {/* The frozen copy's closing section is this last action back at the
+            tool; it carries its id so the page's jump links land here. */}
+        <div id="closing" style={containerStyle({ paddingBottom: "var(--space-section)" })}>
           <p>
             <a className="btn btn-primary" href="#tool">
               {ui.start}
@@ -215,6 +217,7 @@ export function ExamTimerPage(props: NativeRouteProps): ReactNode {
     <ToolPage
       {...props}
       timer={{ variant: "exam", initialMinutes: 45, showTheme: false }}
+      freshness
       relatedLinks={[{ label: "Teaching younger classes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") }]}
     />
   );
