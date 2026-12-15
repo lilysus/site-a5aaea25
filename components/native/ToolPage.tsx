@@ -239,6 +239,7 @@ export function ThemedTimerPage({ route, content, config }: NativeRouteProps): R
       content={content}
       config={config}
       toolNode={<ThemeTimer ui={ui} initialMinutes={10} initialSeconds={0} />}
+      freshness
       relatedLinks={relatedLinks}
     />
   );

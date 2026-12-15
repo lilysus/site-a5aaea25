@@ -83,7 +83,7 @@
       "items": [
         {
           "title": "One timer, every length",
-          "body": "Set any duration in minutes and seconds. The one limit to plan around: the optional mid-exam chime plays at a fixed 10- or 5-minute mark, so a 7-minute drill can only ever play the 5-minute cue, and on papers under five minutes both cues are skipped — the zero alert is the only sound. Set a reminder only for papers long enough to reach its mark."
+          "body": "Set any duration in minutes and seconds. The one limit to plan around: the optional mid-exam chime plays at a fixed 10- or 5-minute mark.\n\n- A 7-minute drill can only ever play the 5-minute cue.\n- On papers under five minutes both cues are skipped — the zero alert is the only sound.\n\nSet a reminder only for papers long enough to reach its mark."
         },
         {
           "title": "Section by section",

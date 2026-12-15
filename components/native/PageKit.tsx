@@ -40,12 +40,42 @@ export function InlineText({ text }: { text: string }): ReactNode {
   return <>{parts}</>;
 }
 
+/** Card and item bodies share the section body's structure rules: blank
+ *  lines split paragraphs and "- " lines render as bullets, at body size.
+ *  A single-paragraph body renders exactly as before, one p. */
 function Body({ body }: { body?: string }): ReactNode {
   if (!body) return null;
+  const blocks = body.split(/\n{2,}/);
+  if (blocks.length === 1 && !blocks[0].includes("\n")) {
+    return <p><InlineText text={blocks[0]} /></p>;
+  }
+  const nodes: ReactNode[] = [];
+  let bullets: string[] = [];
+  const flush = (key: string) => {
+    if (!bullets.length) return;
+    nodes.push(
+      <ul key={key} style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--space-related)" }}>
+        {bullets.map((item, index) => (
+          <li key={index}><InlineText text={item} /></li>
+        ))}
+      </ul>,
+    );
+    bullets = [];
+  };
+  blocks.forEach((block, index) => {
+    const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+    if (lines.length && lines.every((line) => line.startsWith("- "))) {
+      bullets.push(...lines.map((line) => line.slice(2)));
+      return;
+    }
+    flush(`ul-${index}`);
+    nodes.push(<p key={`p-${index}`} style={{ margin: 0 }}><InlineText text={lines.join(" ")} /></p>);
+  });
+  flush("ul-end");
   return (
-    <p>
-      <InlineText text={body} />
-    </p>
+    <div style={{ display: "grid", gap: "var(--space-related)", alignContent: "start" }}>
+      {nodes}
+    </div>
   );
 }
 
