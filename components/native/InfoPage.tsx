@@ -57,6 +57,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps): React
   // beside it; what the site cannot help with follows below.
   const whatToWrite = content.sections.find((section) => section.id === "what-to-write");
   const rest = content.sections.filter((section) => section.id !== "what-to-write");
+  const lastUpdated = route.lastModified ?? new Date().toISOString().slice(0, 10);
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
@@ -85,6 +86,12 @@ export function ContactPage({ route, content, config }: NativeRouteProps): React
                 ),
               )}
             </ul>
+            <p className="updated-note">
+              Last updated:{" "}
+              <time dateTime={lastUpdated}>
+                {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
           </div>
         ) : null}
         </div>
