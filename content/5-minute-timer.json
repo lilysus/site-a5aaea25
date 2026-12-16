@@ -17,6 +17,12 @@
   ],
   "sections": [
     {
+      "id": "what-is-five",
+      "anchor": "what-is",
+      "title": "What is a 5 minute online timer?",
+      "body": "A 5 minute online timer is a five-minute countdown that runs in a web browser — no download, no account, nothing to install. On the [classroom timer](/) this page is built around, five minutes is one of the presets beside the dial, so the shortest path to a running countdown is two taps: 5, then start. The remaining time counts down in large digits inside a shrinking ring, sized to be projected on a classroom screen, and an audible alert fires at zero. For silent work, quiet mode keeps the finish visual-only.\n\nTeachers reach for a 5 minute online timer whenever a segment needs a firm, shared five minutes: a brain break that must not swallow the period, a silent-reading warm-up, turn-and-talk rounds, or exit tickets at the door.\n\nOne way it goes in a real room: the class comes in from recess loud, so the teacher opens the classroom timer on the projector computer, taps the 5 preset and Start, and a 5:00 brain break begins on the board. Students move, drink and settle while the ring empties; the back row paces itself against the shrinking ring instead of asking how long is left. The alert at zero ends the break, and the lesson restarts on the clock — not on the teacher repeating \"sit down\"."
+    },
+    {
       "id": "five-minute-segments",
       "anchor": "duration-presets",
       "title": "Five-minute segments that run a classroom",
