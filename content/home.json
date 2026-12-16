@@ -22,6 +22,12 @@
   ],
   "sections": [
     {
+      "id": "what-is",
+      "anchor": "what-is",
+      "title": "What is a classroom timer?",
+      "body": "A classroom timer is a countdown that runs in a web browser and is built to be projected on a classroom screen. Nothing is installed and no account is made: you open the page, set a preset or type a custom length, and press start. The remaining time shows as large digits inside a ring that empties as the countdown runs, so the class reads the deadline from across the room, and one tap switches to a fullscreen display for the projector. One button starts, pauses and resumes the count, and holding it while it runs resets the countdown. At zero the alarm fires — a chime plays from the computer's own speakers and the screen flashes — which ends the segment without the teacher calling time.\n\nAn example, run exactly as the tool on this page behaves: it is 2:47 and dismissal is at 3:00. The teacher types 7 minutes 30 seconds into the timer above and taps Fullscreen, and the pack-up countdown fills the board. Students in the back row watch the ring thin and the digits shrink toward zero, so nobody asks how long is left. The chime at zero closes pack-up on the clock, and the room is lined up before the bell."
+    },
+    {
       "id": "how-to",
       "title": "Run a countdown in three steps",
       "body": "Nothing to install and no account to make. You can go from opening this page to a running countdown in under ten seconds.",
