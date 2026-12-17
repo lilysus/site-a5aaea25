@@ -13,7 +13,17 @@ import type { NativeRouteProps } from "./registry";
 // pricing puts the plans side by side with each paid tier's checkout, contact
 // puts the form where the eye lands.
 
-function ReadingPage({ route, content, config }: NativeRouteProps): ReactNode {
+function ReadingPage({
+  route,
+  content,
+  config,
+  freshness,
+}: NativeRouteProps & { freshness?: boolean }): ReactNode {
+  // freshness renders the route's committed last-updated date (an honest
+  // build-time stamp from lib/site-config.json), where the page's strategy
+  // commits show_last_updated — the privacy policy shows it; the other
+  // reading pages, whose strategy does not, stay as they are.
+  const lastUpdated = route.lastModified ?? new Date().toISOString().slice(0, 10);
   return (
     <PageShell config={config} currentPath={route.path}>
       <PageHeader content={content} />
@@ -22,6 +32,14 @@ function ReadingPage({ route, content, config }: NativeRouteProps): ReactNode {
           className="section-grid"
           style={{ ...containerStyle(), maxWidth: "72ch" }}
         >
+        {freshness ? (
+          <p className="updated-note">
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>
+              {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+            </time>
+          </p>
+        ) : null}
         {content.sections.map((section) => (
           <SectionBlock key={section.id} section={section} />
         ))}
@@ -33,7 +51,7 @@ function ReadingPage({ route, content, config }: NativeRouteProps): ReactNode {
 }
 
 export function PrivacyPage(props: NativeRouteProps): ReactNode {
-  return <ReadingPage {...props} />;
+  return <ReadingPage {...props} freshness />;
 }
 
 export function TermsPage(props: NativeRouteProps): ReactNode {
