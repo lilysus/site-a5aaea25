@@ -5,7 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
-import { TenMinutePage } from "./ToolPage";
+import { OneMinutePage, TenMinutePage } from "./ToolPage";
 import { FifteenMinutePage } from "./ToolPage";
 import { FiveMinutePage } from "./ToolPage";
 import { ContactPage } from "./InfoPage";
@@ -32,6 +32,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/1-minute-timer/": OneMinutePage,
   "/10-minute-timer/": TenMinutePage,
   "/15-minute-timer/": FifteenMinutePage,
   "/5-minute-timer/": FiveMinutePage,
