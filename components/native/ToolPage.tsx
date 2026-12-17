@@ -165,8 +165,28 @@ export function FiveMinutePage(props: NativeRouteProps): ReactNode {
       toolCta={primaryToolCta(props.content)}
       freshness
       relatedLinks={[
+        { label: "Need a shorter block? Try the 1 minute timer", href: linkHref("/1-minute-timer/") },
         { label: "Need a longer block? Try the 15 minute timer", href: linkHref("/15-minute-timer/") },
         { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
+      ]}
+    />
+  );
+}
+
+export function OneMinutePage(props: NativeRouteProps): ReactNode {
+  // The 1-minute page teaches the one-minute transition; the countdown
+  // itself lives on the homepage, which this page hands the reader to. The
+  // frozen copy's secondary CTA ("Project it fullscreen") renders as the
+  // quiet link under the call to action, and its own body already links
+  // the sibling 5- and 10-minute preset pages it names.
+  return (
+    <ToolPage
+      {...props}
+      toolCta={primaryToolCta(props.content)}
+      freshness
+      relatedLinks={[
+        ...relatedFromCtas(props.content, props.route.path),
+        { label: "Need a longer block? Try the 5 minute timer", href: linkHref("/5-minute-timer/") },
       ]}
     />
   );
@@ -186,6 +206,7 @@ export function TenMinutePage({ route, content, config }: NativeRouteProps): Rea
       freshness
       relatedLinks={[
         ...relatedFromCtas(content, route.path),
+        { label: "Need a shorter block? Try the 1 minute timer", href: linkHref("/1-minute-timer/") },
         { label: "Want themed scenes? Try the themed classroom timer", href: linkHref("/themed-classroom-timer/") },
       ]}
     />

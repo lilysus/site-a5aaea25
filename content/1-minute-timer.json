@@ -1,0 +1,109 @@
+{
+  "title": "1 Minute Classroom Timer – Free Online Countdown",
+  "description": "Free 1 minute classroom timer that loads instantly and projects a big countdown on your screen. No ads in the task path, no sign-up, no cookies.",
+  "h1": "1 Minute Classroom Timer",
+  "heroText": "This page opens with a [1 minute classroom timer](/) already set and ready to run: press start and a big countdown fills the screen, readable from the back row, with an audible chime the moment it reaches zero. It runs free in your browser — no sign-up, nothing to install.",
+  "ctas": [
+    {
+      "label": "Start the 1 minute countdown",
+      "href": "/1-minute-timer/",
+      "primary": true
+    },
+    {
+      "label": "Project it fullscreen",
+      "href": "/fullscreen/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Start it in three steps",
+      "body": "There is nothing to set up. The countdown on this page is already set to one minute, so the whole routine fits between two sentences of a lesson.",
+      "items": [
+        {
+          "title": "Open the page",
+          "body": "Bookmark it or type the address on the computer connected to your projector. It loads straight to the ready timer."
+        },
+        {
+          "title": "Press start",
+          "body": "One tap begins the countdown. Large digits and a shrinking ring show the time left at a glance."
+        },
+        {
+          "title": "Project it fullscreen",
+          "body": "Switch to the [fullscreen timer](/fullscreen/) display so the countdown fills the board and every student can see it."
+        }
+      ]
+    },
+    {
+      "id": "chime-and-display",
+      "title": "A chime and a display the whole room gets",
+      "body": "One minute ends fast, and the point of the timer is that everyone registers the ending together — without you calling it.",
+      "items": [
+        {
+          "title": "Audible chime at zero",
+          "body": "A clear chime sounds when the countdown hits zero. Turn your device or projector volume up first and it carries across the room."
+        },
+        {
+          "title": "Visible from the back row",
+          "body": "The digits are large by design and scale up in fullscreen, so students pace themselves against the clock they can see instead of asking how long is left."
+        }
+      ]
+    },
+    {
+      "id": "classroom-uses",
+      "title": "What one minute is for in a classroom",
+      "body": "A 1 minute timer earns its keep in the short gaps a lesson is full of — the moments too brief for a formal activity but long enough to lose the room if they drift.",
+      "items": [
+        {
+          "title": "Quick tidy-up sprints",
+          "body": "Give the floor or the supply table sixty seconds to be cleared. The countdown turns tidying into a sprint students can see."
+        },
+        {
+          "title": "Turn-taking and partner shares",
+          "body": "Set a minute per speaker or per partner. The chime hands the turn over for you, so nobody has to be interrupted mid-sentence."
+        },
+        {
+          "title": "Line-up countdowns",
+          "body": "Start the countdown and have the class lined up and ready before it reaches zero."
+        },
+        {
+          "title": "Brain-break resets",
+          "body": "A one-minute stretch, breathe or wiggle break has a hard edge: when the chime sounds, the lesson restarts."
+        },
+        {
+          "title": "Fast transitions",
+          "body": "Swapping stations, handing out papers, moving to the carpet — start the timer and point at the screen instead of repeating yourself."
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-speed",
+      "title": "No ads in the task path, no sign-up, no cookies",
+      "body": "The timer runs entirely on your device. Nothing is sent anywhere, no account is needed, and the countdown starts the moment you press start — even on classroom Wi-Fi. There are no ads in the task path, so nothing stands between opening this page and a running countdown on your board."
+    },
+    {
+      "id": "other-durations",
+      "title": "When one minute is not the right minute",
+      "body": "Some moments need more room. The [5 minute timer](/5-minute-timer/) page opens preset for turn-and-talk rounds and exit tickets, and the [10 minute timer](/10-minute-timer/) covers reading blocks and quizzes — each with the same big display and chime at zero."
+    },
+    {
+      "id": "back-to-the-timer",
+      "title": "Ready when you are",
+      "body": "The countdown at the top of this page is still set to one minute. Scroll up, press start, and run your next transition on the clock."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if I need to pause or restart the countdown mid-activity?",
+      "answer": "The controls on the timer let you pause and reset as needed, so a fire drill or a question from the class does not cost you the minute."
+    },
+    {
+      "question": "Does it work on a tablet or an interactive board?",
+      "answer": "Yes. It runs in the browser on whatever device is connected to your display — laptop, desktop, tablet or interactive board — with nothing to install."
+    },
+    {
+      "question": "Can I use it during a silent activity?",
+      "answer": "Turn your device volume down or muted and the countdown still runs visually; the chime simply stays quiet. This page has no separate settings to change."
+    }
+  ]
+}

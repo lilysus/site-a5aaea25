@@ -434,6 +434,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/1-minute-timer/",
+      "contentKey": "1-minute-timer",
+      "role": "tool_variant",
+      "title": "1 Minute Classroom Timer – Free Online Countdown",
+      "description": "Free 1 minute classroom timer that loads instantly and projects a big countdown on your screen. No ads in the task path, no sign-up, no cookies.",
+      "index": true,
+      "navLabel": "1 Minute Timer",
+      "lastModified": "2026-12-17",
+      "canonical": "/1-minute-timer/"
     }
   ],
   "nav": [
@@ -1947,6 +1958,10 @@
         {
           "label": "Fullscreen timer",
           "href": "/fullscreen/"
+        },
+        {
+          "label": "1 minute timer",
+          "href": "/1-minute-timer/"
         },
         {
           "label": "5 minute timer",
